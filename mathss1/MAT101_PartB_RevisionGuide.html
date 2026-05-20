@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAT101 – Part B Master Revision Guide</title>
+<style>
+:root{--c1:#1a237e;--c2:#1565c0;--c3:#6a1b9a;--c4:#2e7d32;--c5:#bf360c;--bg:#f0f4f8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;line-height:1.75;color:#1a1a2e;background:var(--bg)}
+.cover{min-height:100vh;background:linear-gradient(135deg,#0d1b2a,#1b3a4b,#2d4a6f);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px}
+.cover h1{font-size:52px;font-weight:900;letter-spacing:-1px;margin-bottom:8px;text-shadow:2px 2px 8px rgba(0,0,0,0.5)}
+.cover h2{font-size:20px;font-weight:300;opacity:.85;margin-bottom:30px}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:25px}
+.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:8px 18px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.cover-note{max-width:660px;font-size:15px;opacity:.8;line-height:1.8;background:rgba(255,255,255,.08);border-radius:12px;padding:20px 28px}
+.toc{max-width:940px;margin:40px auto;background:#fff;border-radius:16px;padding:30px 36px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.toc h3{font-size:20px;color:#1a237e;margin-bottom:16px;border-bottom:2px solid #e8eaf6;padding-bottom:8px}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.toc a{color:#1565c0;text-decoration:none;font-size:14px;padding:3px 0;display:block}
+.toc a:hover{text-decoration:underline}
+.toc-mod{font-weight:700;color:#333;font-size:13px;margin-top:12px;text-transform:uppercase;letter-spacing:.5px}
+.freq-table{max-width:940px;margin:0 auto 30px;background:#fff;border-radius:16px;padding:24px 36px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.freq-table h3{font-size:17px;color:#1a237e;margin-bottom:14px}
+table.ft{width:100%;border-collapse:collapse;font-size:13.5px}
+table.ft th{background:#1a237e;color:#fff;padding:9px 12px;text-align:left}
+table.ft td{border:1px solid #dde;padding:7px 12px;vertical-align:middle}
+table.ft tr:nth-child(even){background:#f5f6ff}
+.score-red{font-weight:800;color:#c62828}
+.score-orange{font-weight:800;color:#e65100}
+.score-blue{font-weight:700;color:#1565c0}
+.mod-wrap{max-width:940px;margin:0 auto;padding:30px 20px}
+.mod-header{padding:20px 28px;border-radius:14px;color:#fff;margin-bottom:28px}
+.m1 .mod-header{background:linear-gradient(135deg,var(--c1),#3949ab)}
+.m2 .mod-header{background:linear-gradient(135deg,var(--c2),#42a5f5)}
+.m3 .mod-header{background:linear-gradient(135deg,var(--c4),#66bb6a)}
+.m4 .mod-header{background:linear-gradient(135deg,var(--c5),#ff7043)}
+.m5 .mod-header{background:linear-gradient(135deg,var(--c3),#ab47bc)}
+.mod-header h2{font-size:24px;font-weight:800;margin-bottom:4px}
+.mod-header p{opacity:.85;font-size:14px}
+.qcard{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.07);margin-bottom:36px;overflow:hidden;border:1px solid #e8eaf6}
+.qcard-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid #f0f0f0;background:#fafbff}
+.freq-badge{font-size:11px;font-weight:800;border-radius:20px;padding:5px 14px;color:#fff;text-transform:uppercase;letter-spacing:.5px}
+.fb-red{background:#e53935}.fb-orange{background:#f57c00}.fb-blue{background:#1976d2}
+.marks-badge{background:#fff3e0;color:#e65100;font-size:12px;font-weight:700;border-radius:8px;padding:5px 12px}
+.alert-badge{background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:700;border-radius:8px;padding:5px 12px;border:1px solid #a5d6a7}
+.qtitle{font-weight:800;font-size:17px;flex:1;color:#1a237e}
+.years-row{width:100%;display:flex;flex-wrap:wrap;gap:6px;padding:0 24px 12px}
+.year-chip{font-size:11px;background:#e8eaf6;color:#3949ab;border-radius:6px;padding:3px 9px;font-weight:600}
+.qasked{padding:16px 24px 4px;border-bottom:1px solid #f5f5f5}
+.qlabel{font-size:11px;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:10px}
+.qitem{margin-bottom:10px}
+.qyear{display:inline-block;font-size:11px;font-weight:700;background:#e8eaf6;color:#1a237e;border-radius:4px;padding:2px 7px;margin-right:8px}
+.qtext{font-size:14px;color:#2c2c2c}
+.cbody{padding:24px}
+.method-box{background:linear-gradient(135deg,#e3f2fd,#e8eaf6);border-left:5px solid #1565c0;border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:20px}
+.method-box .label{font-size:11px;font-weight:800;color:#0d47a1;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.method-box p,.method-box li{color:#0d2137;font-size:14.5px}
+.method-box ol,.method-box ul{margin-left:18px;margin-top:6px}
+.method-box li{margin-bottom:4px}
+.examtip{background:linear-gradient(135deg,#fce4ec,#fce4ec);border-left:5px solid #e91e63;border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:20px}
+.examtip .label{font-size:11px;font-weight:800;color:#c2185b;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.examtip p{color:#880e4f;font-size:14px}
+.warn-box{background:linear-gradient(135deg,#fff8e1,#fff3e0);border-left:5px solid #f9a825;border-radius:0 10px 10px 0;padding:14px 20px;margin-bottom:20px}
+.warn-box .label{font-size:11px;font-weight:800;color:#e65100;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.warn-box p{color:#bf360c;font-size:14px}
+.ans{background:#f8f9fe;border-radius:10px;padding:20px 24px;margin-bottom:18px;border:1px solid #e8eaf6}
+.ans .alabel{font-size:12px;font-weight:800;color:#1565c0;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;display:block;border-bottom:1px solid #e0e4ff;padding-bottom:8px}
+.ans h4{color:#1a237e;margin:14px 0 6px;font-size:15px}
+.ans h5{color:#3949ab;margin:10px 0 4px;font-size:14px}
+.ans p{margin-bottom:10px;color:#2c2c2c}
+.ans ul,.ans ol{margin:8px 0 12px 22px;color:#2c2c2c}
+.ans li{margin-bottom:6px}
+.ans strong{color:#0d47a1}
+.part-box{background:#fff;border:2px solid #c5cae9;border-radius:10px;padding:16px 20px;margin:12px 0}
+.part-box h5{color:#1a237e;font-size:14px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e8eaf6;font-weight:800}
+.math{font-style:italic;font-family:Georgia,serif;color:#1a237e;font-size:15px}
+.math-block{display:block;text-align:center;margin:10px 0;font-style:italic;font-family:Georgia,serif;color:#1a237e;font-size:15px;padding:8px;background:#f5f6ff;border-radius:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th{background:#1a237e;color:#fff;padding:10px 12px;text-align:left;font-size:13px}
+td{border:1px solid #dde;padding:8px 12px;vertical-align:top}
+tr:nth-child(even){background:#f5f6ff}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.step{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start}
+.step-num{min-width:32px;height:32px;background:#1a237e;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;margin-top:2px}
+.step-content{flex:1}
+.step-content strong{display:block;color:#1a237e;margin-bottom:2px}
+hr.mod-div{border:none;border-top:3px solid #e8eaf6;margin:40px 0}
+@media(max-width:600px){
+  .cover h1{font-size:34px}
+  .toc-grid{grid-template-columns:1fr}
+  .qcard-head{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>MAT101</h1>
+  <h2>Linear Algebra &amp; Calculus — Part B Complete Revision Guide</h2>
+  <div class="badge-row">
+    <span class="badge">4 Papers Analysed (Dec 2019 – Dec 2021)</span>
+    <span class="badge">Top 3 Questions Per Module</span>
+    <span class="badge">14-Mark Full Solutions</span>
+    <span class="badge">5 Modules × 3 Cards = 15 Questions</span>
+    <span class="badge">Frequency-Ranked</span>
+  </div>
+  <div class="cover-note">
+    Part B = 5 modules × 14 marks (choose 1 of 2 questions) = <strong style="color:#a5d6a7">70 marks total</strong>.
+    Every question here ranked by appearance across 4 past papers. Cards marked 🔴 appeared in all 4 papers — exam-guaranteed.
+    <strong style="display:block;margin-top:10px;color:#a5d6a7">⚡ Master these 15 question types → full command of Part B.</strong>
+  </div>
+</div>
+
+<!-- FREQUENCY TABLE -->
+<div class="freq-table" style="margin-top:40px">
+  <h3>Part B — Frequency Analysis Across 4 Papers</h3>
+  <div class="table-wrap"><table class="ft">
+    <tr><th>Question Type</th><th>Module</th><th>Dec'19</th><th>Dec'20</th><th>Jan'21</th><th>Dec'21</th><th>Score</th></tr>
+    <tr><td><strong>Gauss Elimination / Solve System</strong></td><td>I</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Eigenvalues &amp; Eigenvectors (3×3)</strong></td><td>I</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Relative Extrema — f(x,y)</strong></td><td>II</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Change Order of Integration</strong></td><td>III</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Interval &amp; Radius of Convergence</strong></td><td>IV</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Fourier Series (Full Range)</strong></td><td>V</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Half-Range Sine / Cosine Series</strong></td><td>V</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td>Diagonalization / Consistency (λ,μ)</td><td>I</td><td>✓</td><td>✓</td><td>-</td><td>✓</td><td class="score-orange">3/4 🟠</td></tr>
+    <tr><td>Euler's Theorem + Chain Rule</td><td>II</td><td>✓</td><td>-</td><td>✓</td><td>✓</td><td class="score-orange">3/4 🟠</td></tr>
+    <tr><td>Volume by Triple Integral</td><td>III</td><td>✓</td><td>✓</td><td>✓</td><td>-</td><td class="score-orange">3/4 🟠</td></tr>
+    <tr><td>Alternating / Conditional Convergence</td><td>IV</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td>Parseval's Theorem / Series Sum</td><td>V</td><td>-</td><td>✓</td><td>✓</td><td>✓</td><td class="score-orange">3/4 🟠</td></tr>
+  </table></div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h3>Quick Navigation — By Module</h3>
+  <div class="toc-grid">
+    <div>
+      <div class="toc-mod">Module I — Linear Algebra</div>
+      <a href="#m1q1">🔴 Gauss Elimination + Consistency (4/4)</a>
+      <a href="#m1q2">🔴 Eigenvalues &amp; Eigenvectors 3×3 (4/4)</a>
+      <a href="#m1q3">🟠 Diagonalization (3/4)</a>
+      <div class="toc-mod">Module II — Multivariable Calculus</div>
+      <a href="#m2q1">🔴 Relative Extrema — maxima/minima (4/4)</a>
+      <a href="#m2q2">🟠 Euler's Theorem + Chain Rule (3/4)</a>
+      <a href="#m2q3">🟠 Local Linear Approx + Lagrange (3/4)</a>
+      <div class="toc-mod">Module III — Multiple Integrals</div>
+      <a href="#m3q1">🔴 Change Order of Integration (4/4)</a>
+      <a href="#m3q2">🟠 Volume by Triple Integral (3/4)</a>
+      <a href="#m3q3">🟠 Area / Double Integral (3/4)</a>
+    </div>
+    <div>
+      <div class="toc-mod">Module IV — Series Convergence</div>
+      <a href="#m4q1">🔴 Interval &amp; Radius of Convergence (4/4)</a>
+      <a href="#m4q2">🔴 Absolute / Conditional Convergence (4/4)</a>
+      <a href="#m4q3">🟠 Maclaurin / Taylor Full Expansion (3/4)</a>
+      <div class="toc-mod">Module V — Fourier &amp; Power Series</div>
+      <a href="#m5q1">🔴 Fourier Series — Full Range (4/4)</a>
+      <a href="#m5q2">🔴 Half-Range Sine / Cosine Series (4/4)</a>
+      <a href="#m5q3">🟠 Parseval's Theorem + Deductions (3/4)</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MODULE I ═══════════════ -->
+<div class="mod-wrap m1">
+  <div class="mod-header">
+    <h2>Module I — Linear Algebra</h2>
+    <p>System of equations · Rank · Eigenvalues · Eigenvectors · Diagonalization · Quadratic forms</p>
+  </div>
+
+  <!-- M1 Q1 -->
+  <div class="qcard" id="m1q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Gauss Elimination + Consistency (λ, μ)</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span>
+      <span class="year-chip">Dec 2020</span>
+      <span class="year-chip">Jan 2021</span>
+      <span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Exact Past-Paper Questions</span>
+      <div class="qitem"><span class="qyear">Part a — 7 marks</span><span class="qtext">Solve the system using Gauss elimination: <em>x + y + z = 9, &nbsp;2x + 5y + 7z = 52, &nbsp;2x + y − z = 0</em></span></div>
+      <div class="qitem"><span class="qyear">Part b — 7 marks</span><span class="qtext">Find values of λ and μ for which the system is (i) consistent unique, (ii) consistent with infinite solutions, (iii) inconsistent: <em>x + y + z = 6, &nbsp;x + 2y + 3z = 10, &nbsp;x + 2y + λz = μ</em></span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Gauss Elimination</div>
+        <ol>
+          <li>Write augmented matrix [A|b]</li>
+          <li>Row-reduce to upper triangular (echelon) form using R<sub>i</sub> → R<sub>i</sub> − k·R<sub>j</sub></li>
+          <li>Back-substitute from last equation upwards</li>
+          <li>For consistency check: look at last row [0 0 … 0 | c]. If c≠0 → inconsistent. If c=0 and pivots = n → unique. If c=0 and free variables → infinite.</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Part (a) — Solve by Gauss Elimination [7 marks]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Write augmented matrix</strong>
+          <p>
+            [1 &nbsp;1 &nbsp;1 | 9]<br>
+            [2 &nbsp;5 &nbsp;7 | 52]<br>
+            [2 &nbsp;1 −1 | 0]
+          </p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Eliminate column 1: R₂ → R₂ − 2R₁, &nbsp;R₃ → R₃ − 2R₁</strong>
+          <p>
+            [1 &nbsp;1 &nbsp;1 | 9]<br>
+            [0 &nbsp;3 &nbsp;5 | 34]<br>
+            [0 −1 −3 | −18]
+          </p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Eliminate column 2: R₃ → 3R₃ + R₂</strong>
+          <p>
+            [1 &nbsp;1 &nbsp;1 | 9]<br>
+            [0 &nbsp;3 &nbsp;5 | 34]<br>
+            [0 &nbsp;0 −4 | −20]
+          </p>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Back-substitute</strong>
+          <p>
+            From R₃: <strong>−4z = −20 → z = 5</strong><br>
+            From R₂: <strong>3y + 25 = 34 → y = 3</strong><br>
+            From R₁: <strong>x + 3 + 5 = 9 → x = 1</strong>
+          </p>
+          <span class="math-block">Solution: x = 1, &nbsp;y = 3, &nbsp;z = 5</span>
+        </div></div>
+      </div>
+      <div class="ans">
+        <span class="alabel">Part (b) — Consistency Analysis (λ, μ) [7 marks]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Write augmented matrix</strong>
+          <p>[1 1 1 | 6] &nbsp;[1 2 3 | 10] &nbsp;[1 2 λ | μ]</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>R₂ → R₂ − R₁, &nbsp;R₃ → R₃ − R₁</strong>
+          <p>
+            [1 &nbsp;1 &nbsp;1 | 6]<br>
+            [0 &nbsp;1 &nbsp;2 | 4]<br>
+            [0 &nbsp;1 &nbsp;λ−1 | μ−6]
+          </p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>R₃ → R₃ − R₂</strong>
+          <p>
+            [1 &nbsp;1 &nbsp;1 | 6]<br>
+            [0 &nbsp;1 &nbsp;2 | 4]<br>
+            [0 &nbsp;0 &nbsp;λ−3 | μ−10]
+          </p>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Read off conditions from last row [0 &nbsp;0 &nbsp;λ−3 | μ−10]</strong>
+          <ul>
+            <li><strong>(i) Consistent unique:</strong> λ − 3 ≠ 0 → <strong style="color:#2e7d32">λ ≠ 3</strong> (any μ)</li>
+            <li><strong>(ii) Consistent — infinite solutions:</strong> λ − 3 = 0 AND μ − 10 = 0 → <strong style="color:#1565c0">λ = 3, μ = 10</strong></li>
+            <li><strong>(iii) Inconsistent:</strong> λ − 3 = 0 AND μ − 10 ≠ 0 → <strong style="color:#c62828">λ = 3, μ ≠ 10</strong></li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Always write augmented matrix first. Examiners expect to see ROW OPERATIONS labelled (R₂→R₂−2R₁). Write the final answer as a boxed solution. For consistency, the last row tells the whole story.</p></div>
+    </div>
+  </div>
+
+  <!-- M1 Q2 -->
+  <div class="qcard" id="m1q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Eigenvalues &amp; Eigenvectors (3×3 Matrix)</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span><span class="year-chip">Dec 2020</span><span class="year-chip">Jan 2021</span><span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Typical Question</span>
+      <div class="qitem"><span class="qyear">All papers</span><span class="qtext">Find all eigenvalues and corresponding eigenvectors of A = [[2,1,1],[1,2,1],[1,1,2]]</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method</div>
+        <ol>
+          <li>Characteristic equation: det(A − λI) = 0</li>
+          <li>Solve cubic (look for rational roots first)</li>
+          <li>For each λ: solve (A − λI)x = 0 using row reduction → find null space = eigenvectors</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — A = [[2,1,1],[1,2,1],[1,1,2]]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Characteristic equation det(A − λI) = 0</strong>
+          <p>
+            A − λI = [[2−λ,1,1],[1,2−λ,1],[1,1,2−λ]]<br><br>
+            Let p = 2−λ. Expanding: p(p²−1) − 1(p−1) + 1(1−p)<br>
+            = p(p−1)(p+1) − (p−1) + (1−p)<br>
+            = (p−1)[p(p+1) − 1 − 1]<br>
+            = (p−1)(p² + p − 2)<br>
+            = (p−1)(p+2)(p−1) = (p−1)²(p+2)
+          </p>
+          <p>Substituting p = 2−λ:</p>
+          <span class="math-block">(1−λ)²(4−λ) = 0 &nbsp;→ &nbsp;λ = <strong>1</strong> (mult. 2) &nbsp;and &nbsp;λ = <strong>4</strong> (simple)</span>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Eigenvector for λ = 4</strong>
+          <p>A − 4I = [[-2,1,1],[1,-2,1],[1,1,-2]]</p>
+          <p>R₂ → R₂ + R₁/2: [[−2,1,1],[0,−3/2,3/2],[1,1,−2]] → R₁↔R₃ easier:</p>
+          <p>Row reduce: all rows sum to 0 → x + y + z = constant. From R₁: −2x+y+z=0, R₂: x−2y+z=0. Subtracting: −3x+3y=0 → x=y, then z=x. Eigenvector:</p>
+          <span class="math-block"><strong>v₁ = [1, 1, 1]ᵀ</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Eigenvectors for λ = 1</strong>
+          <p>A − I = [[1,1,1],[1,1,1],[1,1,1]] → rank 1 → null space dimension = 2</p>
+          <p>One equation: x + y + z = 0. Two free variables. Choose:</p>
+          <ul>
+            <li>y=1, z=0 → x=−1: <strong>v₂ = [−1, 1, 0]ᵀ</strong></li>
+            <li>y=0, z=1 → x=−1: <strong>v₃ = [−1, 0, 1]ᵀ</strong></li>
+          </ul>
+          <p>Geometric multiplicity = 2 = algebraic multiplicity → <strong>matrix is diagonalizable</strong></p>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Summary</strong>
+          <div class="table-wrap"><table>
+            <tr><th>Eigenvalue λ</th><th>Multiplicity</th><th>Eigenvector(s)</th></tr>
+            <tr><td><strong>λ = 4</strong></td><td>1</td><td>[1, 1, 1]ᵀ</td></tr>
+            <tr><td><strong>λ = 1</strong></td><td>2</td><td>[−1, 1, 0]ᵀ &nbsp;and &nbsp;[−1, 0, 1]ᵀ</td></tr>
+          </table></div>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>For symmetric matrices: eigenvalues are always real; eigenvectors for distinct eigenvalues are always orthogonal. Check: [1,1,1]·[−1,1,0] = 0 ✓. Saves verification time in exams.</p></div>
+    </div>
+  </div>
+
+  <!-- M1 Q3 -->
+  <div class="qcard" id="m1q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">3/4 Papers 🟠</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Diagonalization of a Matrix</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span><span class="year-chip">Dec 2020</span><span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Typical Question</span>
+      <div class="qitem"><span class="qyear">All papers</span><span class="qtext">Diagonalize A = [[4,1],[2,3]]. Hence find A⁵.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Diagonalization</div>
+        <ol>
+          <li>Find eigenvalues λ₁, λ₂ (distinct → diagonalizable guaranteed)</li>
+          <li>Find eigenvectors v₁, v₂</li>
+          <li>Form P = [v₁ | v₂], &nbsp;D = diag(λ₁, λ₂)</li>
+          <li>Then A = PDP⁻¹ and <strong>Aⁿ = PDⁿP⁻¹</strong></li>
+          <li>Dⁿ = diag(λ₁ⁿ, λ₂ⁿ) — trivial to compute</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — A = [[4,1],[2,3]]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Eigenvalues</strong>
+          <p>det(A−λI) = (4−λ)(3−λ) − 2 = λ² − 7λ + 10 = (λ−2)(λ−5) = 0</p>
+          <span class="math-block"><strong>λ₁ = 2, &nbsp;λ₂ = 5</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Eigenvectors</strong>
+          <p><strong>λ = 2:</strong> A−2I = [[2,1],[2,1]] → 2x+y=0 → y=−2x → <strong>v₁ = [1,−2]ᵀ</strong></p>
+          <p><strong>λ = 5:</strong> A−5I = [[−1,1],[2,−2]] → −x+y=0 → y=x → <strong>v₂ = [1,1]ᵀ</strong></p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Form P and D</strong>
+          <span class="math-block">P = [[1,1],[−2,1]], &nbsp;D = [[2,0],[0,5]]</span>
+          <p>det(P) = 1·1 − 1·(−2) = 3</p>
+          <span class="math-block">P⁻¹ = (1/3)[[1,−1],[2,1]]</span>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Compute A⁵ = PD⁵P⁻¹</strong>
+          <p>D⁵ = diag(2⁵, 5⁵) = diag(32, 3125)</p>
+          <p>PD⁵ = [[1·32, 1·3125],[−2·32, 1·3125]] = [[32,3125],[−64,3125]]</p>
+          <p>A⁵ = PD⁵P⁻¹ = (1/3)[[32,3125],[−64,3125]]·[[1,−1],[2,1]]</p>
+          <p>= (1/3)[[(32+6250),(−32+3125)],[(−64+6250),(64+3125)]]</p>
+          <span class="math-block">A⁵ = (1/3)·[[6282, 3093],[6186, 3189]] = [[2094, 1031],[2062, 1063]]</span>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>If asked to verify: check A = PDP⁻¹ by multiplying out. The key formula examiners look for is <strong>Aⁿ = PDⁿP⁻¹</strong> stated explicitly with D diagonal. A matrix is NOT diagonalizable only if geometric multiplicity &lt; algebraic multiplicity for some eigenvalue.</p></div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ═══════════════ MODULE II ═══════════════ -->
+<div class="mod-wrap m2">
+  <div class="mod-header">
+    <h2>Module II — Multivariable Calculus</h2>
+    <p>Partial derivatives · Chain rule · Euler's theorem · Maxima/minima · Lagrange multipliers · Linear approximation</p>
+  </div>
+
+  <!-- M2 Q1 -->
+  <div class="qcard" id="m2q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Relative Extrema — Maxima &amp; Minima of f(x, y)</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span><span class="year-chip">Dec 2020</span><span class="year-chip">Jan 2021</span><span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Classic KTU Question (all papers)</span>
+      <div class="qitem"><span class="qyear">Most common</span><span class="qtext">Find and classify all critical points of f(x, y) = x³ + y³ − 3xy</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Second Derivative Test</div>
+        <ol>
+          <li>Find ∂f/∂x = 0 and ∂f/∂y = 0 simultaneously → critical points</li>
+          <li>Compute D = f<sub>xx</sub>·f<sub>yy</sub> − (f<sub>xy</sub>)² at each critical point</li>
+          <li>D &lt; 0 → saddle point &nbsp;|&nbsp; D &gt; 0, f<sub>xx</sub> &gt; 0 → local min &nbsp;|&nbsp; D &gt; 0, f<sub>xx</sub> &lt; 0 → local max &nbsp;|&nbsp; D = 0 → test fails</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — f(x,y) = x³ + y³ − 3xy</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Partial derivatives and critical point equations</strong>
+          <p>f<sub>x</sub> = 3x² − 3y = 0 &nbsp;→ &nbsp;<strong>y = x²</strong></p>
+          <p>f<sub>y</sub> = 3y² − 3x = 0 &nbsp;→ &nbsp;<strong>x = y²</strong></p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Solve the system</strong>
+          <p>Substitute y = x² into x = y²: &nbsp;x = (x²)² = x⁴</p>
+          <p>x⁴ − x = 0 &nbsp;→ &nbsp;x(x³ − 1) = 0 &nbsp;→ &nbsp;<strong>x = 0 or x = 1</strong></p>
+          <ul>
+            <li>x = 0 → y = 0 &nbsp;→ &nbsp;Critical point <strong>(0, 0)</strong></li>
+            <li>x = 1 → y = 1 &nbsp;→ &nbsp;Critical point <strong>(1, 1)</strong></li>
+          </ul>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Second derivatives</strong>
+          <p>f<sub>xx</sub> = 6x, &nbsp;f<sub>yy</sub> = 6y, &nbsp;f<sub>xy</sub> = −3</p>
+          <p>D = f<sub>xx</sub>·f<sub>yy</sub> − (f<sub>xy</sub>)² = 36xy − 9</p>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Classify critical points</strong>
+          <div class="table-wrap"><table>
+            <tr><th>Point</th><th>D = 36xy − 9</th><th>f<sub>xx</sub> = 6x</th><th>Classification</th></tr>
+            <tr><td>(0, 0)</td><td>−9 &lt; 0</td><td>0</td><td><strong style="color:#c62828">Saddle point</strong></td></tr>
+            <tr><td>(1, 1)</td><td>27 &gt; 0</td><td>6 &gt; 0</td><td><strong style="color:#2e7d32">Local minimum</strong></td></tr>
+          </table></div>
+          <p>Minimum value: f(1,1) = 1 + 1 − 3 = <strong>−1</strong></p>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Always make a table of (point, D, f<sub>xx</sub>, conclusion) — examiners look for this explicitly. State f-value at minimum/maximum. If D=0 the test is inconclusive — say so.</p></div>
+    </div>
+  </div>
+
+  <!-- M2 Q2 -->
+  <div class="qcard" id="m2q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">3/4 Papers 🟠</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Euler's Theorem + Chain Rule</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span><span class="year-chip">Jan 2021</span><span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Typical Two-Part Question</span>
+      <div class="qitem"><span class="qyear">Part a</span><span class="qtext">If u = (x³ + y³)/(x + y), verify Euler's theorem and find x(∂u/∂x) + y(∂u/∂y)</span></div>
+      <div class="qitem"><span class="qyear">Part b</span><span class="qtext">If z = xy², x = sin t, y = cos t, find dz/dt using chain rule. Verify by direct substitution.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Euler's Theorem</div>
+        <p>If f(x,y) is homogeneous of degree <em>n</em>: &nbsp;<strong>x·∂f/∂x + y·∂f/∂y = n·f</strong></p>
+        <p>To check degree: f(tx, ty) = tⁿ·f(x,y). Degree = n.</p>
+        <p><strong>Chain Rule:</strong> dz/dt = (∂z/∂x)(dx/dt) + (∂z/∂y)(dy/dt)</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">Part (a) — Euler's Theorem [7 marks]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Check degree of homogeneity</strong>
+          <p>u(tx, ty) = ((tx)³ + (ty)³)/(tx + ty) = t³(x³+y³)/t(x+y) = <strong>t²</strong>·u(x,y)</p>
+          <p>∴ u is homogeneous of degree <strong>n = 2</strong></p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>By Euler's theorem</strong>
+          <span class="math-block">x·∂u/∂x + y·∂u/∂y = 2u = <strong>2(x³ + y³)/(x + y)</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Verify by direct computation of ∂u/∂x</strong>
+          <p>u = (x³+y³)/(x+y). Using quotient rule:</p>
+          <p>∂u/∂x = [3x²(x+y) − (x³+y³)·1]/(x+y)² = [2x³ − y³ + 3x²y]/(x+y)²</p>
+          <p>Similarly: ∂u/∂y = [2y³ − x³ + 3xy²]/(x+y)²</p>
+          <p>x·∂u/∂x + y·∂u/∂y = [2x⁴+3x³y−xy³ + 2y⁴+3xy³−x³y]/(x+y)²</p>
+          <p>= [2x⁴+2x³y+2xy³+2y⁴]/(x+y)² = 2(x³+y³)(x+y)/(x+y)² = <strong>2(x³+y³)/(x+y) = 2u ✓</strong></p>
+        </div></div>
+      </div>
+      <div class="ans">
+        <span class="alabel">Part (b) — Chain Rule [7 marks]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Partial derivatives and rates</strong>
+          <p>z = xy², &nbsp;∂z/∂x = y², &nbsp;∂z/∂y = 2xy</p>
+          <p>x = sin t → dx/dt = cos t; &nbsp;y = cos t → dy/dt = −sin t</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Apply chain rule</strong>
+          <p>dz/dt = y²·cos t + 2xy·(−sin t)</p>
+          <p>= cos²t · cos t − 2 sin t · cos t · sin t</p>
+          <span class="math-block"><strong>dz/dt = cos³t − 2 sin²t cos t = cos t(cos²t − 2 sin²t)</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Verify by direct substitution</strong>
+          <p>z = sin t · cos²t &nbsp;→ &nbsp;dz/dt = cos t·cos²t + sin t·2cos t·(−sin t) = cos³t − 2sin²t cos t &nbsp;✓</p>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>For Euler's: ALWAYS state degree first, then quote the theorem, then either use it directly or verify. Examiners want to see: (i) degree identification, (ii) theorem statement, (iii) application. 3 clear steps = full marks.</p></div>
+    </div>
+  </div>
+
+  <!-- M2 Q3 -->
+  <div class="qcard" id="m2q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">3/4 Papers 🟠</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Local Linear Approximation + Errors</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span><span class="year-chip">Dec 2020</span><span class="year-chip">Jan 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Typical Two-Part Question</span>
+      <div class="qitem"><span class="qyear">Part a</span><span class="qtext">Find the approximate value of f(3.03, 3.96) where f(x, y) = √(x² + y²)</span></div>
+      <div class="qitem"><span class="qyear">Part b</span><span class="qtext">The area of a triangle is given by A = (1/2)ab sin C. Find the maximum percentage error in A if errors of 1% each occur in a, b and C (where C = π/6).</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Total Differential</div>
+        <p>df = (∂f/∂x)dx + (∂f/∂y)dy</p>
+        <p>dx = change in x, dy = change in y from a nearby known point</p>
+        <p><strong>Percentage error:</strong> dA/A × 100 ≤ |∂A/∂a·da/A|×100 + |∂A/∂b·db/A|×100 + |∂A/∂C·dC/A|×100</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">Part (a) — Linear Approximation [7 marks]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Choose nearby point where f is easy to compute</strong>
+          <p>Use (x₀,y₀) = (3, 4) &nbsp;→ &nbsp;f(3,4) = √(9+16) = <strong>5</strong></p>
+          <p>dx = 3.03 − 3 = 0.03, &nbsp;dy = 3.96 − 4 = −0.04</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Compute partial derivatives at (3, 4)</strong>
+          <p>∂f/∂x = x/√(x²+y²) = 3/5 = 0.6</p>
+          <p>∂f/∂y = y/√(x²+y²) = 4/5 = 0.8</p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Apply total differential</strong>
+          <p>df = 0.6(0.03) + 0.8(−0.04) = 0.018 − 0.032 = −0.014</p>
+          <span class="math-block"><strong>f(3.03, 3.96) ≈ 5 + (−0.014) = 4.986</strong></span>
+        </div></div>
+      </div>
+      <div class="ans">
+        <span class="alabel">Part (b) — Maximum Percentage Error [7 marks]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Total differential of A = (1/2)ab sin C</strong>
+          <p>dA = (∂A/∂a)da + (∂A/∂b)db + (∂A/∂C)dC</p>
+          <p>∂A/∂a = (1/2)b sin C, &nbsp;∂A/∂b = (1/2)a sin C, &nbsp;∂A/∂C = (1/2)ab cos C</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Divide by A = (1/2)ab sin C</strong>
+          <p>dA/A = da/a + db/b + (cos C / sin C)dC = da/a + db/b + cot C · dC</p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Maximum % error (take absolute values)</strong>
+          <p>Given: da/a = db/b = 1% = 0.01, dC = 1% of C = 0.01·(π/6)</p>
+          <p>cot(π/6) = √3</p>
+          <p>|dA/A|×100 ≤ 1 + 1 + √3 × (0.01π/6 × 100)</p>
+          <p>= 2 + √3 × (π/6) ≈ 2 + 1.732 × 0.5236 ≈ 2 + 0.907 ≈ <strong>2.907%</strong></p>
+          <span class="math-block">Maximum % error in A ≈ <strong>2 + π√3/6 ≈ 2.91%</strong></span>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>For linear approximation: ALWAYS pick a nearby "round" point where you can compute f exactly. 3.03→3, 3.96→4. For error problems: divide dA by A immediately to get relative error — cleanest approach.</p></div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ═══════════════ MODULE III ═══════════════ -->
+<div class="mod-wrap m3">
+  <div class="mod-header">
+    <h2>Module III — Multiple Integrals</h2>
+    <p>Double integrals · Change of order · Triple integrals · Area · Volume · Polar coordinates</p>
+  </div>
+
+  <!-- M3 Q1 -->
+  <div class="qcard" id="m3q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Change Order of Integration (Double Integral)</span>
+      <span class="alert-badge">⚡ Must Know — e^(y²) type cannot integrate without changing order!</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span><span class="year-chip">Dec 2020</span><span class="year-chip">Jan 2021</span><span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Typical Question</span>
+      <div class="qitem"><span class="qyear">Classic form</span><span class="qtext">Evaluate ∫₀¹∫ₓ¹ e^(y²) dy dx by changing the order of integration</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Change Order</div>
+        <ol>
+          <li>Sketch the region R from the given limits</li>
+          <li>Describe R with x as outer variable (instead of y)</li>
+          <li>Write new limits accordingly</li>
+          <li>Evaluate — now the inner integral is tractable</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Identify the region from original limits</strong>
+          <p>x: 0 to 1 &nbsp;(outer), &nbsp;y: x to 1 &nbsp;(inner)</p>
+          <p>Region R: bounded by y = x (line), y = 1 (top), x = 0 (left)</p>
+          <p>This is the triangle with vertices (0,0), (1,1), (0,1)</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Re-describe region with y as outer variable</strong>
+          <p>For fixed y ∈ [0,1]: x runs from 0 to y (since y ≥ x in original region)</p>
+          <span class="math-block">New integral: ∫₀¹∫₀ʸ e^(y²) dx dy</span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Evaluate inner integral (x-integration)</strong>
+          <p>∫₀ʸ e^(y²) dx = e^(y²) · [x]₀ʸ = y·e^(y²)</p>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Evaluate outer integral</strong>
+          <p>∫₀¹ y·e^(y²) dy</p>
+          <p>Let u = y² → du = 2y dy → y dy = du/2</p>
+          <p>= (1/2)∫₀¹ e^u du = (1/2)[e^u]₀¹</p>
+          <span class="math-block"><strong>= (1/2)(e − 1) = (e − 1)/2</strong></span>
+        </div></div>
+      </div>
+      <div class="warn-box"><div class="label">Why We Must Change Order</div><p>∫ e^(y²) dy has no closed form (it's the error function). By changing order, e^(y²) becomes a constant w.r.t. x, allowing evaluation. This is the ONLY reason to change order — always check if inner integral is tractable first.</p></div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Always draw/describe the region. Wrong limits are the #1 mistake. State clearly: "Original region: y from x to 1, x from 0 to 1. After change: x from 0 to y, y from 0 to 1."</p></div>
+    </div>
+  </div>
+
+  <!-- M3 Q2 -->
+  <div class="qcard" id="m3q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">3/4 Papers 🟠</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Volume by Triple Integral</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span><span class="year-chip">Dec 2020</span><span class="year-chip">Jan 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Typical Question</span>
+      <div class="qitem"><span class="qyear">Common form</span><span class="qtext">Find the volume of the solid bounded by the planes x = 0, y = 0, z = 0 and the plane 2x + y + z = 6 (first octant)</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Volume by Triple Integral</div>
+        <p>V = ∭ dV = ∫∫∫ dz dy dx</p>
+        <p>Step 1: z from 0 to z<sub>top</sub>(x,y). &nbsp;Step 2: y limits from projection onto xy-plane. &nbsp;Step 3: x limits.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — Volume under 2x + y + z = 6</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Express z: z = 6 − 2x − y. Limits for z: 0 to 6−2x−y</strong></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Project onto xy-plane: z ≥ 0 requires 6−2x−y ≥ 0 → y ≤ 6−2x</strong>
+          <p>For x ≥ 0: y from 0 to 6−2x. For x ≤ 3 (when 6−2x ≥ 0).</p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Set up triple integral</strong>
+          <span class="math-block">V = ∫₀³∫₀^(6−2x)∫₀^(6−2x−y) dz dy dx</span>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Integrate z first</strong>
+          <p>∫₀^(6−2x−y) dz = 6−2x−y</p>
+        </div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Integrate y</strong>
+          <p>∫₀^(6−2x)(6−2x−y)dy = [(6−2x)y − y²/2]₀^(6−2x)</p>
+          <p>= (6−2x)² − (6−2x)²/2 = (6−2x)²/2</p>
+        </div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Integrate x</strong>
+          <p>V = ∫₀³ (6−2x)²/2 dx = (1/2)∫₀³(6−2x)² dx</p>
+          <p>Let u = 6−2x → du = −2dx, x:0→3 means u:6→0</p>
+          <p>= (1/2)·(−1/2)∫₆⁰ u² du = (1/4)∫₀⁶ u² du = (1/4)[u³/3]₀⁶ = (1/4)(216/3)</p>
+          <span class="math-block"><strong>V = 216/12 = 18 cubic units</strong></span>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Order of integration: z innermost (easiest), then y, then x. Always find the projection region (xy-plane intersection) first — that determines outer limits. Use substitution for the final integral to avoid algebra errors.</p></div>
+    </div>
+  </div>
+
+  <!-- M3 Q3 -->
+  <div class="qcard" id="m3q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">3/4 Papers 🟠</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Area Between Curves — Double Integral</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span><span class="year-chip">Dec 2020</span><span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Typical Question</span>
+      <div class="qitem"><span class="qyear">Common</span><span class="qtext">Find the area of the region bounded by the parabolas y = x² and y = 4x − x² using double integration</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method</div>
+        <p>Area = ∬<sub>R</sub> dA = ∫∫ dy dx, where R is region between the two curves.</p>
+        <p>Step 1: Find intersection points (solve simultaneously). Step 2: Set limits. Step 3: Integrate.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Find intersection points</strong>
+          <p>x² = 4x − x² &nbsp;→ &nbsp;2x² − 4x = 0 &nbsp;→ &nbsp;2x(x−2) = 0</p>
+          <p><strong>x = 0 and x = 2</strong> &nbsp;→ &nbsp;points (0,0) and (2,4)</p>
+          <p>For 0 ≤ x ≤ 2: check x=1 → y=1 (parabola 1) vs y=3 (parabola 2). So y = 4x−x² is ABOVE y = x².</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Set up double integral</strong>
+          <span class="math-block">A = ∫₀²∫_{x²}^{4x−x²} dy dx</span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Inner integral</strong>
+          <p>∫_{x²}^{4x−x²} dy = (4x−x²) − x² = 4x − 2x²</p>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Outer integral</strong>
+          <p>A = ∫₀²(4x − 2x²)dx = [2x² − 2x³/3]₀²</p>
+          <p>= 2(4) − 2(8)/3 = 8 − 16/3 = 24/3 − 16/3</p>
+          <span class="math-block"><strong>A = 8/3 square units</strong></span>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Always check WHICH curve is on top by testing a point between intersections. Writing "y from lower curve to upper curve" makes limits clear to examiners. Area must be positive — if negative, swap limits.</p></div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ═══════════════ MODULE IV ═══════════════ -->
+<div class="mod-wrap m4">
+  <div class="mod-header">
+    <h2>Module IV — Sequences &amp; Series</h2>
+    <p>Convergence tests · Power series · Radius of convergence · Alternating series · Taylor expansions</p>
+  </div>
+
+  <!-- M4 Q1 -->
+  <div class="qcard" id="m4q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Interval &amp; Radius of Convergence of Power Series</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span><span class="year-chip">Dec 2020</span><span class="year-chip">Jan 2021</span><span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Typical Two-Part Question</span>
+      <div class="qitem"><span class="qyear">Part a</span><span class="qtext">Find the radius of convergence and interval of convergence of Σ (−1)ⁿ(x−2)ⁿ/n (from n=1 to ∞)</span></div>
+      <div class="qitem"><span class="qyear">Part b</span><span class="qtext">Find the radius and interval of convergence of Σ n!·xⁿ/nⁿ (from n=1 to ∞)</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Key Formulas</div>
+        <p><strong>Ratio Test:</strong> R = lim|aₙ/aₙ₊₁| &nbsp;or &nbsp;ρ = lim|aₙ₊₁/aₙ|. Converges if ρ &lt; 1.</p>
+        <p><strong>Root Test:</strong> R = 1/limsup|aₙ|^(1/n)</p>
+        <p><strong>Endpoints:</strong> Must test x = center ± R separately (ratio/root test inconclusive there).</p>
+        <p>For Σ cₙ(x−a)ⁿ: R = lim|cₙ/cₙ₊₁|. Interval: (a−R, a+R) plus checked endpoints.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">Part (a) — Σ (−1)ⁿ(x−2)ⁿ/n [7 marks]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Apply Ratio Test</strong>
+          <p>aₙ = (−1)ⁿ(x−2)ⁿ/n</p>
+          <p>|aₙ₊₁/aₙ| = |(x−2)^(n+1)/(n+1)| · |n/(x−2)ⁿ| = |x−2| · n/(n+1)</p>
+          <p>As n→∞: &nbsp;ρ = |x−2| · 1 = |x−2|</p>
+          <p>Converges when |x−2| &lt; 1 &nbsp;→ &nbsp;<strong>R = 1, center x = 2</strong></p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Check endpoints</strong>
+          <p><strong>x = 3</strong> (|x−2|=1): Σ (−1)ⁿ/n → alternating harmonic series → <strong>converges</strong> (AST)</p>
+          <p><strong>x = 1</strong> (|x−2|=1): Σ (−1)ⁿ(−1)ⁿ/n = Σ 1/n → harmonic series → <strong>diverges</strong></p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Conclusion</strong>
+          <span class="math-block"><strong>R = 1, &nbsp;Interval of convergence: (1, 3]</strong></span>
+        </div></div>
+      </div>
+      <div class="ans">
+        <span class="alabel">Part (b) — Σ n!·xⁿ/nⁿ [7 marks]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Apply Ratio Test</strong>
+          <p>aₙ = n!·xⁿ/nⁿ</p>
+          <p>|aₙ₊₁/aₙ| = |(n+1)!·xⁿ⁺¹/(n+1)^(n+1)| · |nⁿ/(n!·xⁿ)|</p>
+          <p>= |x|·(n+1)·nⁿ/(n+1)^(n+1) = |x|·nⁿ/(n+1)ⁿ = |x|·(n/(n+1))ⁿ</p>
+          <p>As n→∞: &nbsp;(n/(n+1))ⁿ = (1−1/(n+1))ⁿ → e⁻¹ = 1/e</p>
+          <p>ρ = |x|/e. Converges when |x|/e &lt; 1 → |x| &lt; e</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Conclusion</strong>
+          <span class="math-block"><strong>R = e, &nbsp;Interval of convergence: (−e, e)</strong></span>
+          <p>(Endpoints require further analysis — typically asked to leave as open interval for this type)</p>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>ALWAYS check BOTH endpoints after finding R. The interval can be open, closed, or half-open depending on what happens at the endpoints. Forgetting endpoint checks = losing 2–3 marks guaranteed.</p></div>
+    </div>
+  </div>
+
+  <!-- M4 Q2 -->
+  <div class="qcard" id="m4q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Absolute &amp; Conditional Convergence — Alternating Series</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span><span class="year-chip">Dec 2020</span><span class="year-chip">Jan 2021</span><span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Typical Question</span>
+      <div class="qitem"><span class="qyear">Part a</span><span class="qtext">Test Σ (−1)ⁿ⁺¹/√n for absolute and conditional convergence</span></div>
+      <div class="qitem"><span class="qyear">Part b</span><span class="qtext">Determine whether Σ (−1)ⁿ · n/(n²+1) converges absolutely, conditionally, or diverges</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Definitions</div>
+        <p><strong>Absolutely convergent:</strong> Σ|aₙ| converges</p>
+        <p><strong>Conditionally convergent:</strong> Σaₙ converges BUT Σ|aₙ| diverges</p>
+        <p><strong>Alternating Series Test (AST):</strong> Σ(−1)ⁿbₙ converges if (i) bₙ decreasing, (ii) bₙ→0</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">Part (a) — Σ (−1)ⁿ⁺¹/√n [7 marks]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Test for absolute convergence: Σ|aₙ| = Σ 1/√n = Σ n^(−1/2)</strong>
+          <p>p-series with p = 1/2 &lt; 1 → <strong>diverges</strong></p>
+          <p>∴ Series is NOT absolutely convergent</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Test for conditional convergence (AST): bₙ = 1/√n</strong>
+          <p>(i) bₙ decreasing: 1/√n &gt; 1/√(n+1) ✓ (since √n &lt; √(n+1))</p>
+          <p>(ii) lim bₙ = lim 1/√n = 0 ✓</p>
+          <p>By AST: <strong>series converges</strong></p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content">
+          <span class="math-block"><strong>Conclusion: Conditionally convergent (not absolutely convergent)</strong></span>
+        </div></div>
+      </div>
+      <div class="ans">
+        <span class="alabel">Part (b) — Σ (−1)ⁿ · n/(n²+1) [7 marks]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Test absolute convergence: Σ n/(n²+1)</strong>
+          <p>Limit comparison with Σ 1/n: lim [n/(n²+1)] / (1/n) = lim n²/(n²+1) = 1 ≠ 0, finite</p>
+          <p>Since Σ 1/n diverges → <strong>Σ n/(n²+1) diverges</strong> → not absolutely convergent</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>AST: bₙ = n/(n²+1)</strong>
+          <p>(i) Show bₙ decreasing: f(x) = x/(x²+1), f'(x) = (1−x²)/(x²+1)² &lt; 0 for x &gt; 1 ✓</p>
+          <p>(ii) lim n/(n²+1) = 0 ✓</p>
+          <p>By AST: <strong>series converges</strong></p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content">
+          <span class="math-block"><strong>Conclusion: Conditionally convergent</strong></span>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Always test absolute convergence FIRST (take absolute values, apply p-series/comparison). Then test conditional convergence with AST. State both results clearly. The examiner checks three things: absolute test, AST test, final conclusion.</p></div>
+    </div>
+  </div>
+
+  <!-- M4 Q3 -->
+  <div class="qcard" id="m4q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">3/4 Papers 🟠</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Maclaurin / Taylor Series — Full Expansion</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span><span class="year-chip">Dec 2020</span><span class="year-chip">Jan 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Typical Two-Part Question</span>
+      <div class="qitem"><span class="qyear">Part a</span><span class="qtext">Find the Maclaurin series for f(x) = ln(1+x) and determine its interval of convergence</span></div>
+      <div class="qitem"><span class="qyear">Part b</span><span class="qtext">Expand f(x) = sin x in a Taylor series about x = π/4 up to the third-degree term</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method</div>
+        <p><strong>Maclaurin:</strong> f(x) = f(0) + f'(0)x + f''(0)x²/2! + f'''(0)x³/3! + …</p>
+        <p><strong>Taylor about a:</strong> f(x) = f(a) + f'(a)(x−a) + f''(a)(x−a)²/2! + …</p>
+        <p><strong>Key series to know:</strong> eˣ, sin x, cos x, ln(1+x), (1+x)^n</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">Part (a) — Maclaurin series for ln(1+x) [7 marks]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Compute derivatives at x = 0</strong>
+          <div class="table-wrap"><table>
+            <tr><th>n</th><th>fⁿ(x)</th><th>fⁿ(0)</th></tr>
+            <tr><td>0</td><td>ln(1+x)</td><td>0</td></tr>
+            <tr><td>1</td><td>1/(1+x)</td><td>1</td></tr>
+            <tr><td>2</td><td>−1/(1+x)²</td><td>−1</td></tr>
+            <tr><td>3</td><td>2/(1+x)³</td><td>2</td></tr>
+            <tr><td>4</td><td>−6/(1+x)⁴</td><td>−6</td></tr>
+            <tr><td>n</td><td>(−1)^(n−1)(n−1)!/(1+x)ⁿ</td><td>(−1)^(n−1)(n−1)!</td></tr>
+          </table></div>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Write series</strong>
+          <p>fⁿ(0)/n! = (−1)^(n−1)(n−1)!/n! = (−1)^(n−1)/n</p>
+          <span class="math-block">ln(1+x) = x − x²/2 + x³/3 − x⁴/4 + … = <strong>Σ (−1)^(n+1) xⁿ/n</strong> &nbsp;(n=1 to ∞)</span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Interval of convergence</strong>
+          <p>Ratio test: R = 1. At x = 1: Σ(−1)^(n+1)/n converges (AST). At x = −1: Σ −1/n diverges.</p>
+          <span class="math-block"><strong>Interval: (−1, 1]</strong></span>
+        </div></div>
+      </div>
+      <div class="ans">
+        <span class="alabel">Part (b) — Taylor series for sin x about x = π/4 [7 marks]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Compute f and derivatives at a = π/4</strong>
+          <div class="table-wrap"><table>
+            <tr><th>n</th><th>fⁿ(x)</th><th>fⁿ(π/4)</th></tr>
+            <tr><td>0</td><td>sin x</td><td>1/√2</td></tr>
+            <tr><td>1</td><td>cos x</td><td>1/√2</td></tr>
+            <tr><td>2</td><td>−sin x</td><td>−1/√2</td></tr>
+            <tr><td>3</td><td>−cos x</td><td>−1/√2</td></tr>
+          </table></div>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Write Taylor series</strong>
+          <p>Let h = x − π/4:</p>
+          <span class="math-block">sin x = (1/√2)[1 + h − h²/2! − h³/3! + h⁴/4! + …]</span>
+          <span class="math-block">= <strong>(1/√2)[1 + (x−π/4) − (x−π/4)²/2 − (x−π/4)³/6 + …]</strong></span>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Memorize: ln(1+x) = x − x²/2 + x³/3 − … and eˣ = 1 + x + x²/2! + … If asked for interval of convergence on a Taylor series, always check endpoints. For Taylor: make a derivatives table — fastest and clearest approach.</p></div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ═══════════════ MODULE V ═══════════════ -->
+<div class="mod-wrap m5">
+  <div class="mod-header">
+    <h2>Module V — Fourier Series &amp; Power Series</h2>
+    <p>Full Fourier series · Half-range sine/cosine · Fourier coefficients · Parseval's theorem · Deductions</p>
+  </div>
+
+  <!-- M5 Q1 -->
+  <div class="qcard" id="m5q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Fourier Series — Full Range (−π, π) or (0, 2π)</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span><span class="year-chip">Dec 2020</span><span class="year-chip">Jan 2021</span><span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Classic Question — appeared every year</span>
+      <div class="qitem"><span class="qyear">All papers</span><span class="qtext">Find the Fourier series of f(x) = x in (−π, π). Hence deduce that 1 − 1/3 + 1/5 − 1/7 + … = π/4</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Fourier Series Formulas on (−π, π)</div>
+        <p>f(x) = a₀/2 + Σ [aₙcos(nx) + bₙsin(nx)]</p>
+        <p><strong>a₀ = (1/π)∫₋π^π f(x) dx</strong></p>
+        <p><strong>aₙ = (1/π)∫₋π^π f(x)cos(nx) dx</strong></p>
+        <p><strong>bₙ = (1/π)∫₋π^π f(x)sin(nx) dx</strong></p>
+        <p><strong>Shortcut:</strong> If f is ODD → all aₙ = 0. &nbsp;If f is EVEN → all bₙ = 0.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — f(x) = x on (−π, π)</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Check symmetry</strong>
+          <p>f(−x) = −x = −f(x) → f is <strong>odd</strong></p>
+          <p>∴ a₀ = 0 and aₙ = 0 for all n (odd × even = odd, integrates to 0 over symmetric interval)</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Compute bₙ (using symmetry: integrate over [0,π] and double)</strong>
+          <p>bₙ = (1/π)∫₋π^π x·sin(nx) dx = (2/π)∫₀^π x·sin(nx) dx</p>
+          <p>Integration by parts: u = x, dv = sin(nx)dx → du = dx, v = −cos(nx)/n</p>
+          <p>= (2/π){[−x·cos(nx)/n]₀^π + (1/n)∫₀^π cos(nx) dx}</p>
+          <p>= (2/π){−π·cos(nπ)/n + [sin(nx)/n²]₀^π}</p>
+          <p>= (2/π){−π·(−1)ⁿ/n + 0}</p>
+          <span class="math-block"><strong>bₙ = 2(−1)^(n+1)/n</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Write Fourier series</strong>
+          <span class="math-block">f(x) = x = 2Σ (−1)^(n+1)/n · sin(nx) &nbsp;(n=1 to ∞)</span>
+          <span class="math-block">= 2[sin x − sin(2x)/2 + sin(3x)/3 − sin(4x)/4 + …]</span>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Deduce π/4 series</strong>
+          <p>Put x = π/2 (where f is continuous, so series = f(π/2) = π/2):</p>
+          <p>π/2 = 2[sin(π/2) − sin(π)/2 + sin(3π/2)/3 − sin(2π)/4 + sin(5π/2)/5 − …]</p>
+          <p>= 2[1 − 0 − 1/3 + 0 + 1/5 − 0 − 1/7 + …]</p>
+          <p>= 2[1 − 1/3 + 1/5 − 1/7 + …]</p>
+          <span class="math-block"><strong>∴ 1 − 1/3 + 1/5 − 1/7 + … = π/4</strong> &nbsp;(Leibniz formula)</span>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>ALWAYS check even/odd first — saves computing a₀ and aₙ. State "f is odd, therefore aₙ = 0". For deduction: substitute a specific x where you know f(x) exactly and the series has a pattern. Common substitutions: x=π/2 gives Leibniz, x=π gives another result.</p></div>
+    </div>
+  </div>
+
+  <!-- M5 Q2 -->
+  <div class="qcard" id="m5q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Half-Range Cosine Series</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span><span class="year-chip">Dec 2020</span><span class="year-chip">Jan 2021</span><span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Classic Question</span>
+      <div class="qitem"><span class="qyear">All papers</span><span class="qtext">Find the half-range cosine series of f(x) = x for 0 &lt; x &lt; π. Hence find the sum 1 + 1/9 + 1/25 + … = π²/8</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Half-Range Formulas on [0, L]</div>
+        <p><strong>Cosine series (even extension):</strong></p>
+        <p>a₀ = (2/L)∫₀^L f(x) dx</p>
+        <p>aₙ = (2/L)∫₀^L f(x)cos(nπx/L) dx</p>
+        <p>f(x) = a₀/2 + Σ aₙ cos(nπx/L) &nbsp;[bₙ = 0]</p>
+        <p><strong>Sine series (odd extension):</strong></p>
+        <p>bₙ = (2/L)∫₀^L f(x)sin(nπx/L) dx</p>
+        <p>f(x) = Σ bₙ sin(nπx/L) &nbsp;[aₙ = 0]</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — Half-Range Cosine of f(x) = x on [0, π]</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Compute a₀</strong>
+          <p>a₀ = (2/π)∫₀^π x dx = (2/π)[x²/2]₀^π = (2/π)·π²/2 = <strong>π</strong></p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Compute aₙ (L = π, so cos(nπx/π) = cos(nx))</strong>
+          <p>aₙ = (2/π)∫₀^π x·cos(nx) dx</p>
+          <p>By parts: u=x, dv=cos(nx)dx → v = sin(nx)/n</p>
+          <p>= (2/π){[x·sin(nx)/n]₀^π − ∫₀^π sin(nx)/n dx}</p>
+          <p>= (2/π){0 − (1/n)[−cos(nx)/n]₀^π}</p>
+          <p>= (2/π)·(1/n²)[cos(nπ) − cos(0)]</p>
+          <p>= (2/π)·(1/n²)[(−1)ⁿ − 1]</p>
+          <ul>
+            <li>n even: aₙ = 0</li>
+            <li>n odd: aₙ = (2/π)·(−2/n²) = <strong>−4/(πn²)</strong></li>
+          </ul>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Write the series (n = 2k−1 for odd terms)</strong>
+          <span class="math-block">x = π/2 − (4/π)[cos x + cos(3x)/9 + cos(5x)/25 + …]</span>
+          <span class="math-block">x = π/2 − (4/π) Σ cos((2k−1)x)/(2k−1)² &nbsp;(k=1 to ∞)</span>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Deduce sum 1 + 1/9 + 1/25 + … = π²/8</strong>
+          <p>Put x = 0 (where f is continuous, series converges to f(0) = 0):</p>
+          <p>0 = π/2 − (4/π)[1 + 1/9 + 1/25 + …]</p>
+          <p>(4/π)[1 + 1/9 + 1/25 + …] = π/2</p>
+          <span class="math-block"><strong>1 + 1/9 + 1/25 + … = Σ 1/(2k−1)² = π²/8</strong></span>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>For half-range: state whether you're using cosine (even extension) or sine (odd extension). Separate n=even and n=odd cases for aₙ. Write first 3 non-zero terms explicitly. For deduction: x=0 gives cosine-series deductions, x=L/2 gives alternating deductions.</p></div>
+    </div>
+  </div>
+
+  <!-- M5 Q3 -->
+  <div class="qcard" id="m5q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">3/4 Papers 🟠</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Parseval's Theorem — Sum of Series</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2020</span><span class="year-chip">Jan 2021</span><span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Typical Question</span>
+      <div class="qitem"><span class="qyear">Standard</span><span class="qtext">Using Parseval's identity applied to the Fourier series of f(x) = x on (−π, π), show that Σ 1/n² = π²/6</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Parseval's Identity</div>
+        <p>For Fourier series of f on (−π, π):</p>
+        <p><strong>(1/π)∫₋π^π [f(x)]² dx = a₀²/2 + Σ (aₙ² + bₙ²)</strong></p>
+        <p>For half-range cosine on [0, L]:</p>
+        <p><strong>(2/L)∫₀^L [f(x)]² dx = a₀²/2 + Σ aₙ²</strong></p>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — Parseval's on f(x) = x, (−π, π)</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Recall Fourier coefficients of f(x) = x</strong>
+          <p>From Q1 above: a₀ = 0, aₙ = 0, bₙ = 2(−1)^(n+1)/n</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Compute LHS of Parseval's identity</strong>
+          <p>(1/π)∫₋π^π x² dx = (1/π)·[x³/3]₋π^π = (1/π)·(2π³/3) = <strong>2π²/3</strong></p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Compute RHS</strong>
+          <p>a₀²/2 + Σ(aₙ² + bₙ²) = 0 + Σ bₙ² = Σ [2(−1)^(n+1)/n]² = Σ 4/n²</p>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Equate and solve</strong>
+          <p>2π²/3 = 4·Σ 1/n²</p>
+          <span class="math-block"><strong>Σ 1/n² = π²/6 &nbsp;(Basel problem)</strong></span>
+        </div></div>
+      </div>
+      <div class="ans">
+        <span class="alabel">Bonus — Σ 1/n⁴ = π⁴/90 (using Parseval on f(x)=x²)</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Fourier series of f(x) = x² on (−π, π)</strong>
+          <p>f is even → bₙ = 0</p>
+          <p>a₀ = (1/π)∫₋π^π x² dx = 2π²/3</p>
+          <p>aₙ = (2/π)∫₀^π x²cos(nx) dx = 4(−1)ⁿ/n² (by parts twice)</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Apply Parseval's</strong>
+          <p>(1/π)∫₋π^π x⁴ dx = a₀²/2 + Σaₙ²</p>
+          <p>2π⁴/5 = (1/2)(2π²/3)² + Σ 16/n⁴</p>
+          <p>2π⁴/5 = 2π⁴/9 + 16·Σ1/n⁴</p>
+          <p>16·Σ1/n⁴ = 2π⁴/5 − 2π⁴/9 = 2π⁴(9−5)/45 = 8π⁴/45</p>
+          <span class="math-block"><strong>Σ 1/n⁴ = π⁴/90</strong></span>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Parseval's is a 2-step process: (1) compute the integral of [f(x)]² on LHS, (2) plug in Fourier coefficients on RHS, equate. The examiner wants both sides computed explicitly before you equate. State Parseval's formula first, then apply it.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="background:linear-gradient(135deg,#0d1b2a,#1b3a4b);color:#fff;text-align:center;padding:50px 20px;margin-top:40px">
+  <h2 style="font-size:28px;margin-bottom:12px">Part B Complete — 15 Question Types Covered</h2>
+  <p style="opacity:.8;max-width:600px;margin:0 auto 20px">All 5 modules · Frequency-ranked · Full 14-mark worked solutions · Exam tips per question</p>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:24px">
+    <span style="background:rgba(255,255,255,.12);border-radius:20px;padding:8px 18px;font-size:13px">Module I: Gauss + Eigenvalues + Diagonalization</span>
+    <span style="background:rgba(255,255,255,.12);border-radius:20px;padding:8px 18px;font-size:13px">Module II: Extrema + Euler + Approx</span>
+    <span style="background:rgba(255,255,255,.12);border-radius:20px;padding:8px 18px;font-size:13px">Module III: Change Order + Volume + Area</span>
+    <span style="background:rgba(255,255,255,.12);border-radius:20px;padding:8px 18px;font-size:13px">Module IV: Convergence + Alternating + Taylor</span>
+    <span style="background:rgba(255,255,255,.12);border-radius:20px;padding:8px 18px;font-size:13px">Module V: Fourier + Half-Range + Parseval</span>
+  </div>
+  <p style="opacity:.6;font-size:13px">KTU MAT101 · Linear Algebra &amp; Calculus · 2019 Scheme · Dec 2019 – Dec 2021</p>
+</div>
+
+</body>
+</html>

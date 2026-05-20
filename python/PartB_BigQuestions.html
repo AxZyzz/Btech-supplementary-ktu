@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CGIP — Part B | Big Questions (6-14 Marks) with Full Answers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; color: #1a1a1a; background: #fff8f0; line-height: 1.6; }
+
+  /* COVER */
+  .cover { background: linear-gradient(135deg, #4a1942, #c0392b); color: white; padding: 60px 40px; text-align: center; page-break-after: always; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .cover h1 { font-size: 36px; margin-bottom: 8px; }
+  .cover h2 { font-size: 18px; font-weight: 400; opacity: 0.85; margin-bottom: 40px; }
+  .cover .pill { display: inline-block; margin: 5px; padding: 8px 20px; border-radius: 25px; font-size: 13px; font-weight: bold; }
+  .pill-red { background: rgba(255,255,255,0.25); border: 2px solid white; }
+  .cover p { opacity: 0.75; margin-top: 30px; font-size: 13px; line-height: 2; }
+  .how-to { background: rgba(255,255,255,0.1); border-radius: 10px; padding: 20px 30px; margin-top: 30px; max-width: 500px; text-align: left; }
+  .how-to p { opacity: 1; margin: 5px 0; font-size: 13px; }
+
+  /* MODULE HEADER */
+  .mod-header { page-break-before: always; padding: 30px 40px 22px; border-bottom: 3px solid currentColor; margin-bottom: 10px; }
+  .mod-header h2 { font-size: 24px; }
+  .mod-header p { font-size: 12px; color: #666; margin-top: 5px; }
+  .m1 { color: #c0392b; } .m1 .mod-header { border-color: #c0392b; }
+  .m2 { color: #8e44ad; } .m2 .mod-header { border-color: #8e44ad; }
+  .m3 { color: #2980b9; } .m3 .mod-header { border-color: #2980b9; }
+  .m4 { color: #27ae60; } .m4 .mod-header { border-color: #27ae60; }
+  .m5 { color: #e67e22; } .m5 .mod-header { border-color: #e67e22; }
+
+  /* QUESTION CARD */
+  .qcard { background: white; border-radius: 12px; margin: 0 30px 28px; box-shadow: 0 3px 16px rgba(0,0,0,0.1); overflow: hidden; page-break-inside: avoid; }
+
+  .qcard-head { padding: 14px 22px; display: flex; align-items: center; gap: 14px; }
+  .freq-tag { font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 20px; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.5px; }
+  .freq-4x { background: #c62828; color: white; }
+  .freq-3x { background: #e65100; color: white; }
+  .freq-2x { background: #1b5e20; color: white; }
+  .freq-1x { background: #0d47a1; color: white; }
+  .marks-tag { background: #ffd54f; color: #333; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 10px; }
+
+  .q-title { font-weight: 700; font-size: 14.5px; flex: 1; }
+  .q-years { font-size: 11px; color: #888; white-space: nowrap; }
+
+  .qcard-body { padding: 20px 24px; }
+
+  /* Teaching blocks */
+  .simple-idea { background: #fff3cd; border-left: 5px solid #ffc107; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 10px 0; }
+  .simple-idea strong { color: #856404; }
+
+  .step-box { background: #f0f7ff; border: 2px solid #3498db; padding: 16px 20px; border-radius: 8px; margin: 12px 0; }
+  .step-box h4 { color: #1565c0; margin-bottom: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .formula-box { background: #1e1e2e; color: #cdd6f4; padding: 14px 18px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 12.5px; margin: 12px 0; white-space: pre-wrap; }
+
+  .answer-example { background: #f3e5f5; border: 2px solid #9c27b0; padding: 16px 20px; border-radius: 8px; margin: 12px 0; }
+  .answer-example h4 { color: #6a1b9a; margin-bottom: 8px; }
+
+  .marks-breakdown { background: #e8f5e9; border-left: 5px solid #4caf50; padding: 10px 16px; border-radius: 0 8px 8px 0; font-size: 12.5px; margin-top: 12px; }
+  .marks-breakdown strong { color: #1b5e20; }
+
+  .tip { background: #fff9e6; border: 2px dashed #f39c12; padding: 10px 14px; border-radius: 8px; font-size: 12.5px; margin: 10px 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; }
+  th { padding: 8px 12px; text-align: left; color: white; font-size: 12px; background: #333; }
+  td { padding: 6px 12px; border: 1px solid #e0e0e0; }
+  tr:nth-child(even) td { background: #f9f9f9; }
+
+  .result-row td { background: #fff3e0 !important; font-weight: bold; }
+
+  p { margin: 6px 0; }
+  li { margin: 4px 0 4px 22px; }
+  ul, ol { margin: 6px 0; }
+  hr { border: none; border-top: 1px solid #e0e0e0; margin: 14px 0; }
+
+  .sub-q { font-weight: bold; color: #555; margin: 12px 0 6px; font-size: 13px; text-decoration: underline; }
+
+  @media print {
+    body { background: white; font-size: 12px; }
+    .qcard { box-shadow: none; border: 1px solid #ddd; margin: 0 10px 18px; }
+    .mod-header { padding: 18px 10px 15px; }
+    .cover, .qcard-head, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .formula-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; color: #cdd6f4; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div style="font-size:50px; margin-bottom:16px;">📚</div>
+  <h1>Part B — Big Questions</h1>
+  <h2>6 · 7 · 8 · 14 Mark Questions | Full Answers Inside</h2>
+  <div>
+    <span class="pill pill-red">🔥 4/4 Papers — Cannot Skip</span>
+    <span class="pill pill-red">⚠ 3/4 Papers — Very Likely</span>
+    <span class="pill pill-red">✅ 2/4 Papers — Important</span>
+  </div>
+  <div class="how-to">
+    <p><strong>How to use this file:</strong></p>
+    <p>• Each question shows how many marks it carries</p>
+    <p>• The answer is explained like a teacher — simple first, then detailed</p>
+    <p>• Worked numerical examples are shown step by step</p>
+    <p>• Marks breakdown at the end of each answer</p>
+    <p>• Study questions marked 🔥 first — they appear in every exam</p>
+  </div>
+  <p>Based on 4 Question Papers: May 2019 · Dec 2019 · May 2023 · June 2023</p>
+</div>
+
+<!-- ================================================================ -->
+<!-- MODULE I -->
+<!-- ================================================================ -->
+<div class="m1">
+<div class="mod-header">
+  <h2>Module 1 — Raster Graphics, Line &amp; Circle Drawing</h2>
+  <p>Part B: Q11 or Q12 | 14 marks total (7+7 or 6+8)</p>
+</div>
+
+<!-- Q1: BRESENHAM LINE -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-4x">🔥 4/4 Papers</span>
+    <span class="marks-tag">7-8 marks</span>
+    <span class="q-title">Bresenham's Line Drawing Algorithm — Derivation + Numerical</span>
+    <span class="q-years">All 4 Papers</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>Why Bresenham's?</strong> The DDA algorithm uses division and decimal numbers (slow). Bresenham's uses ONLY integer addition — no fractions, no rounding errors. It's like using whole steps instead of measuring tape.
+    </div>
+
+    <div class="step-box">
+      <h4>The Core Idea</h4>
+      <p>At each step, you're at pixel (xₖ, yₖ). The next pixel is either directly to the right — (xₖ+1, yₖ) — or diagonally up-right — (xₖ+1, yₖ+1). We use a <strong>decision parameter p</strong> to choose which one.</p>
+    </div>
+
+    <div class="sub-q">Derivation of Decision Parameter (for slope 0 ≤ m ≤ 1):</div>
+    <div class="formula-box">Let dx = x2 - x1,  dy = y2 - y1
+
+The actual y value at step k+1:
+  y = y1 + m(xk+1 - x1)    where m = dy/dx
+
+Decision parameter pk = dx × (2×actual_y - 2×pixel_y - 1) [simplified]
+
+INITIAL:
+  p0 = 2·dy - dx
+
+AT EACH STEP:
+  If pk < 0:  next pixel = (xk+1, yk)     → pk+1 = pk + 2·dy
+  If pk ≥ 0:  next pixel = (xk+1, yk+1)   → pk+1 = pk + 2·dy - 2·dx</div>
+
+    <div class="sub-q">★ WORKED EXAMPLE — Plot line from (1,1) to (8,5) [Jun'23 + May'19 — 8 marks]</div>
+    <div class="answer-example">
+      <h4>Step 1: Find dx, dy and initial p</h4>
+      <p>dx = 8-1 = <strong>7</strong> | dy = 5-1 = <strong>4</strong></p>
+      <p>m = 4/7 ≈ 0.57 → slope is ≤ 1 → step in X direction ✓</p>
+      <p>p₀ = 2×dy - dx = 2×4 - 7 = <strong>1</strong></p>
+      <h4>Step 2: Build the table (start at (1,1))</h4>
+      <table>
+        <tr><th>k</th><th>pk</th><th>Decision (pk≥0 means y increases)</th><th>Next (x,y)</th><th>pk+1</th></tr>
+        <tr><td>0</td><td><strong>1 ≥ 0</strong></td><td>y goes up</td><td>(2, 2)</td><td>1 + 2(4) - 2(7) = <strong>-5</strong></td></tr>
+        <tr><td>1</td><td><strong>-5 &lt; 0</strong></td><td>y stays same</td><td>(3, 2)</td><td>-5 + 2(4) = <strong>3</strong></td></tr>
+        <tr><td>2</td><td><strong>3 ≥ 0</strong></td><td>y goes up</td><td>(4, 3)</td><td>3 + 8 - 14 = <strong>-3</strong></td></tr>
+        <tr><td>3</td><td><strong>-3 &lt; 0</strong></td><td>y stays same</td><td>(5, 3)</td><td>-3 + 8 = <strong>5</strong></td></tr>
+        <tr><td>4</td><td><strong>5 ≥ 0</strong></td><td>y goes up</td><td>(6, 4)</td><td>5 + 8 - 14 = <strong>-1</strong></td></tr>
+        <tr><td>5</td><td><strong>-1 &lt; 0</strong></td><td>y stays same</td><td>(7, 4)</td><td>-1 + 8 = <strong>7</strong></td></tr>
+        <tr><td>6</td><td><strong>7 ≥ 0</strong></td><td>y goes up</td><td>(8, 5)</td><td>done ✓</td></tr>
+      </table>
+      <p><strong>Pixels to plot: (1,1), (2,2), (3,2), (4,3), (5,3), (6,4), (7,4), (8,5) ✓</strong></p>
+    </div>
+    <div class="marks-breakdown">
+      <strong>Marks breakdown (8 marks):</strong> dx, dy calculation (1) + Initial p₀ formula derivation (1) + Update rules written correctly (2) + Complete table with all pixel pairs (4 marks = 0.5 per pixel)
+    </div>
+  </div>
+</div>
+
+<!-- Q2: DDA ALGORITHM -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-4x">🔥 4/4 Papers</span>
+    <span class="marks-tag">7-10 marks</span>
+    <span class="q-title">DDA Line Drawing Algorithm — Numerical (Plot a line)</span>
+    <span class="q-years">All 4 Papers</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>DDA = Digital Differential Analyzer.</strong> It calculates where the next pixel should be by using the slope. If slope &lt; 1, we walk one step in X and calculate Y. If slope &gt; 1, we walk one step in Y and calculate X.
+    </div>
+    <div class="formula-box">STEP 1: Calculate slope:  m = (y2 - y1) / (x2 - x1)
+
+STEP 2: Choose step direction:
+  If |m| ≤ 1:  step in X direction
+    x(k+1) = x(k) + 1
+    y(k+1) = y(k) + m        ← add slope each step
+
+  If |m| > 1:  step in Y direction
+    y(k+1) = y(k) + 1
+    x(k+1) = x(k) + 1/m      ← add 1/slope each step
+
+STEP 3: Round each result to nearest integer → that's the pixel
+STEP 4: Repeat until endpoint is reached</div>
+
+    <div class="sub-q">★ WORKED EXAMPLE — Plot line from (-2,-4) to (4,3) [May 2023 — 7 marks]</div>
+    <div class="answer-example">
+      <h4>Step 1: Find slope</h4>
+      <p>m = (3 - (-4)) / (4 - (-2)) = 7/6 = <strong>1.167</strong></p>
+      <p>|m| &gt; 1 → step in Y direction | 1/m = 6/7 = <strong>0.857</strong></p>
+      <h4>Step 2: Table starting at (-2, -4)</h4>
+      <table>
+        <tr><th>Step</th><th>x (calculated)</th><th>x (pixel)</th><th>y (calculated)</th><th>y (pixel)</th></tr>
+        <tr><td>Start</td><td>-2</td><td><strong>-2</strong></td><td>-4</td><td><strong>-4</strong></td></tr>
+        <tr><td>1</td><td>-2 + 0.857 = -1.143</td><td><strong>-1</strong></td><td>-4 + 1 = -3</td><td><strong>-3</strong></td></tr>
+        <tr><td>2</td><td>-1.143 + 0.857 = -0.286</td><td><strong>0</strong></td><td>-3 + 1 = -2</td><td><strong>-2</strong></td></tr>
+        <tr><td>3</td><td>-0.286 + 0.857 = 0.571</td><td><strong>1</strong></td><td>-2 + 1 = -1</td><td><strong>-1</strong></td></tr>
+        <tr><td>4</td><td>0.571 + 0.857 = 1.428</td><td><strong>1</strong></td><td>-1 + 1 = 0</td><td><strong>0</strong></td></tr>
+        <tr><td>5</td><td>1.428 + 0.857 = 2.285</td><td><strong>2</strong></td><td>0 + 1 = 1</td><td><strong>1</strong></td></tr>
+        <tr><td>6</td><td>2.285 + 0.857 = 3.142</td><td><strong>3</strong></td><td>1 + 1 = 2</td><td><strong>2</strong></td></tr>
+        <tr><td>7</td><td>3.142 + 0.857 = 3.999</td><td><strong>4</strong></td><td>2 + 1 = 3</td><td><strong>3</strong></td></tr>
+      </table>
+      <p><strong>Pixels: (-2,-4), (-1,-3), (0,-2), (1,-1), (1,0), (2,1), (3,2), (4,3) ✓</strong></p>
+    </div>
+    <div class="tip">💡 Also know the <strong>advantages and disadvantages</strong> — asked in Jun'23 and Dec'19!<br>
+    <strong>Advantages:</strong> Simple, faster than direct calculation<br>
+    <strong>Disadvantages:</strong> Uses floating point (slow), rounding errors accumulate, slower than Bresenham's</div>
+    <div class="marks-breakdown">
+      <strong>Marks (7 marks):</strong> Finding slope (1) + correct update equations (2) + pixel table — 8 pairs × 0.5 each (4)
+    </div>
+  </div>
+</div>
+
+<!-- Q3: CIRCLE DRAWING -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-3x">⚠ 3/4 Papers</span>
+    <span class="marks-tag">7 marks</span>
+    <span class="q-title">Bresenham's Circle Drawing Algorithm — Numerical</span>
+    <span class="q-years">May'19 · Dec'19 · May'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>Key trick:</strong> A circle has 8-fold symmetry. So we only compute points for 1/8 of the circle (one octant) and use that to get all 8 parts. We start at the top (0, r) and move clockwise to (r/√2, r/√2).
+    </div>
+    <div class="formula-box">STARTING POINT: (0, r) → top of circle (relative to origin)
+
+INITIAL DECISION PARAMETER:
+  d₀ = 3 - 2r
+
+AT EACH STEP from (xi, yi):
+  If d(i) < 0:  next point = (xi+1, yi)      → d(i+1) = d(i) + 4·xi + 6
+  If d(i) ≥ 0:  next point = (xi+1, yi-1)    → d(i+1) = d(i) + 4·(xi - yi) + 10
+
+STOP WHEN: xi ≥ yi
+
+FINAL STEP: Add centre (h, k) to each point found
+            Use 8-way symmetry to get remaining 7/8 of circle</div>
+
+    <div class="sub-q">★ WORKED EXAMPLE — Centre (5,3), Radius 5 [May 2023 — 7 marks]</div>
+    <div class="answer-example">
+      <h4>Step 1: Setup</h4>
+      <p>Centre (h, k) = (5, 3) | r = 5</p>
+      <p>Starting point relative to origin: (0, 5)</p>
+      <p>d₀ = 3 - 2(5) = <strong>-7</strong></p>
+      <h4>Step 2: Decision parameter table</h4>
+      <table>
+        <tr><th>xi</th><th>yi</th><th>d(i)</th><th>Decision</th><th>xi+1</th><th>yi+1</th><th>d(i+1)</th></tr>
+        <tr><td>0</td><td>5</td><td>-7 &lt; 0</td><td>y stays = 5</td><td>1</td><td>5</td><td>-7 + 4(0) + 6 = <strong>-1</strong></td></tr>
+        <tr><td>1</td><td>5</td><td>-1 &lt; 0</td><td>y stays = 5</td><td>2</td><td>5</td><td>-1 + 4(1) + 6 = <strong>9</strong></td></tr>
+        <tr><td>2</td><td>5</td><td>9 ≥ 0</td><td>y decreases</td><td>3</td><td>4</td><td>9 + 4(2-5) + 10 = <strong>7</strong></td></tr>
+        <tr><td>3</td><td>4</td><td>7 ≥ 0</td><td>x(3) ≥ y(4)? No... x=3, y=4 → continue</td><td>4</td><td>3</td><td>—</td></tr>
+        <tr class="result-row"><td>4</td><td>3</td><td>—</td><td>x(4) ≥ y(3) → <strong>STOP ✓</strong></td><td>—</td><td>—</td><td>—</td></tr>
+      </table>
+      <h4>Step 3: Points found (relative to origin): (0,5), (1,5), (2,5), (3,4)</h4>
+      <h4>Step 4: Add centre (5,3) to each point</h4>
+      <table>
+        <tr><th>xi + 5</th><th>yi + 3</th></tr>
+        <tr><td>0+5 = 5</td><td>5+3 = <strong>8</strong></td></tr>
+        <tr><td>1+5 = 6</td><td>5+3 = <strong>8</strong></td></tr>
+        <tr><td>2+5 = 7</td><td>5+3 = <strong>8</strong></td></tr>
+        <tr><td>3+5 = 8</td><td>4+3 = <strong>7</strong></td></tr>
+      </table>
+      <p><strong>These are the 1st octant points. Use 8-way symmetry to get the full circle.</strong></p>
+    </div>
+    <div class="tip">💡 <strong>8-way symmetry:</strong> For a point (x,y) relative to origin, the 8 symmetric points are:<br>
+    (x,y) (-x,y) (x,-y) (-x,-y) (y,x) (-y,x) (y,-x) (-y,-x) → then add centre to each</div>
+    <div class="marks-breakdown">
+      <strong>Marks (7 marks):</strong> Initial d₀ (1) + Correct decision rules (2) + Table with 1st octant points (3) + Mention 8-way symmetry (1)
+    </div>
+  </div>
+</div>
+</div><!-- end m1 -->
+
+<!-- ================================================================ -->
+<!-- MODULE II -->
+<!-- ================================================================ -->
+<div class="m2">
+<div class="mod-header">
+  <h2>Module 2 — 2D/3D Transformations &amp; Polygon Filling</h2>
+  <p>Part B: Q13 or Q14 | 14 marks total (8+6)</p>
+</div>
+
+<!-- Q1: 2D TRANSFORMATION NUMERICAL -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-4x">🔥 4/4 Papers</span>
+    <span class="marks-tag">8 marks</span>
+    <span class="q-title">2D Transformation Numerical — Rotation &amp; Scaling about arbitrary point</span>
+    <span class="q-years">All 4 Papers</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>The Golden 3-Step Rule:</strong> You can only rotate/scale directly about the ORIGIN. To do it about any other point (a, b), do 3 steps: (1) Move (a,b) to origin → (2) Do your transformation → (3) Move back.
+    </div>
+
+    <div class="step-box">
+      <h4>The 3 Basic Matrices (Memorize These!)</h4>
+      <div class="formula-box">Translation T(tx,ty):    Rotation R(θ):              Scaling S(Sx,Sy):
+| 1  0  tx |           | cosθ  -sinθ  0 |          | Sx  0   0 |
+| 0  1  ty |           | sinθ   cosθ  0 |          | 0   Sy  0 |
+| 0  0  1  |           | 0      0     1 |          | 0   0   1 |
+
+For 90°: cos90=0, sin90=1   |  For 45°: cos45=sin45=0.707
+For 180°: cos180=-1, sin180=0</div>
+    </div>
+
+    <div class="sub-q">★ WORKED EXAMPLE — Square (2,6),(6,6),(6,2),(2,2) [May 2023 — 8 marks]</div>
+    <p><strong>Part (i): Rotate the square 45° about vertex (2,6)</strong></p>
+    <div class="answer-example">
+      <h4>3-Step approach:</h4>
+      <p><strong>Step 1:</strong> Translate so that (2,6) moves to origin → T(-2,-6)</p>
+      <p><strong>Step 2:</strong> Rotate 45° (cos45=sin45=0.707) → R(45°)</p>
+      <p><strong>Step 3:</strong> Translate back → T(2,6)</p>
+      <p><strong>Combined matrix:</strong> M = T(2,6) · R(45°) · T(-2,-6)</p>
+      <p><strong>Apply to vertex (6,6):</strong></p>
+      <ol>
+        <li>After T(-2,-6): (6-2, 6-6) = <strong>(4, 0)</strong></li>
+        <li>After R(45°): x' = 4×0.707 - 0×0.707 = <strong>2.83</strong> | y' = 4×0.707 + 0×0.707 = <strong>2.83</strong></li>
+        <li>After T(2,6): (2.83+2, 2.83+6) = <strong>(4.83, 8.83)</strong></li>
+      </ol>
+      <p>Repeat for all 4 vertices to get the new positions.</p>
+    </div>
+    <p style="margin-top:10px;"><strong>Part (ii): Scale the square by factor 2 about its centre</strong></p>
+    <div class="answer-example">
+      <h4>Find the centre first:</h4>
+      <p>Centre = ((2+6)/2, (2+6)/2) = <strong>(4, 4)</strong></p>
+      <h4>3-Step approach:</h4>
+      <p>Step 1: T(-4,-4) → Step 2: S(2,2) → Step 3: T(4,4)</p>
+      <table>
+        <tr><th>Vertex</th><th>After T(-4,-4)</th><th>After Scale(2,2)</th><th>After T(4,4)</th></tr>
+        <tr><td>(2,6)</td><td>(-2, 2)</td><td>(-4, 4)</td><td><strong>(0, 8)</strong></td></tr>
+        <tr><td>(6,6)</td><td>(2, 2)</td><td>(4, 4)</td><td><strong>(8, 8)</strong></td></tr>
+        <tr><td>(6,2)</td><td>(2, -2)</td><td>(4, -4)</td><td><strong>(8, 0)</strong></td></tr>
+        <tr><td>(2,2)</td><td>(-2, -2)</td><td>(-4, -4)</td><td><strong>(0, 0)</strong></td></tr>
+      </table>
+      <p>New square: (0,8), (8,8), (8,0), (0,0) — doubled in size, same centre ✓</p>
+    </div>
+    <div class="marks-breakdown">
+      <strong>Marks (8 marks):</strong> Identifying 3-step approach (2) + Writing correct matrices/equations (2) + Computing all new coordinates (4 marks)
+    </div>
+  </div>
+</div>
+
+<!-- Q2: PROVE ROTATIONS ADDITIVE -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-3x">⚠ 3/4 Papers</span>
+    <span class="marks-tag">6 marks</span>
+    <span class="q-title">Prove: 2D Rotations are Additive &amp; 2D Scaling is Multiplicative</span>
+    <span class="q-years">May'19 · Dec'19 · May'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>What does "additive" mean?</strong> Rotating by 30° then rotating by 20° = rotating by 50° total. That's additive. We prove this by multiplying the two rotation matrices and showing the result equals R(30°+20°) = R(50°).
+    </div>
+    <div class="answer-example">
+      <h4>Part (i): Prove R(θ₁) × R(θ₂) = R(θ₁+θ₂) — Rotations are ADDITIVE [3 marks]</h4>
+      <div class="formula-box">R(θ₁) = | cosθ₁  -sinθ₁  0 |     R(θ₂) = | cosθ₂  -sinθ₂  0 |
+       | sinθ₁   cosθ₁  0 |             | sinθ₂   cosθ₂  0 |
+       | 0       0      1 |             | 0       0      1 |
+
+Multiply R(θ₁) × R(θ₂):
+
+Top-left element:
+  cosθ₁·cosθ₂ + (-sinθ₁)·sinθ₂ = cosθ₁cosθ₂ - sinθ₁sinθ₂ = cos(θ₁+θ₂)  ✓
+
+Top-middle element:
+  cosθ₁·(-sinθ₂) + (-sinθ₁)·cosθ₂ = -(cosθ₁sinθ₂ + sinθ₁cosθ₂) = -sin(θ₁+θ₂)  ✓
+
+Bottom-left element:
+  sinθ₁·cosθ₂ + cosθ₁·sinθ₂ = sin(θ₁+θ₂)  ✓
+
+Result = R(θ₁+θ₂)  → ROTATIONS ARE ADDITIVE ✓</div>
+      <h4 style="margin-top:12px;">Part (ii): Prove S(sx₁,sy₁) × S(sx₂,sy₂) = S(sx₁·sx₂, sy₁·sy₂) — Scaling is MULTIPLICATIVE [3 marks]</h4>
+      <div class="formula-box">S(sx₁,sy₁) = | sx₁  0    0 |     S(sx₂,sy₂) = | sx₂  0    0 |
+              | 0    sy₁  0 |                 | 0    sy₂  0 |
+              | 0    0    1 |                 | 0    0    1 |
+
+Multiply S(sx₁,sy₁) × S(sx₂,sy₂):
+
+| sx₁×sx₂    0         0 |
+| 0           sy₁×sy₂  0 |
+| 0           0         1 |
+
+= S(sx₁·sx₂, sy₁·sy₂)  → SCALING IS MULTIPLICATIVE ✓</div>
+    </div>
+    <div class="marks-breakdown">
+      <strong>Marks (6 marks):</strong> Rotation proof with matrix multiplication (3) + Scaling proof (3)
+    </div>
+  </div>
+</div>
+
+<!-- Q3: SCAN LINE POLYGON FILLING -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-2x">✅ 2/4 Papers</span>
+    <span class="marks-tag">8 marks</span>
+    <span class="q-title">Scan Line Polygon Filling Algorithm + Data Structures (ET &amp; AET)</span>
+    <span class="q-years">May'23 · Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>Imagine painting a fence:</strong> Start at the bottom, move one row up at a time. At each row (scan line), find where the row meets the polygon's edges, then fill all pixels between those intersection points.
+    </div>
+    <div class="step-box">
+      <h4>Algorithm Steps (5 marks)</h4>
+      <ol>
+        <li>Find <strong>y_min</strong> and <strong>y_max</strong> of the polygon</li>
+        <li>For each scan line y from y_min to y_max:
+          <ul>
+            <li>Find all intersection points of the scan line with polygon edges</li>
+            <li><strong>Sort</strong> intersections by x-value (left to right)</li>
+            <li><strong>Fill pixels</strong> between pairs of intersections: 1st-to-2nd, 3rd-to-4th, etc.</li>
+            <li>Update the active edge table for next scan line</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+    <div class="answer-example">
+      <h4>Data Structures (3 marks)</h4>
+      <p><strong>1. Edge Table (ET):</strong></p>
+      <p>Stores ALL non-horizontal edges of the polygon. For each edge it stores:</p>
+      <table>
+        <tr><th>Field</th><th>What it means</th></tr>
+        <tr><td>y_max</td><td>The highest y-value of this edge</td></tr>
+        <tr><td>x at y_min</td><td>The x-coordinate where this edge starts (at its lowest y)</td></tr>
+        <tr><td>1/slope (Δx)</td><td>How much x changes per unit increase in y</td></tr>
+      </table>
+      <p>Edges are <strong>sorted by y_min</strong> (grouped into buckets by their lowest y).</p>
+      <p style="margin-top:10px;"><strong>2. Active Edge Table (AET):</strong></p>
+      <p>Contains ONLY the edges that currently cross the scan line being processed. At each new y:</p>
+      <ul>
+        <li>Add edges from ET that start at this y (y_min = current y)</li>
+        <li>Remove edges that have ended (y_max = current y)</li>
+        <li>Update x values: x_new = x_old + Δx (for each active edge)</li>
+        <li>Sort AET by x to know where to fill</li>
+      </ul>
+      <p><strong>Important rule:</strong> Horizontal edges are ignored. At a vertex, if two edges go in the same vertical direction = count 1 intersection. If different directions = count 2.</p>
+    </div>
+    <div class="marks-breakdown">
+      <strong>Marks (8 marks):</strong> Algorithm explanation (5) + Edge Table structure (1.5) + AET description (1.5)
+    </div>
+  </div>
+</div>
+</div><!-- end m2 -->
+
+<!-- ================================================================ -->
+<!-- MODULE III -->
+<!-- ================================================================ -->
+<div class="m3">
+<div class="mod-header">
+  <h2>Module 3 — Clipping, Projections &amp; Visible Surfaces</h2>
+  <p>Part B: Q15 or Q16 | 14 marks total (6+8 or 8+6)</p>
+</div>
+
+<!-- Q1: COHEN SUTHERLAND -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-4x">🔥 4/4 Papers</span>
+    <span class="marks-tag">6-8 marks</span>
+    <span class="q-title">Cohen-Sutherland Line Clipping Algorithm — Write algorithm + Numerical</span>
+    <span class="q-years">All 4 Papers</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>Problem:</strong> A line might go outside the visible window. We need to cut off (clip) the parts outside. Cohen-Sutherland does this efficiently using 4-bit codes that tell us which side of the window each endpoint is on.
+    </div>
+    <div class="step-box">
+      <h4>Region Codes — Memorize this!</h4>
+      <div class="formula-box">The screen is divided into 9 regions:
+
+      1001 | 1000 | 1010
+      ─────|──────|─────   ← y_max (top boundary)
+      0001 | 0000 | 0010   ← INSIDE = 0000
+      ─────|──────|─────   ← y_min (bottom boundary)
+      0101 | 0100 | 0110
+
+Bit meaning (right to left): Left | Right | Below | Above
+  Bit 1 (Left):   x < x_min → 1, else 0
+  Bit 2 (Right):  x > x_max → 1, else 0
+  Bit 3 (Below):  y < y_min → 1, else 0
+  Bit 4 (Above):  y > y_max → 1, else 0</div>
+    </div>
+    <div class="step-box">
+      <h4>Algorithm Steps</h4>
+      <ol>
+        <li>Assign region codes to both endpoints P1 and P2</li>
+        <li>Check: <strong>code(P1) OR code(P2) = 0000</strong> → Both inside → <strong>Accept (done)</strong></li>
+        <li>Check: <strong>code(P1) AND code(P2) ≠ 0000</strong> → Both outside same side → <strong>Reject (done)</strong></li>
+        <li>Otherwise → Clip: find which endpoint is outside, clip it at that boundary, replace with intersection point, repeat from step 1</li>
+      </ol>
+      <p><strong>Intersection formulas:</strong> (m = slope = (y2-y1)/(x2-x1))</p>
+      <div class="formula-box">Left boundary   (x = x_min): y = y1 + m(x_min - x1)
+Right boundary  (x = x_max): y = y1 + m(x_max - x1)
+Bottom boundary (y = y_min): x = x1 + (y_min - y1)/m
+Top boundary    (y = y_max): x = x1 + (y_max - y1)/m</div>
+    </div>
+
+    <div class="sub-q">★ WORKED EXAMPLE — Window (0,0)-(8,5), clip line P1(-1,-2) to P2(9,7) [May 2023 — 6 marks]</div>
+    <div class="answer-example">
+      <p>x_min=0, x_max=8, y_min=0, y_max=5</p>
+      <p><strong>Step 1: Region codes</strong></p>
+      <p>P1(-1,-2): x&lt;0 → Left bit=1, y&lt;0 → Below bit=1 → code = <strong>0101</strong></p>
+      <p>P2(9,7): x&gt;8 → Right bit=1, y&gt;5 → Above bit=1 → code = <strong>1010</strong></p>
+      <p><strong>Step 2: Tests</strong></p>
+      <p>OR = 0101 | 1010 = <strong>1111 ≠ 0000</strong> → not trivially accepted</p>
+      <p>AND = 0101 &amp; 1010 = <strong>0000</strong> → not rejected → need to clip!</p>
+      <p><strong>Step 3: Clip P1 at Bottom boundary (y = 0)</strong></p>
+      <p>m = (7-(-2))/(9-(-1)) = 9/10 = 0.9</p>
+      <p>x = x1 + (y_min - y1)/m = -1 + (0-(-2))/0.9 = -1 + 2.22 = <strong>1.22</strong></p>
+      <p>New P1 = <strong>(1.22, 0)</strong> → code = 0000 ✓ (inside)</p>
+      <p><strong>Step 4: Clip P2 at Top boundary (y = 5)</strong></p>
+      <p>x = x1 + (y_max - y1)/m = -1 + (5-(-2))/0.9 = -1 + 7.78 = <strong>6.78</strong></p>
+      <p>New P2 = <strong>(6.78, 5)</strong> → code = 0000 ✓ (inside)</p>
+      <p style="margin-top:10px;"><strong>Final clipped line: (1.22, 0) to (6.78, 5) ✓</strong></p>
+    </div>
+    <div class="marks-breakdown">
+      <strong>Marks (6 marks):</strong> Region codes for both endpoints (1) + OR/AND tests (2) + Intersection calculations (1) + Final clipped line (2)
+    </div>
+  </div>
+</div>
+
+<!-- Q2: PROJECTIONS -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-4x">🔥 4/4 Papers</span>
+    <span class="marks-tag">8 marks</span>
+    <span class="q-title">Types of Projections — Full taxonomy with explanation</span>
+    <span class="q-years">All 4 Papers</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>What is projection?</strong> Converting a 3D scene to a 2D image — like making a shadow. Different projection types give different "shadows" with different properties.
+    </div>
+    <div class="step-box">
+      <h4>Draw This Taxonomy Diagram in the Exam — Worth 3-4 Marks Alone!</h4>
+      <div class="formula-box">                    PROJECTIONS
+                   /             \
+         PARALLEL                 PERSPECTIVE
+        /        \               /     |     \
+ Orthographic    Oblique       1-pt  2-pt  3-pt
+  /       \      /    \       (each has this many vanishing points)
+Multi-  Axono- Cavalier Cabinet
+view   metric
+        /|\
+     Iso- Di- Tri-
+    metric metric metric</div>
+    </div>
+    <table>
+      <tr><th>Type</th><th>Key Feature</th><th>Real-world Example</th></tr>
+      <tr><td><strong>Multi-view (Orthographic)</strong></td><td>Shows front, top, side views separately. Lines perpendicular to view plane.</td><td>Engineering blueprints</td></tr>
+      <tr><td><strong>Isometric</strong></td><td>Equal 120° angles between 3 axes. All 3 faces visible, no distortion.</td><td>Video game isometric view</td></tr>
+      <tr><td><strong>Dimetric</strong></td><td>Two of the three angles are equal</td><td>Technical illustration</td></tr>
+      <tr><td><strong>Trimetric</strong></td><td>All three angles are different</td><td>Complex architectural drawings</td></tr>
+      <tr><td><strong>Cavalier</strong></td><td>Oblique, 45° angle. Depth NOT foreshortened — all lengths equal.</td><td>Old technical drawings</td></tr>
+      <tr><td><strong>Cabinet</strong></td><td>Oblique. Depth foreshortened by HALF — more realistic.</td><td>Furniture design drawings</td></tr>
+      <tr><td><strong>1-Point Perspective</strong></td><td>One vanishing point. Objects go into the distance in ONE direction.</td><td>Looking down a straight road</td></tr>
+      <tr><td><strong>2-Point Perspective</strong></td><td>Two vanishing points. Objects have two "directions to infinity."</td><td>Corner of a building</td></tr>
+      <tr><td><strong>3-Point Perspective</strong></td><td>Three vanishing points. Most realistic for tall structures.</td><td>Looking up at a skyscraper</td></tr>
+    </table>
+    <div class="marks-breakdown">
+      <strong>Marks (8 marks):</strong> Taxonomy diagram drawn correctly (3) + Orthographic explained (1) + Axonometric types (2) + Oblique types (1) + Perspective types (1)
+    </div>
+  </div>
+</div>
+
+<!-- Q3: DEPTH BUFFER -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-4x">🔥 4/4 Papers</span>
+    <span class="marks-tag">6 marks</span>
+    <span class="q-title">Depth Buffer (Z-Buffer) Algorithm for Visible Surface Detection</span>
+    <span class="q-years">All 4 Papers</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>Problem:</strong> Multiple 3D objects overlap on screen. Which one do we show? The one CLOSEST to the viewer.<br>
+      <strong>Solution:</strong> For each pixel, remember the depth (z-value) of the object drawn there. If a new object is closer, replace it.
+    </div>
+    <div class="step-box">
+      <h4>Two buffers used</h4>
+      <ul>
+        <li><strong>Frame Buffer:</strong> Stores the colour of each pixel</li>
+        <li><strong>Depth Buffer (Z-Buffer):</strong> Stores the depth (z-value) of whatever is currently drawn at each pixel</li>
+      </ul>
+    </div>
+    <div class="answer-example">
+      <h4>Algorithm Steps (4 marks)</h4>
+      <ol>
+        <li>Initialize: <strong>depth_buffer[x][y] = ∞</strong> (maximum depth — everything is "far away" initially)</li>
+        <li>Initialize: <strong>frame_buffer[x][y] = background colour</strong></li>
+        <li>For EACH polygon in the scene:</li>
+        <li>For EACH pixel (x, y) that the polygon covers:
+          <ul>
+            <li>Calculate the z-value (depth) of the polygon at (x, y)</li>
+            <li><strong>If z &lt; depth_buffer[x][y]</strong> → this object is CLOSER to viewer:
+              <ul>
+                <li>Update frame_buffer[x][y] = polygon's colour</li>
+                <li>Update depth_buffer[x][y] = z</li>
+              </ul>
+            </li>
+            <li>Else → leave frame_buffer unchanged (current pixel is closer)</li>
+          </ul>
+        </li>
+        <li>After all polygons → frame_buffer has the correct visible image</li>
+      </ol>
+    </div>
+    <div class="answer-example">
+      <h4>Example (2 marks)</h4>
+      <p>Two triangles overlap at pixel (5,5):<br>
+      Triangle A (red): z = 3 | Triangle B (blue): z = 7</p>
+      <table>
+        <tr><th>Action</th><th>depth_buffer[5][5]</th><th>frame_buffer[5][5]</th></tr>
+        <tr><td>Initial state</td><td>∞</td><td>background</td></tr>
+        <tr><td>Process Triangle B: z=7 &lt; ∞</td><td>7</td><td>blue</td></tr>
+        <tr><td>Process Triangle A: z=3 &lt; 7</td><td>3</td><td><strong>red ✓</strong></td></tr>
+      </table>
+      <p>→ Triangle A (closer, z=3) is shown. Triangle B is hidden. ✓</p>
+    </div>
+    <div class="tip">💡 <strong>Advantage:</strong> Very simple to implement. Handles any scene complexity.<br>
+    <strong>Disadvantage:</strong> Needs a lot of memory for the depth buffer. No transparency support.</div>
+    <div class="marks-breakdown">
+      <strong>Marks (6 marks):</strong> Algorithm steps (4) + Worked example with table (2)
+    </div>
+  </div>
+</div>
+
+<!-- Q4: SUTHERLAND HODGEMAN -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-2x">✅ 2/4 Papers</span>
+    <span class="marks-tag">8 marks</span>
+    <span class="q-title">Sutherland-Hodgeman Polygon Clipping Algorithm</span>
+    <span class="q-years">May'23 · Dec'19 (Weiler-Atherton)</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>Idea:</strong> Instead of clipping against all 4 boundaries at once, clip against ONE boundary at a time. Pass the result to the next boundary. After 4 passes (left, right, bottom, top), you have the clipped polygon.
+    </div>
+    <div class="step-box">
+      <h4>The 4 Cases — for each edge of the polygon (previous vertex → current vertex)</h4>
+      <table>
+        <tr><th>Case</th><th>Previous vertex (P)</th><th>Current vertex (C)</th><th>What to output</th></tr>
+        <tr><td>Case 1</td><td>Inside</td><td>Inside</td><td>Output C only</td></tr>
+        <tr><td>Case 2</td><td>Inside</td><td>Outside</td><td>Output intersection point only</td></tr>
+        <tr><td>Case 3</td><td>Outside</td><td>Outside</td><td>Output nothing</td></tr>
+        <tr><td>Case 4</td><td>Outside</td><td>Inside</td><td>Output intersection point + C</td></tr>
+      </table>
+    </div>
+    <div class="answer-example">
+      <h4>Steps</h4>
+      <ol>
+        <li>Take the polygon vertex list</li>
+        <li>Clip against <strong>Left</strong> boundary → get new vertex list</li>
+        <li>Clip new list against <strong>Right</strong> boundary → get new vertex list</li>
+        <li>Clip against <strong>Bottom</strong> boundary → get new vertex list</li>
+        <li>Clip against <strong>Top</strong> boundary → final clipped polygon!</li>
+      </ol>
+      <p><strong>Apply 4 cases at each step.</strong> At each boundary, process vertices pair by pair and generate the output list.</p>
+    </div>
+    <div class="marks-breakdown">
+      <strong>Marks (8 marks):</strong> 4 cases table (2) + Showing clip against each boundary with vertex list (2 marks per boundary × 4 = 8... so partial marks for each stage done correctly)
+    </div>
+  </div>
+</div>
+</div><!-- end m3 -->
+
+<!-- ================================================================ -->
+<!-- MODULE IV -->
+<!-- ================================================================ -->
+<div class="m4">
+<div class="mod-header">
+  <h2>Module 4 — Digital Image Processing Fundamentals</h2>
+  <p>Part B: Q17 or Q18 | 14 marks total (8+6)</p>
+</div>
+
+<!-- Q1: PIXEL PATHS NUMERICAL -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-4x">🔥 4/4 Papers</span>
+    <span class="marks-tag">8 marks</span>
+    <span class="q-title">Pixel Connectivity Paths — Compute 4-path, 8-path, m-path (Numerical)</span>
+    <span class="q-years">All 4 Papers — SAME grid repeated!</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>Think of it like walking on a map.</strong> Some pixels are "roads" (they belong to set V). Others are "walls" (not in V). You need to find the shortest route from pixel p to pixel q using only roads.<br><br>
+      <strong>4-path:</strong> Only up/down/left/right (no shortcuts through diagonals)<br>
+      <strong>8-path:</strong> Can go in any of 8 directions including diagonals<br>
+      <strong>m-path (mixed):</strong> Use diagonal only if no 4-path alternative exists at that step — avoids double-counting
+    </div>
+
+    <div class="answer-example">
+      <h4>★ THE SAME GRID appears in Dec'19, May'19, AND May'23 — MEMORIZE THIS!</h4>
+      <div class="formula-box">Grid (read row by row from top):
+Row 0: 3   1   2   1(q)    ← q is at top-right
+Row 1: 2   2   0   2
+Row 2: 1   2   1   1
+Row 3: 1   0   1   2       ← p is at bottom-left (row3,col0)</div>
+
+      <h4>Step 1: Mark which pixels are valid (in V={0,1})</h4>
+      <div class="formula-box">Row 0: 3(✗)  1(✓)  2(✗)  1(✓) ← q
+Row 1: 2(✗)  2(✗)  0(✓)  2(✗)
+Row 2: 1(✓)  2(✗)  1(✓)  1(✓)
+Row 3: 1(✓)  0(✓)  1(✓)  2(✗) ← p</div>
+
+      <h4>Step 2: Find 4-connected path (V={0,1})</h4>
+      <p>From p(r3,c0)=1✓ → right to (r3,c1)=0✓ → right to (r3,c2)=1✓ → up to (r2,c2)=1✓ → up to (r1,c2)=0✓ → stuck! Above is (r0,c2)=2✗, right is (r1,c3)=2✗</p>
+      <p><strong>4-connected path does NOT EXIST for V={0,1}</strong></p>
+
+      <h4>Step 3: Find 8-connected path (V={0,1})</h4>
+      <p>p(r3,c0) → (r3,c1) → <em>[diagonal]</em> (r2,c2) → (r1,c2) → <em>[diagonal]</em> (r0,c3)=q</p>
+      <p><strong>Path length = 4 steps ✓</strong></p>
+
+      <h4>Step 4: Find m-connected path (V={0,1})</h4>
+      <p>m-connected uses diagonal only when no 4-connected alternative exists at that specific step.</p>
+      <p>p(r3,c0) → (r3,c1) [4-path] → (r3,c2) [4-path] → (r2,c2) [4-path up] → (r1,c2) [4-path up] → (r0,c3) [diagonal — no 4-path because (r0,c2)=2✗]</p>
+      <p><strong>Path length = 5 steps ✓</strong></p>
+
+      <h4>Summary Table (V={0,1}) — MEMORIZE THIS</h4>
+      <table>
+        <tr><th>Path Type</th><th>V = {0,1}</th><th>V = {1,2}</th></tr>
+        <tr><td>4-connected</td><td><strong>Does NOT exist</strong></td><td>Length = 6</td></tr>
+        <tr><td>8-connected</td><td>Length = <strong>4</strong></td><td>Length = 4</td></tr>
+        <tr><td>m-connected</td><td>Length = <strong>5</strong></td><td>Length = 6</td></tr>
+      </table>
+    </div>
+    <div class="marks-breakdown">
+      <strong>Marks (8 marks):</strong> All three paths for V={0,1} (4 marks) + All three for V={1,2} (4 marks)<br>
+      Each set of three paths = 4 marks. If 4-path doesn't exist, write a clear reason.
+    </div>
+  </div>
+</div>
+
+<!-- Q2: FUNDAMENTAL STEPS DIP -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-3x">⚠ 3/4 Papers</span>
+    <span class="marks-tag">8 marks</span>
+    <span class="q-title">Fundamental Steps in Digital Image Processing — Block Diagram + Explanation</span>
+    <span class="q-years">May'19 · May'23 · Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>Think of image processing like a factory assembly line.</strong> A raw photo goes in, and at each station (step), something is done to it — improving it, cleaning it, analysing it — until the final result comes out.
+    </div>
+    <div class="answer-example">
+      <h4>Block Diagram (4 marks — draw this carefully!)</h4>
+      <div class="formula-box">Problem Domain
+     ↓
+[1] Image Acquisition
+     ↓
+[2] Image Enhancement      ←──────────────────────
+     ↓                                             |
+[3] Image Restoration      ←── Knowledge Base ────┤
+     ↓                                             |
+[4] Morphological Processing                       |
+     ↓                                             |
+[5] Segmentation                                   |
+     ↓                                             |
+[6] Representation & Description                   |
+     ↓                                             |
+[7] Object Recognition
+     ↓
+Results</div>
+      <h4>Explanation of each step (4 marks)</h4>
+      <table>
+        <tr><th>Step</th><th>What it does</th><th>Simple example</th></tr>
+        <tr><td><strong>1. Image Acquisition</strong></td><td>Capturing the image from the real world and converting to digital form</td><td>Camera taking a photo, scanner scanning a document</td></tr>
+        <tr><td><strong>2. Image Enhancement</strong></td><td>Making the image look better for HUMAN viewing — not fixing errors, just improving appearance</td><td>Increasing brightness, increasing contrast of a dim photo</td></tr>
+        <tr><td><strong>3. Image Restoration</strong></td><td>Removing specific degradations that happened (blur, noise, distortion) — based on a model of what went wrong</td><td>Deblurring a shaky photo, removing scanner noise</td></tr>
+        <tr><td><strong>4. Morphological Processing</strong></td><td>Operations based on shape — used to clean up binary images and isolate specific shapes</td><td>Removing tiny dots of noise, filling small holes in binary image</td></tr>
+        <tr><td><strong>5. Segmentation</strong></td><td>Dividing the image into meaningful separate regions or objects</td><td>Separating a face from the background in a photo</td></tr>
+        <tr><td><strong>6. Representation &amp; Description</strong></td><td>Describing the segmented regions mathematically — features like area, perimeter, shape</td><td>Finding edges of a coin, measuring its diameter in pixels</td></tr>
+        <tr><td><strong>7. Object Recognition</strong></td><td>Assigning labels to objects based on their descriptions</td><td>Face recognition, reading text (OCR), detecting tumours in MRI</td></tr>
+      </table>
+    </div>
+    <div class="marks-breakdown">
+      <strong>Marks (8 marks):</strong> Block diagram drawn correctly (4) + Brief explanation of each step (4 marks — roughly 0.5 per step)
+    </div>
+  </div>
+</div>
+
+<!-- Q3: CONVOLUTION -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-3x">⚠ 3/4 Papers</span>
+    <span class="marks-tag">8 marks</span>
+    <span class="q-title">Convolution — Definition, Properties, Steps with Example</span>
+    <span class="q-years">May'19 · Dec'19 · Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>Convolution is like stamping a pattern on an image.</strong> You slide a small filter (mask) over every pixel. At each position, you multiply the filter values with the pixel values underneath and add them all up. The result is the output pixel at that position.
+    </div>
+    <div class="answer-example">
+      <h4>Definition (2 marks)</h4>
+      <p>Convolution is a mathematical operation that combines two functions. In image processing, it slides a filter mask (kernel) over every pixel of the image. At each position, the mask values are multiplied with the corresponding image pixel values and summed to produce the output pixel.</p>
+      <div class="formula-box">Mathematical formula:
+(f ★ g)(x, y) = Σs Σt f(s, t) · g(x-s, y-t)
+
+Where:  f = image    g = filter mask
+★ = convolution operation</div>
+
+      <h4>Properties of Convolution (2 marks)</h4>
+      <ol>
+        <li><strong>Commutative:</strong> f ★ g = g ★ f (order doesn't matter)</li>
+        <li><strong>Associative:</strong> (f ★ g) ★ h = f ★ (g ★ h)</li>
+        <li><strong>Distributive:</strong> f ★ (g + h) = (f ★ g) + (f ★ h)</li>
+        <li><strong>Shift Invariant:</strong> Shifting the input shifts the output by the same amount</li>
+      </ol>
+
+      <h4>Steps for Convolving an Image with a Mask (4 marks)</h4>
+      <ol>
+        <li>Place the mask centred on a pixel (x, y) in the image</li>
+        <li>Multiply each mask value with the corresponding image pixel value directly beneath it</li>
+        <li>Sum all the products → this sum is the OUTPUT pixel value at position (x, y)</li>
+        <li>Move (slide) the mask one pixel to the right</li>
+        <li>Repeat steps 1-4 for ALL pixels in the image</li>
+      </ol>
+
+      <h4>Applications</h4>
+      <table>
+        <tr><th>Application</th><th>Filter Used</th></tr>
+        <tr><td>Blurring / Smoothing</td><td>Averaging mask (all 1/9 values)</td></tr>
+        <tr><td>Edge Detection</td><td>Sobel, Prewitt, Laplacian mask</td></tr>
+        <tr><td>Sharpening</td><td>Laplacian mask subtracted from original</td></tr>
+        <tr><td>Noise Removal</td><td>Gaussian mask</td></tr>
+      </table>
+    </div>
+    <div class="marks-breakdown">
+      <strong>Marks (8 marks):</strong> Definition + formula (2) + 4 properties (2) + 5-step process (3) + applications (1)
+    </div>
+  </div>
+</div>
+</div><!-- end m4 -->
+
+<!-- ================================================================ -->
+<!-- MODULE V -->
+<!-- ================================================================ -->
+<div class="m5">
+<div class="mod-header">
+  <h2>Module 5 — Image Enhancement &amp; Segmentation</h2>
+  <p>Part B: Q19 or Q20 | 14 marks total (6+8 or 8+6)</p>
+</div>
+
+<!-- Q1: HISTOGRAM EQUALIZATION NUMERICAL -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-4x">🔥 4/4 Papers</span>
+    <span class="marks-tag">8 marks</span>
+    <span class="q-title">Histogram Equalization — FULL NUMERICAL WORKED SOLUTION</span>
+    <span class="q-years">All 4 Papers — Most scoring question!</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>What is it?</strong> Imagine most of your photo's pixels are bunched in a small range of grey levels (say 100-150 out of 0-255). The image looks dull and low contrast. Histogram equalization <strong>spreads out</strong> those pixel values across the full range so the image gets better contrast. It's like evenly distributing students' grades rather than having everyone clustered in the 50-60% range.
+    </div>
+    <div class="step-box">
+      <h4>The 5 Steps (memorize this sequence!)</h4>
+      <ol>
+        <li>Count pixels at each grey level → <strong>nk</strong></li>
+        <li>Total pixels → <strong>n</strong> = rows × cols</li>
+        <li>Probability → <strong>pr(rk) = nk / n</strong></li>
+        <li>Cumulative sum (CDF) → <strong>CDF(k) = pr(r0) + pr(r1) + ... + pr(rk)</strong></li>
+        <li>New grey level → <strong>sk = round( (L-1) × CDF(k) )</strong><br>
+        L = total grey levels (3-bit image → L=8, L-1=7)</li>
+      </ol>
+    </div>
+
+    <div class="sub-q">★ WORKED EXAMPLE 1 — 4×4 image, 3-bit [May 2023 — 8 marks]</div>
+    <div class="answer-example">
+      <h4>The image (n = 4×4 = 16 pixels, L = 8 levels, L-1 = 7)</h4>
+      <div class="formula-box">4  3  2  1
+5  5  6  6
+6  6  7  6
+2  3  7  6</div>
+      <h4>Step 1: Count pixels at each grey level</h4>
+      <table>
+        <tr><th>rk</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+        <tr><td><strong>nk</strong></td><td>0</td><td>1</td><td>2</td><td>2</td><td>1</td><td>2</td><td>6</td><td>2</td></tr>
+      </table>
+      <p><em>(6 appears: in position row1col3, row1col4, row2col1, row2col2, row2col4, row3col4 = 6 times ✓)</em></p>
+      <h4>Steps 2-5: Full equalization table</h4>
+      <table>
+        <tr><th>rk</th><th>nk</th><th>pr = nk/16</th><th>CDF (cumulative)</th><th>7 × CDF</th><th>sk (rounded)</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr>
+        <tr><td>1</td><td>1</td><td>0.0625</td><td>0.0625</td><td>0.4375</td><td><strong>0</strong></td></tr>
+        <tr><td>2</td><td>2</td><td>0.125</td><td>0.1875</td><td>1.3125</td><td><strong>1</strong></td></tr>
+        <tr><td>3</td><td>2</td><td>0.125</td><td>0.3125</td><td>2.1875</td><td><strong>2</strong></td></tr>
+        <tr><td>4</td><td>1</td><td>0.0625</td><td>0.375</td><td>2.625</td><td><strong>3</strong></td></tr>
+        <tr><td>5</td><td>2</td><td>0.125</td><td>0.5</td><td>3.5</td><td><strong>4 (or 3)</strong></td></tr>
+        <tr><td>6</td><td>6</td><td>0.375</td><td>0.875</td><td>6.125</td><td><strong>6</strong></td></tr>
+        <tr><td>7</td><td>2</td><td>0.125</td><td>1.0</td><td>7.0</td><td><strong>7</strong></td></tr>
+      </table>
+      <h4>Mapping: 0→0, 1→0, 2→1, 3→2, 4→3, 5→4, 6→6, 7→7</h4>
+      <h4>Output image (apply mapping to each pixel):</h4>
+      <div class="formula-box">Original → Output:
+4→3    3→2    2→1    1→0
+5→4    5→4    6→6    6→6
+6→6    6→6    7→7    6→6
+2→1    3→2    7→7    6→6
+
+Output image:
+3  2  1  0
+4  4  6  6
+6  6  7  6
+1  2  7  6</div>
+    </div>
+
+    <div class="sub-q">★ WORKED EXAMPLE 2 — 4×5 image, 3-bit [June 2023 — 8 marks]</div>
+    <div class="answer-example">
+      <div class="formula-box">0  1  1  3  4
+7  2  5  5  7
+6  3  2  1  1
+1  4  4  2  1</div>
+      <p>n = 4×5 = <strong>20</strong> pixels | L = 8 | L-1 = 7</p>
+      <h4>Count pixels:</h4>
+      <table>
+        <tr><th>rk</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+        <tr><td><strong>nk</strong></td><td>1</td><td>5</td><td>3</td><td>2</td><td>3</td><td>2</td><td>1</td><td>3</td></tr>
+      </table>
+      <h4>Full table:</h4>
+      <table>
+        <tr><th>rk</th><th>nk</th><th>pr=nk/20</th><th>CDF</th><th>7×CDF</th><th>sk</th></tr>
+        <tr><td>0</td><td>1</td><td>0.05</td><td>0.05</td><td>0.35</td><td><strong>0</strong></td></tr>
+        <tr><td>1</td><td>5</td><td>0.25</td><td>0.30</td><td>2.10</td><td><strong>2</strong></td></tr>
+        <tr><td>2</td><td>3</td><td>0.15</td><td>0.45</td><td>3.15</td><td><strong>3</strong></td></tr>
+        <tr><td>3</td><td>2</td><td>0.10</td><td>0.55</td><td>3.85</td><td><strong>4</strong></td></tr>
+        <tr><td>4</td><td>3</td><td>0.15</td><td>0.70</td><td>4.90</td><td><strong>5</strong></td></tr>
+        <tr><td>5</td><td>2</td><td>0.10</td><td>0.80</td><td>5.60</td><td><strong>6</strong></td></tr>
+        <tr><td>6</td><td>1</td><td>0.05</td><td>0.85</td><td>5.95</td><td><strong>6</strong></td></tr>
+        <tr><td>7</td><td>3</td><td>0.15</td><td>1.00</td><td>7.00</td><td><strong>7</strong></td></tr>
+      </table>
+      <p><strong>Mapping: 0→0, 1→2, 2→3, 3→4, 4→5, 5→6, 6→6, 7→7</strong></p>
+    </div>
+    <div class="marks-breakdown">
+      <strong>Marks (8 marks):</strong> Frequency count table (2) + Complete equalization table (4) + Draw histogram before + after equalization (2)
+    </div>
+  </div>
+</div>
+
+<!-- Q2: SOBEL + PREWITT -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-4x">🔥 4/4 Papers</span>
+    <span class="marks-tag">8 marks</span>
+    <span class="q-title">Edge Detection — Sobel and Prewitt Operators (Full Explanation)</span>
+    <span class="q-years">All 4 Papers</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>An edge in an image</strong> is where brightness changes suddenly — like the boundary between a white wall and a dark sofa. Edge detectors find these boundaries automatically.<br><br>
+      <strong>How Sobel and Prewitt work:</strong> They slide two small filter masks over the image — one detecting horizontal changes, one detecting vertical changes. Combining the two gives the total edge strength at each pixel.
+    </div>
+
+    <div class="answer-example">
+      <h4>Sobel Operator (4 marks) — Detects edges better, less noisy</h4>
+      <div class="formula-box">Gx (detects VERTICAL edges):    Gy (detects HORIZONTAL edges):
+-1   0  +1                       -1  -2  -1
+-2   0  +2                        0   0   0
+-1   0  +1                       +1  +2  +1</div>
+      <p><strong>Notice the 2's in the centre row/column</strong> — Sobel gives more weight to the pixel directly adjacent, making it more sensitive to edges and less sensitive to noise.</p>
+      <p><strong>Steps:</strong></p>
+      <ol>
+        <li>Convolve the image with Gx → get horizontal gradient at every pixel</li>
+        <li>Convolve the image with Gy → get vertical gradient at every pixel</li>
+        <li>Calculate edge magnitude: <strong>G = √(Gx² + Gy²)</strong></li>
+        <li>Or use approximation: <strong>G = |Gx| + |Gy|</strong> (faster, less accurate)</li>
+        <li>If G &gt; threshold → this pixel is an edge pixel</li>
+      </ol>
+    </div>
+
+    <div class="answer-example">
+      <h4>Prewitt Operator (4 marks) — Simpler but slightly more noisy</h4>
+      <div class="formula-box">Gx:                     Gy:
+-1   0  +1              -1  -1  -1
+-1   0  +1               0   0   0
+-1   0  +1              +1  +1  +1</div>
+      <p><strong>Notice all weights are equal (1)</strong> — Prewitt is simpler than Sobel but slightly less noise-resistant.</p>
+      <p><strong>Steps are identical to Sobel:</strong></p>
+      <ol>
+        <li>Convolve image with Gx → horizontal gradient</li>
+        <li>Convolve image with Gy → vertical gradient</li>
+        <li>G = √(Gx² + Gy²) or G = |Gx| + |Gy|</li>
+        <li>Threshold to find edge pixels</li>
+      </ol>
+    </div>
+
+    <div class="step-box">
+      <h4>Comparison Table</h4>
+      <table>
+        <tr><th>Feature</th><th>Sobel</th><th>Prewitt</th></tr>
+        <tr><td>Centre weights</td><td>2 (emphasizes adjacent pixels)</td><td>1 (equal weights)</td></tr>
+        <tr><td>Noise sensitivity</td><td>Less sensitive to noise</td><td>Slightly more sensitive</td></tr>
+        <tr><td>Edge detection accuracy</td><td>Slightly better</td><td>Slightly lower</td></tr>
+        <tr><td>Computation</td><td>Slightly more complex</td><td>Simpler</td></tr>
+        <tr><td>Advantage of Sobel</td><td>Better noise handling due to Gaussian smoothing effect</td><td>—</td></tr>
+      </table>
+    </div>
+    <div class="marks-breakdown">
+      <strong>Marks (8 marks):</strong> Sobel Gx + Gy masks (1.5) + Sobel steps + formula (2.5) + Prewitt Gx + Gy masks (1.5) + Prewitt steps + comparison (2.5)
+    </div>
+  </div>
+</div>
+
+<!-- Q3: INTENSITY TRANSFORMATIONS -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-2x">✅ 2/4 Papers</span>
+    <span class="marks-tag">6 marks</span>
+    <span class="q-title">Basic Intensity Transformations — Image Negatives, Power Law, Log</span>
+    <span class="q-years">May'23 · Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>Intensity transformations</strong> change each pixel's brightness using a formula: <strong>s = T(r)</strong> where r = input pixel brightness, s = output brightness. The transformation is applied to EVERY pixel independently.
+    </div>
+    <div class="answer-example">
+      <h4>(i) Image Negatives (3 marks)</h4>
+      <div class="formula-box">s = (L - 1) - r
+
+For 8-bit image (L = 256):  s = 255 - r</div>
+      <ul>
+        <li>Bright pixels (r=200) become dark (s=55)</li>
+        <li>Dark pixels (r=50) become bright (s=205)</li>
+        <li>Result: looks like a photographic negative</li>
+        <li><strong>When used:</strong> Enhancing white detail embedded in dark regions — especially useful in medical X-rays where fine bone structure appears bright on dark background</li>
+        <li><strong>Graph shape:</strong> A straight diagonal line going from top-left to bottom-right (inverse relationship)</li>
+      </ul>
+    </div>
+    <div class="answer-example">
+      <h4>(ii) Power Law (Gamma) Transformation (3 marks)</h4>
+      <div class="formula-box">s = c · r^γ
+
+c = constant (usually 1)
+γ = gamma (the power)</div>
+      <ul>
+        <li><strong>γ &lt; 1</strong> (e.g., 0.5): Curves upward. Maps dark inputs to brighter outputs → <strong>brightens dark images</strong></li>
+        <li><strong>γ &gt; 1</strong> (e.g., 2.0): Curves downward. Maps bright inputs to darker outputs → <strong>darkens bright images</strong></li>
+        <li><strong>γ = 1</strong>: Straight line → no change</li>
+        <li><strong>Real-world use:</strong> Monitor/TV gamma correction. Different screens have different natural gamma values — this corrects for that so images look correct on any screen.</li>
+      </ul>
+    </div>
+    <div class="answer-example">
+      <h4>(iii) Log Transformation (bonus — also sometimes asked)</h4>
+      <div class="formula-box">s = c · log(1 + r)</div>
+      <ul>
+        <li>Compresses the dynamic range — makes dark pixels brighter but less effect on bright pixels</li>
+        <li>Used for displaying Fourier spectra (where values range widely from tiny to huge)</li>
+      </ul>
+    </div>
+    <div class="marks-breakdown">
+      <strong>Marks (6 marks):</strong> Image Negatives — formula + graph + use (3 marks) + Power Law — formula + gamma effect + use (3 marks)
+    </div>
+  </div>
+</div>
+
+<!-- Q4: REGION SPLITTING MERGING -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="freq-tag freq-3x">⚠ 3/4 Papers</span>
+    <span class="marks-tag">6 marks</span>
+    <span class="q-title">Region-Based Segmentation — Splitting and Merging</span>
+    <span class="q-years">May'23 · Jun'23 · Dec'19</span>
+  </div>
+  <div class="qcard-body">
+    <div class="simple-idea">
+      <strong>What is segmentation?</strong> Dividing an image into meaningful regions — separating objects from background, or separating different objects from each other.<br><br>
+      <strong>Region-based approach:</strong> Instead of looking for edges, look for REGIONS where all pixels are similar. Two approaches: start big and split, or start small and merge.
+    </div>
+    <div class="answer-example">
+      <h4>Region Splitting (3 marks)</h4>
+      <p><strong>Approach:</strong> Start with the ENTIRE image as one region. Check if it's uniform (all pixels similar). If NOT → split it into 4 quadrants. Check each quadrant. If any is not uniform → split it again. Keep going until every region is uniform.</p>
+      <p><strong>This is called a Quad-tree approach:</strong></p>
+      <div class="formula-box">Level 0: [Full image — not uniform, split!]
+Level 1: [Q1][Q2][Q3][Q4] — some uniform ✓, some not → split those
+Level 2: [Q1][Q2a][Q2b][Q2c][Q2d][Q3][Q4] — and so on...
+Continue until ALL regions satisfy the predicate P (uniform condition)</div>
+      <p><strong>Predicate P</strong> example: "all pixels in the region have intensity in the range [a, b]"</p>
+    </div>
+    <div class="answer-example">
+      <h4>Region Merging (3 marks)</h4>
+      <p><strong>Approach:</strong> Start with very small regions (or individual pixels). Look at adjacent (neighbouring) regions. If they are SIMILAR enough (satisfy predicate P), MERGE them into one larger region. Keep merging until no more adjacent regions are similar.</p>
+      <div class="formula-box">Step 1: Start with many small regions (or all pixels separate)
+Step 2: For each pair of adjacent regions R1, R2:
+         If P(R1 ∪ R2) is true (they're similar enough to merge):
+             Merge them into one region
+Step 3: Repeat until no more merges possible
+Step 4: Final regions = segmented image</div>
+    </div>
+    <div class="step-box">
+      <h4>Combined Split-and-Merge (most complete answer)</h4>
+      <ol>
+        <li>Start: whole image = one region</li>
+        <li>SPLIT any non-homogeneous region into 4 sub-regions</li>
+        <li>MERGE adjacent regions that are similar</li>
+        <li>Repeat until stable</li>
+      </ol>
+    </div>
+    <div class="marks-breakdown">
+      <strong>Marks (6 marks):</strong> Region splitting with quad-tree diagram (3) + Region merging explanation + diagram (3)
+    </div>
+  </div>
+</div>
+</div><!-- end m5 -->
+
+<!-- FOOTER -->
+<div style="text-align:center; padding: 30px 20px 20px; background: #4a1942; color: #ddd; font-size:12px; margin-top: 20px;">
+  <strong style="color:white; font-size:14px;">Part B — Big Questions (6-14 Marks) | CST304 CGIP</strong><br>
+  Based on May 2019, Dec 2019, May 2023, June 2023 question papers<br>
+  <span style="margin-top:8px; display:block;">To save as PDF: Press Ctrl+P → Save as PDF → Margins: Minimal → Paper: A4</span>
+</div>
+
+</body>
+</html>

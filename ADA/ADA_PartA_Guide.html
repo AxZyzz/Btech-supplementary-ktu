@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADA Part A Guide — CST306 | 3-Mark Questions Frequency Ranked</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; color: #1a1a1a; background: #fff; line-height: 1.55; }
+
+  .cover { page-break-after: always; text-align: center; padding: 80px 40px; background: #4a148c; color: white; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  .cover h1 { font-size: 32px; margin-bottom: 10px; }
+  .cover h2 { font-size: 20px; font-weight: normal; margin-bottom: 40px; opacity: 0.85; }
+  .cover .badge { background: #e65100; color: white; display: inline-block; padding: 10px 24px; border-radius: 30px; font-size: 15px; font-weight: bold; margin: 8px; }
+  .cover .info { margin-top: 50px; opacity: 0.8; font-size: 13px; }
+
+  .module-header { page-break-before: always; background: linear-gradient(135deg, #6a1b9a, #4a148c); color: white; padding: 28px 40px; }
+  .module-header h2 { font-size: 22px; }
+  .module-header .subtitle { opacity: 0.85; margin-top: 6px; font-size: 13px; }
+
+  .content { padding: 20px 40px; max-width: 900px; margin: 0 auto; }
+
+  .question-block { border: 2px solid #e0e0e0; border-radius: 8px; margin-bottom: 20px; overflow: hidden; page-break-inside: avoid; }
+  .question-block.hot { border-color: #c62828; }
+  .question-block.warm { border-color: #e65100; }
+  .question-block.mild { border-color: #1565c0; }
+
+  .question-header { padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .question-block.hot .question-header { background: #ffebee; }
+  .question-block.warm .question-header { background: #fff3e0; }
+  .question-block.mild .question-header { background: #e3f2fd; }
+
+  .freq-badge { font-weight: bold; font-size: 12px; padding: 3px 10px; border-radius: 12px; white-space: nowrap; }
+  .hot .freq-badge { background: #c62828; color: white; }
+  .warm .freq-badge { background: #e65100; color: white; }
+  .mild .freq-badge { background: #1565c0; color: white; }
+
+  .question-title { font-weight: bold; font-size: 14px; flex: 1; }
+  .years { font-size: 11px; color: #555; white-space: nowrap; }
+
+  .answer-section { padding: 14px 16px; border-top: 1px solid #e0e0e0; background: white; }
+  .answer-label { font-weight: bold; color: #6a1b9a; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .marks-note { font-size: 11px; color: #888; font-style: italic; margin-bottom: 8px; }
+
+  pre { background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; padding: 10px 14px; font-family: 'Courier New', monospace; font-size: 12px; overflow-x: auto; margin: 8px 0; white-space: pre-wrap; }
+  code { font-family: 'Courier New', monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
+  th { background: #6a1b9a; color: white; padding: 6px 10px; text-align: left; }
+  td { padding: 5px 10px; border: 1px solid #ddd; }
+  tr:nth-child(even) { background: #f9f9f9; }
+
+  .highlight-box { background: #fff9c4; border-left: 4px solid #f9a825; padding: 10px 14px; margin: 8px 0; border-radius: 0 4px 4px 0; }
+  .tip-box { background: #f3e5f5; border-left: 4px solid #7b1fa2; padding: 10px 14px; margin: 8px 0; border-radius: 0 4px 4px 0; }
+  .formula-box { background: #f3e5f5; border: 2px solid #8e24aa; padding: 10px 14px; margin: 8px 0; border-radius: 6px; font-size: 13px; }
+
+  p { margin: 5px 0; }
+  li { margin: 3px 0 3px 20px; }
+  ul, ol { margin: 5px 0; }
+  hr.div { border: none; border-top: 1px dashed #ccc; margin: 10px 0; }
+
+  .important-topics { background: #4a148c; color: white; padding: 30px 40px; page-break-before: always; }
+  .important-topics h2 { font-size: 22px; margin-bottom: 20px; }
+  .topic-row { display: flex; align-items: flex-start; gap: 10px; margin: 7px 0; font-size: 13px; }
+  .must { color: #ff5252; font-weight: bold; min-width: 55px; }
+  .should { color: #ffd740; font-weight: bold; min-width: 55px; }
+
+  @media print {
+    .cover, .module-header, .important-topics { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .question-block.hot .question-header,
+    .question-block.warm .question-header,
+    .question-block.mild .question-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 12px; }
+    .content { padding: 15px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>ADA Part A Crammer</h1>
+  <h2>CST306 — Algorithm Analysis and Design<br>3-Mark Questions — Frequency Ranked</h2>
+  <div>
+    <span class="badge">🔥 5/6 Papers — Almost Certain</span>
+    <span class="badge">⚠️ 4/6 Papers — Very Likely</span>
+    <span class="badge">📘 3/6 Papers — Worth Knowing</span>
+  </div>
+  <br>
+  <p style="font-size:16px; margin-top:20px;"><strong>Based on 6 Question Papers:</strong><br>
+  June 2022 · May 2023 · June 2023 · January 2024 · May 2024 · April 2025</p>
+  <div class="info">
+    <p><strong>PART A ONLY</strong> — All 10 questions × 3 marks = 30 marks total.</p>
+    <p>Questions sorted by number of times they appeared across papers.</p>
+    <p>Each answer trimmed to 3-mark level — no excess, no padding.</p>
+  </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- MODULE I QUESTIONS -->
+<!-- ================================================================== -->
+<div class="module-header">
+  <h2>MODULE I — Asymptotic Analysis &amp; Recurrences</h2>
+  <div class="subtitle">Q1 and Q2 in Part A typically come from this module</div>
+</div>
+<div class="content">
+
+<!-- Master's Theorem -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 5/6 PAPERS</span>
+    <span class="question-title">Solve recurrence using Master's Theorem</span>
+    <span class="years">(Jun'22, May'23, Jun'23, Jan'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → state the case, apply, write answer. No derivation needed.</div>
+    <div class="formula-box">
+      T(n) = aT(n/b) + f(n) &nbsp;→&nbsp; compare f(n) with n^(log_b a)<br><br>
+      <strong>Case 1:</strong> f(n) = O(n^(log_b a − ε)) &nbsp;→&nbsp; T(n) = Θ(n^(log_b a))<br>
+      <strong>Case 2:</strong> f(n) = Θ(n^(log_b a)) &nbsp;→&nbsp; T(n) = Θ(n^(log_b a) · log n)<br>
+      <strong>Case 3:</strong> f(n) = Ω(n^(log_b a + ε)) &nbsp;→&nbsp; T(n) = Θ(f(n))
+    </div>
+    <table>
+      <tr><th>Recurrence</th><th>a, b</th><th>n^(log_b a)</th><th>f(n)</th><th>Case</th><th>Answer</th></tr>
+      <tr><td>T(n) = 4T(n/2) + n log n</td><td>4, 2</td><td>n²</td><td>n log n &lt; n²</td><td>1</td><td><strong>Θ(n²)</strong></td></tr>
+      <tr><td>T(n) = 2T(n/2) + n</td><td>2, 2</td><td>n¹</td><td>n = Θ(n)</td><td>2</td><td><strong>Θ(n log n)</strong></td></tr>
+      <tr><td>T(n) = 4T(n/2) + n³</td><td>4, 2</td><td>n²</td><td>n³ &gt; n²</td><td>3</td><td><strong>Θ(n³)</strong></td></tr>
+      <tr><td>T(n) = 3T(n/2) + n²</td><td>3, 2</td><td>n^1.585</td><td>n² &gt; n^1.585</td><td>3</td><td><strong>Θ(n²)</strong></td></tr>
+      <tr><td>T(n) = 2T(n/2) + n log n</td><td>2, 2</td><td>n¹</td><td>n log n &gt; n¹</td><td>3</td><td><strong>Θ(n log² n)</strong></td></tr>
+      <tr><td>T(n) = aT(n/b) + n²</td><td>a, b</td><td>n^(log_b a)</td><td>depends</td><td>varies</td><td>apply formula</td></tr>
+    </table>
+    <div class="tip-box">
+      <strong>How to write in exam (3 marks):</strong><br>
+      1. Identify a, b, f(n) — 1 mark<br>
+      2. Compute n^(log_b a), state which case — 1 mark<br>
+      3. Write T(n) = Θ(...) — 1 mark
+    </div>
+  </div>
+</div>
+
+<!-- Big-Oh proof -->
+<div class="question-block warm">
+  <div class="question-header">
+    <span class="freq-badge">📘 3/6 PAPERS</span>
+    <span class="question-title">Prove f(n) is O(g(n)) — Asymptotic Proof</span>
+    <span class="years">(Jun'22, May'23, Jun'23)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → state definition, find c and n₀, conclude.</div>
+    <p><strong>Definition:</strong> f(n) = O(g(n)) if ∃ c &gt; 0 and n₀ such that f(n) ≤ c · g(n) for all n ≥ n₀.</p>
+    <hr class="div">
+    <p><strong>Example 1 (Jun'22):</strong> Prove f(n) = 3n³ + 2n² + 3 is O(n³)</p>
+    <pre>
+3n³ + 2n² + 3 ≤ 3n³ + 2n³ + 3n³ = 8n³  for all n ≥ 1
+→ c = 8, n₀ = 1 ✓   Therefore f(n) = O(n³)</pre>
+    <p><strong>Example 2 (May'23):</strong> Prove f(n) = 7n + 4 is O(n)</p>
+    <pre>
+7n + 4 ≤ 7n + 4n = 11n  for all n ≥ 1
+→ c = 11, n₀ = 1 ✓   Therefore f(n) = O(n)</pre>
+    <p><strong>Example 3 (Jun'23):</strong> Show (n + a)^b = O(n^b) for constants a, b &gt; 0</p>
+    <pre>
+(n + a)^b ≤ (n + |a|)^b ≤ (2n)^b = 2^b · n^b  for all n ≥ |a|
+→ c = 2^b, n₀ = |a| ✓   Therefore (n+a)^b = O(n^b)</pre>
+  </div>
+</div>
+
+<!-- Characteristics of a good algorithm -->
+<div class="question-block mild">
+  <div class="question-header">
+    <span class="freq-badge">📘 1/6 PAPERS</span>
+    <span class="question-title">Characteristics of a Good Algorithm</span>
+    <span class="years">(Jan'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → list 3 characteristics with 1-line explanation each.</div>
+    <ol>
+      <li><strong>Finiteness:</strong> Must terminate after a finite number of steps.</li>
+      <li><strong>Definiteness:</strong> Each step must be precisely defined — no ambiguity.</li>
+      <li><strong>Input:</strong> Zero or more well-defined inputs.</li>
+      <li><strong>Output:</strong> One or more outputs that have a defined relation to the inputs.</li>
+      <li><strong>Effectiveness:</strong> Each step must be basic enough to be carried out in finite time.</li>
+    </ol>
+    <div class="tip-box">Write any 3 with brief explanations for full marks.</div>
+  </div>
+</div>
+
+</div>
+
+<!-- ================================================================== -->
+<!-- MODULE II QUESTIONS -->
+<!-- ================================================================== -->
+<div class="module-header">
+  <h2>MODULE II — Graph Traversal &amp; Data Structures</h2>
+  <div class="subtitle">Q3 and Q4 in Part A typically come from this module</div>
+</div>
+<div class="content">
+
+<!-- Topological Ordering -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">⚠️ 4/6 PAPERS</span>
+    <span class="question-title">Find Topological Ordering of a DAG</span>
+    <span class="years">(Jun'22, May'23, Jun'23, May'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → definition + apply DFS or Kahn's to the given graph.</div>
+    <p><strong>Topological Sort:</strong> Linear ordering of vertices of a DAG such that for every directed edge (u → v), vertex u appears before v.</p>
+    <p><strong>Method 1 — DFS based:</strong> Run DFS. Output vertices in reverse order of finish time.</p>
+    <p><strong>Method 2 — Kahn's (In-degree):</strong></p>
+    <pre>
+1. Compute in-degree of all vertices
+2. Add all vertices with in-degree 0 to queue
+3. While queue not empty:
+   - Remove vertex u from queue, add to result
+   - For each neighbour v of u: reduce in-degree of v by 1
+   - If in-degree of v becomes 0: add v to queue</pre>
+    <div class="highlight-box">
+      <strong>Example DAG:</strong> 5→0, 5→2, 4→0, 4→1, 2→3, 3→1<br>
+      In-degrees: 0→2, 1→2, 2→1, 3→1, 4→0, 5→0<br>
+      Start with {4, 5} → pick 4: reduce 0,1 → pick 5: reduce 0,2 → pick 2: reduce 3 → ...<br>
+      Valid order: <strong>4, 5, 2, 3, 1, 0</strong> (or other valid orderings)
+    </div>
+    <div class="tip-box">
+      <strong>Key fact:</strong> Topological sort exists ↔ graph is a DAG (no cycles). Multiple valid orderings may exist.
+    </div>
+  </div>
+</div>
+
+<!-- AVL Tree Part A -->
+<div class="question-block warm">
+  <div class="question-header">
+    <span class="freq-badge">📘 3/6 PAPERS</span>
+    <span class="question-title">AVL Tree — Definition, Advantage &amp; Rotations</span>
+    <span class="years">(Jun'23, Jan'24, May'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → definition + balance factor + name the 4 rotation types.</div>
+    <p><strong>AVL Tree:</strong> A height-balanced BST where for every node, |height(left) − height(right)| ≤ 1.</p>
+    <p><strong>Balance Factor (BF)</strong> = height(left) − height(right). Valid values: −1, 0, +1.</p>
+    <p><strong>Advantage:</strong> Guarantees O(log n) for search, insert, delete — unlike unbalanced BST which degrades to O(n).</p>
+    <table>
+      <tr><th>Imbalance Type</th><th>Rotation</th><th>When it occurs</th></tr>
+      <tr><td>LL</td><td>Single Right Rotation</td><td>New node in left subtree of left child</td></tr>
+      <tr><td>RR</td><td>Single Left Rotation</td><td>New node in right subtree of right child</td></tr>
+      <tr><td>LR</td><td>Left then Right Rotation</td><td>New node in right subtree of left child</td></tr>
+      <tr><td>RL</td><td>Right then Left Rotation</td><td>New node in left subtree of right child</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Disjoint Set -->
+<div class="question-block warm">
+  <div class="question-header">
+    <span class="freq-badge">📘 3/6 PAPERS</span>
+    <span class="question-title">Disjoint Set — MAKE-SET, UNION, FIND-SET + Heuristics</span>
+    <span class="years">(Jun'22, May'23, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → define all 3 operations briefly + one heuristic.</div>
+    <table>
+      <tr><th>Operation</th><th>Action</th></tr>
+      <tr><td><strong>MAKE-SET(x)</strong></td><td>Create a new set {x}. x is its own representative/root.</td></tr>
+      <tr><td><strong>UNION(x, y)</strong></td><td>Merge the sets containing x and y. One root becomes child of the other.</td></tr>
+      <tr><td><strong>FIND-SET(x)</strong></td><td>Return the representative (root) of the set containing x.</td></tr>
+    </table>
+    <p><strong>Heuristics for O(α(n)) amortized time:</strong></p>
+    <ul>
+      <li><strong>Union by Rank:</strong> Always attach the smaller-rank tree under the root of the taller tree. Prevents tall chains. Keeps height O(log n).</li>
+      <li><strong>Path Compression:</strong> During FIND-SET, make every node on path point directly to root. Flattens the tree for future operations.</li>
+    </ul>
+    <div class="highlight-box">
+      <strong>Apr'25 Question:</strong> Draw linked list of UNION(2,6) for S₁={1,2,3,4} and S₂={8,12,6}<br>
+      FIND-SET(2) → representative of S₁ (say 1)<br>
+      FIND-SET(6) → representative of S₂ (say 8)<br>
+      UNION: append S₂'s list to end of S₁'s list, update representative pointer of all S₂ members to point to 1.<br>
+      Result: {1→2→3→4→8→12→6}, representative = 1
+    </div>
+  </div>
+</div>
+
+<!-- SCC definition -->
+<div class="question-block mild">
+  <div class="question-header">
+    <span class="freq-badge">📘 1/6 PAPERS</span>
+    <span class="question-title">Strongly Connected Component — Definition &amp; Example</span>
+    <span class="years">(Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → definition + example with diagram description.</div>
+    <p><strong>SCC:</strong> A maximal set of vertices C ⊆ V of a directed graph such that every vertex in C is reachable from every other vertex in C.</p>
+    <p>In other words: for every pair u, v ∈ C, there exists a path u→v AND a path v→u.</p>
+    <div class="highlight-box">
+      <strong>Example:</strong> In directed graph with vertices {a, b, c, d, e}:<br>
+      Edges: a→b, b→c, c→a, c→d, d→e<br>
+      SCCs: {a, b, c} — all can reach each other via cycles<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{d} — d can reach e but e cannot reach d<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{e}
+    </div>
+    <p>Algorithm: Kosaraju's — two DFS passes. Time: O(V + E).</p>
+  </div>
+</div>
+
+<!-- DFS cycle detection -->
+<div class="question-block mild">
+  <div class="question-header">
+    <span class="freq-badge">📘 1/6 PAPERS</span>
+    <span class="question-title">DFS for Cycle Detection</span>
+    <span class="years">(Jan'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → yes/no + reason + how it works.</div>
+    <p><strong>Yes, DFS can detect cycles in a graph.</strong></p>
+    <p><strong>For directed graph:</strong> A cycle exists ↔ DFS finds a <strong>Back Edge</strong> (edge u→v where v is GRAY — an ancestor in the current DFS path).</p>
+    <p><strong>For undirected graph:</strong> A cycle exists ↔ DFS encounters an already-visited vertex that is not the direct parent of current vertex.</p>
+    <pre>
+During DFS-VISIT(u):
+  u.color = GRAY
+  for each v in Adj[u]:
+    if v.color == GRAY:        // back edge found
+      → CYCLE DETECTED
+    elif v.color == WHITE:
+      DFS-VISIT(v)
+  u.color = BLACK</pre>
+    <p>Time: O(V + E) — same as standard DFS.</p>
+  </div>
+</div>
+
+</div>
+
+<!-- ================================================================== -->
+<!-- MODULE III QUESTIONS -->
+<!-- ================================================================== -->
+<div class="module-header">
+  <h2>MODULE III — Divide &amp; Conquer and Greedy</h2>
+  <div class="subtitle">Q5 and Q6 in Part A typically come from this module</div>
+</div>
+<div class="content">
+
+<!-- Control Abstraction -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 5/6 PAPERS</span>
+    <span class="question-title">Control Abstraction of Greedy / Divide &amp; Conquer Strategy</span>
+    <span class="years">(Jun'22 Greedy, May'23 D&amp;C, Jun'23 D&amp;C, May'24 D&amp;C, Apr'25 Greedy)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer — KNOW BOTH</div>
+    <div class="marks-note">3 marks → pseudocode + brief explanation of each step.</div>
+    <p><strong>A. Greedy Control Abstraction:</strong></p>
+    <pre>
+GREEDY(a, n):
+  solution = {}
+  for i = 1 to n:
+    x = SELECT(a)              // select next best candidate
+    if FEASIBLE(solution, x):  // check if adding x remains valid
+      solution = UNION(solution, {x})
+  return solution</pre>
+    <ul>
+      <li><strong>SELECT:</strong> Picks the locally optimal candidate at each step.</li>
+      <li><strong>FEASIBLE:</strong> Checks if candidate can be added without violating constraints.</li>
+      <li><strong>UNION:</strong> Adds the selected candidate to the solution set.</li>
+    </ul>
+    <p>Makes the best local choice at each step, hoping to find global optimum. No backtracking.</p>
+    <hr class="div">
+    <p><strong>B. Divide and Conquer Control Abstraction:</strong></p>
+    <pre>
+DAndC(P):
+  if SMALL(P):
+    return SOLVE(P)        // base case: solve directly
+  else:
+    divide P into P1, P2, ..., Pk subproblems
+    apply DAndC to each subproblem
+    return COMBINE(DAndC(P1), ..., DAndC(Pk))</pre>
+    <ul>
+      <li><strong>DIVIDE:</strong> Split problem into smaller subproblems of the same type.</li>
+      <li><strong>CONQUER:</strong> Solve each subproblem recursively.</li>
+      <li><strong>COMBINE:</strong> Merge solutions of subproblems to get overall solution.</li>
+    </ul>
+    <div class="tip-box">If exam says "Greedy" → write Part A. If says "D&C" → write Part B. Know which paper you're in!</div>
+  </div>
+</div>
+
+<!-- Strassen's -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">⚠️ 4/6 PAPERS</span>
+    <span class="question-title">Strassen's Matrix Multiplication — Why Better? Recurrence? Time Complexity?</span>
+    <span class="years">(Jun'22, Jun'23, Jan'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → traditional count, Strassen count, recurrence, time complexity.</div>
+    <p><strong>Traditional Matrix Multiplication (n×n):</strong></p>
+    <ul>
+      <li>Each element of result requires n multiplications and n−1 additions.</li>
+      <li>Total: n² × n = n³ multiplications → <strong>T(n) = O(n³)</strong></li>
+    </ul>
+    <p><strong>Strassen's Method:</strong></p>
+    <ul>
+      <li>Divides each n×n matrix into four (n/2)×(n/2) sub-matrices.</li>
+      <li>Uses <strong>7 recursive multiplications</strong> instead of 8 (standard D&amp;C uses 8).</li>
+      <li>Uses 18 additions/subtractions (additions are cheap compared to multiplications).</li>
+    </ul>
+    <div class="formula-box">
+      <strong>Recurrence:</strong> T(n) = 7T(n/2) + O(n²)<br><br>
+      <strong>Time Complexity:</strong> By Master Theorem Case 1 (log₂7 ≈ 2.807):<br>
+      T(n) = O(n^log₂7) ≈ <strong>O(n^2.807)</strong><br><br>
+      Better than O(n³) for large n.
+    </div>
+    <div class="highlight-box">
+      <strong>Jan'24 — When n is not power of 2:</strong> Pad matrices with zeros to make dimensions the next power of 2. The asymptotic complexity remains the same since we at most double the size.
+    </div>
+    <div class="tip-box">
+      <strong>Strassen's 7 products (P1..P7):</strong> You don't need to memorize all 7 — just know the count is 7, not 8. That's the key difference.
+    </div>
+  </div>
+</div>
+
+<!-- Fractional Knapsack Part A -->
+<div class="question-block mild">
+  <div class="question-header">
+    <span class="freq-badge">📘 2/6 PAPERS</span>
+    <span class="question-title">Fractional Knapsack — Small Numerical (Part A Level)</span>
+    <span class="years">(May'23, May'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → compute ratios, sort, fill knapsack greedily, state profit.</div>
+    <p><strong>Strategy:</strong> Sort by profit/weight ratio (descending). Take items greedily.</p>
+    <p><strong>May'23 Example:</strong> Capacity = 15, Items: (w=8, p=24), (w=9, p=18), (w=5, p=20)</p>
+    <table>
+      <tr><th>Item</th><th>Weight</th><th>Profit</th><th>Ratio p/w</th><th>Rank</th></tr>
+      <tr><td>1</td><td>8</td><td>24</td><td>3.0</td><td>1st</td></tr>
+      <tr><td>3</td><td>5</td><td>20</td><td>4.0</td><td>-</td></tr>
+      <tr><td>2</td><td>9</td><td>18</td><td>2.0</td><td>3rd</td></tr>
+    </table>
+    <p>Sorted by ratio: Item3(4.0) → Item1(3.0) → Item2(2.0)</p>
+    <p>Take Item3: w=5 ≤ 15, profit=20, remaining=10</p>
+    <p>Take Item1: w=8 ≤ 10, profit=24, remaining=2</p>
+    <p>Take Item2: w=9 &gt; 2, take fraction 2/9, profit = 18×(2/9) = 4</p>
+    <p><strong>Total Profit = 20 + 24 + 4 = 48</strong></p>
+    <hr class="div">
+    <p><strong>May'24 Example:</strong> Capacity = 20, profits=(10,15,20), weights=(8,10,20)</p>
+    <p>Ratios: 10/8=1.25, 15/10=1.5, 20/20=1.0 → Sorted: Item2(1.5), Item1(1.25), Item3(1.0)</p>
+    <p>Take Item2: w=10, profit=15, remaining=10</p>
+    <p>Take Item1: w=8 ≤ 10, profit=10, remaining=2</p>
+    <p>Take Item3: w=20 &gt; 2, fraction=2/20=0.1, profit=2</p>
+    <p><strong>Total Profit = 15 + 10 + 2 = 27</strong></p>
+  </div>
+</div>
+
+<!-- Spanning Tree -->
+<div class="question-block mild">
+  <div class="question-header">
+    <span class="freq-badge">📘 1/6 PAPERS</span>
+    <span class="question-title">Spanning Tree — Definition &amp; Count for Complete Graph</span>
+    <span class="years">(Jan'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → definition + Cayley's formula + apply for K4.</div>
+    <p><strong>Spanning Tree:</strong> A spanning tree of a connected graph G=(V,E) is a subgraph that includes all vertices in V and is a tree (connected, acyclic). It has exactly |V|−1 edges.</p>
+    <p><strong>Cayley's Formula:</strong> Number of spanning trees of complete graph Kₙ = n^(n−2)</p>
+    <p><strong>For K4 (n=4):</strong> Number of spanning trees = 4^(4−2) = 4² = <strong>16</strong></p>
+    <div class="tip-box">Minimum Spanning Tree (MST) = spanning tree with minimum total edge weight.</div>
+  </div>
+</div>
+
+</div>
+
+<!-- ================================================================== -->
+<!-- MODULE IV QUESTIONS -->
+<!-- ================================================================== -->
+<div class="module-header">
+  <h2>MODULE IV — Dynamic Programming &amp; Backtracking / Branch-and-Bound</h2>
+  <div class="subtitle">Q7 and Q8 in Part A typically come from this module</div>
+</div>
+<div class="content">
+
+<!-- DP elements -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">⚠️ 4/6 PAPERS</span>
+    <span class="question-title">Elements / Characteristics of Dynamic Programming</span>
+    <span class="years">(Jun'22, Jun'23, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → list the 2 key properties + brief explanation each.</div>
+    <p><strong>Dynamic Programming</strong> solves an optimization problem by breaking it into overlapping subproblems and storing solutions to avoid recomputation.</p>
+    <p><strong>Two key properties a problem must have for DP:</strong></p>
+    <ol>
+      <li>
+        <strong>Optimal Substructure (Principle of Optimality):</strong><br>
+        An optimal solution to the problem contains optimal solutions to its subproblems.<br>
+        <em>Example: The shortest path from A to C through B is: shortest(A→B) + shortest(B→C)</em>
+      </li>
+      <li>
+        <strong>Overlapping Subproblems:</strong><br>
+        The same subproblems are solved multiple times. DP stores their results (memoization or tabulation) to avoid recomputation.<br>
+        <em>Example: Fibonacci — F(5) calls F(3) and F(4), both of which call F(3) again. Store F(3) once.</em>
+      </li>
+    </ol>
+    <div class="formula-box">
+      <strong>DP Steps (May'24 — "Main steps in DP"):</strong><br>
+      1. Characterize the structure of an optimal solution<br>
+      2. Recursively define value of optimal solution<br>
+      3. Compute value bottom-up (tabulation)<br>
+      4. Construct optimal solution from computed values
+    </div>
+    <div class="highlight-box">
+      <strong>Jun'23 — "What is Principle of Optimality?"</strong><br>
+      A problem satisfies the Principle of Optimality if an optimal solution to the whole problem contains optimal solutions to all its subproblems. First stated by Bellman.
+    </div>
+  </div>
+</div>
+
+<!-- Backtracking vs B&B -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">⚠️ 4/6 PAPERS</span>
+    <span class="question-title">Backtracking vs Branch-and-Bound — Comparison</span>
+    <span class="years">(Jun'22, May'23, Jun'23, May'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → comparison table with 3 differences is the safest format.</div>
+    <table>
+      <tr><th>Feature</th><th>Backtracking</th><th>Branch and Bound</th></tr>
+      <tr><td><strong>Goal</strong></td><td>Find any feasible solution (decision/enumeration)</td><td>Find optimal solution (optimization)</td></tr>
+      <tr><td><strong>Search</strong></td><td>DFS on state space tree</td><td>BFS / Best-First Search on state space tree</td></tr>
+      <tr><td><strong>Pruning</strong></td><td>Prune using feasibility — remove infeasible branches</td><td>Prune using bounding function — remove branches that cannot improve current best</td></tr>
+      <tr><td><strong>Bound</strong></td><td>No bound computation needed</td><td>Computes lower/upper bound at each node</td></tr>
+      <tr><td><strong>Example</strong></td><td>N-Queens, Graph Coloring, Hamiltonian Path</td><td>TSP, 0/1 Knapsack, Assignment Problem</td></tr>
+      <tr><td><strong>When to use</strong></td><td>When all solutions needed or any valid solution needed</td><td>When best/optimal solution needed</td></tr>
+    </table>
+    <div class="tip-box">
+      <strong>Key 1-line answer:</strong> Backtracking = find feasible solution, prune infeasible. Branch &amp; Bound = find optimal solution, prune using bounding function.
+    </div>
+  </div>
+</div>
+
+<!-- Matrix Chain Multiplication recurrence -->
+<div class="question-block warm">
+  <div class="question-header">
+    <span class="freq-badge">📘 3/6 PAPERS</span>
+    <span class="question-title">Matrix Chain Multiplication — Recurrence / Structure of Optimal Parenthesization</span>
+    <span class="years">(May'23, Jan'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → state the recurrence + brief explanation.</div>
+    <p><strong>Problem:</strong> Given matrices A₁A₂...Aₙ with dimensions pᵢ₋₁ × pᵢ, find the optimal parenthesization to minimize scalar multiplications.</p>
+    <div class="formula-box">
+      <strong>Let m[i,j] = minimum cost to multiply AᵢAᵢ₊₁...Aⱼ</strong><br><br>
+      m[i,i] = 0 &nbsp;&nbsp; (single matrix, no multiplications)<br><br>
+      m[i,j] = min over i ≤ k &lt; j { m[i,k] + m[k+1,j] + pᵢ₋₁ · pₖ · pⱼ }
+    </div>
+    <p><strong>Interpretation:</strong> Split the chain at position k. Cost = cost of left part + cost of right part + cost of multiplying the two resulting matrices (pᵢ₋₁ × pₖ × pⱼ scalar multiplications).</p>
+    <p><strong>Jan'24 — "Number of ways to parenthesize n matrices":</strong></p>
+    <div class="formula-box">
+      P(n) = 1 if n = 1<br>
+      P(n) = Σₖ₌₁ⁿ⁻¹ P(k) · P(n−k) for n ≥ 2<br><br>
+      This gives the Catalan numbers: P(n) = C(2(n-1), n-1) / n = Ω(4ⁿ/n^(3/2))
+    </div>
+  </div>
+</div>
+
+<!-- TSP definition -->
+<div class="question-block mild">
+  <div class="question-header">
+    <span class="freq-badge">📘 1/6 PAPERS</span>
+    <span class="question-title">Travelling Salesman Problem — Definition</span>
+    <span class="years">(Jan'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → problem statement + example + complexity class.</div>
+    <p><strong>TSP (Decision version):</strong> Given a complete weighted directed graph G and integer k, is there a Hamiltonian circuit with total cost ≤ k?</p>
+    <p><strong>TSP (Optimization version):</strong> Find the minimum cost Hamiltonian circuit — a cycle that visits every vertex exactly once and returns to the starting vertex.</p>
+    <p><strong>Example:</strong> 4 cities A, B, C, D. Find minimum cost tour: A→B→C→D→A or some permutation.</p>
+    <p><strong>Complexity:</strong> NP-Hard. No polynomial time algorithm known. For n cities: (n−1)! possible tours.</p>
+    <div class="tip-box">TSP is solved approximately (approximation algorithms) or exactly using Branch and Bound for small instances.</div>
+  </div>
+</div>
+
+</div>
+
+<!-- ================================================================== -->
+<!-- MODULE V QUESTIONS -->
+<!-- ================================================================== -->
+<div class="module-header">
+  <h2>MODULE V — NP-Completeness, Randomized &amp; Approximation</h2>
+  <div class="subtitle">Q9 and Q10 in Part A typically come from this module</div>
+</div>
+<div class="content">
+
+<!-- P NP NP-Complete -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">⚠️ 4/6 PAPERS</span>
+    <span class="question-title">Define P, NP, NP-Complete, NP-Hard</span>
+    <span class="years">(Jun'22, Jun'23, Jan'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → define P, NP, NP-Hard or NP-Complete with one example each.</div>
+    <div class="formula-box">
+      <strong>P (Polynomial time):</strong><br>
+      Class of decision problems solvable in O(n^k) time for some constant k.<br>
+      Example: Sorting, shortest path, primality testing (AKS)<br><br>
+      <strong>NP (Non-deterministic Polynomial time):</strong><br>
+      Class of decision problems where a given solution (certificate) can be <em>verified</em> in polynomial time.<br>
+      P ⊆ NP. Whether P = NP is the biggest open question in CS.<br>
+      Example: Hamiltonian Path, SAT, Clique — can verify a given solution quickly<br><br>
+      <strong>NP-Hard:</strong><br>
+      A problem X is NP-Hard if every problem in NP can be reduced to X in polynomial time.<br>
+      NP-Hard problems are at least as hard as the hardest problems in NP. May not be in NP.<br>
+      Example: TSP optimization version, Halting Problem<br><br>
+      <strong>NP-Complete:</strong><br>
+      A problem that is both NP and NP-Hard. The hardest problems in NP.<br>
+      Example: SAT, CLIQUE, Vertex Cover, 3-Coloring, Hamiltonian Cycle
+    </div>
+    <div class="highlight-box">
+      <strong>Venn diagram (for 3 marks answer):</strong><br>
+      P ⊂ NP. NP-Complete = NP ∩ NP-Hard. If any NP-Complete problem solved in poly time → P = NP.
+    </div>
+    <div class="tip-box">
+      <strong>Jan'24 — "Tractable problem":</strong> A problem is tractable if it can be solved in polynomial time (i.e., it is in P). Example: sorting, MST, SSSP. Intractable = no known poly time solution.
+    </div>
+  </div>
+</div>
+
+<!-- Las Vegas vs Monte Carlo -->
+<div class="question-block warm">
+  <div class="question-header">
+    <span class="freq-badge">📘 3/6 PAPERS</span>
+    <span class="question-title">Las Vegas vs Monte Carlo Algorithms</span>
+    <span class="years">(Jun'22, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → comparison table + one example each.</div>
+    <table>
+      <tr><th>Feature</th><th>Las Vegas</th><th>Monte Carlo</th></tr>
+      <tr><td><strong>Correctness</strong></td><td>Always correct</td><td>May be incorrect (with probability ε)</td></tr>
+      <tr><td><strong>Running time</strong></td><td>Randomized (expected polynomial)</td><td>Fixed polynomial bound</td></tr>
+      <tr><td><strong>Error type</strong></td><td>No error in output</td><td>Small probability of wrong answer</td></tr>
+      <tr><td><strong>On failure</strong></td><td>Reports failure or reruns</td><td>Returns an answer (possibly wrong)</td></tr>
+      <tr><td><strong>Example</strong></td><td>Randomized Quicksort</td><td>Miller-Rabin Primality Test</td></tr>
+    </table>
+    <div class="tip-box">
+      <strong>Memory trick:</strong><br>
+      Las Vegas casino → you always <em>win something</em> (correct answer), just don't know how long you'll play.<br>
+      Monte Carlo simulation → runs fast but gives <em>approximate/probabilistic</em> results.
+    </div>
+  </div>
+</div>
+
+<!-- Graph Coloring -->
+<div class="question-block warm">
+  <div class="question-header">
+    <span class="freq-badge">📘 3/6 PAPERS</span>
+    <span class="question-title">Graph Coloring Problem</span>
+    <span class="years">(May'23, Jun'23, Jan'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → definition + chromatic number + NP-Complete statement.</div>
+    <p><strong>Graph Coloring:</strong> Assign a color to each vertex of graph G=(V,E) such that no two adjacent vertices (connected by an edge) have the same color.</p>
+    <p><strong>k-Colorability (Decision):</strong> Can the graph be colored using at most k colors?</p>
+    <p><strong>Chromatic Number χ(G):</strong> The minimum number of colors needed to color G.</p>
+    <ul>
+      <li>χ(G) = 1 ↔ graph has no edges</li>
+      <li>χ(G) = 2 ↔ graph is bipartite</li>
+      <li>χ(Kₙ) = n (complete graph needs n colors)</li>
+    </ul>
+    <p><strong>Complexity:</strong> 3-Coloring is NP-Complete. 2-Coloring is in P (BFS/DFS based).</p>
+    <div class="tip-box">
+      <strong>Real-world application:</strong> Register allocation in compilers, scheduling, map coloring (4-color theorem).
+    </div>
+  </div>
+</div>
+
+<!-- Approximation need -->
+<div class="question-block mild">
+  <div class="question-header">
+    <span class="freq-badge">📘 1/6 PAPERS</span>
+    <span class="question-title">Need for Approximation Algorithms</span>
+    <span class="years">(May'23)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → why needed + what they guarantee + example.</div>
+    <p>Many important optimization problems (TSP, Bin Packing, Vertex Cover) are NP-Hard — no polynomial algorithm known to solve them exactly.</p>
+    <p><strong>Approximation Algorithm:</strong> A polynomial-time algorithm that finds a solution guaranteed to be within a factor ρ of the optimal solution.</p>
+    <div class="formula-box">
+      <strong>Approximation Ratio ρ(n):</strong><br>
+      For minimization: C(approx) / C(OPT) ≤ ρ(n)<br>
+      For maximization: C(OPT) / C(approx) ≤ ρ(n)<br>
+      Lower ρ = better approximation. ρ = 1 means exact.
+    </div>
+    <p><strong>Examples:</strong></p>
+    <ul>
+      <li>Vertex Cover: 2-approximation (greedy)</li>
+      <li>Bin Packing First Fit: 17/10-approximation</li>
+      <li>Metric TSP: 3/2-approximation (Christofides)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CLIQUE Part A -->
+<div class="question-block mild">
+  <div class="question-header">
+    <span class="freq-badge">📘 1/6 PAPERS</span>
+    <span class="question-title">CLIQUE — Optimization &amp; Decision Versions</span>
+    <span class="years">(May'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="marks-note">3 marks → define both versions clearly.</div>
+    <p>A <strong>clique</strong> in an undirected graph G=(V,E) is a subset C ⊆ V where every pair of vertices in C is connected by an edge (complete subgraph).</p>
+    <p><strong>Optimization version:</strong> Find the maximum clique in G — the largest subset of vertices forming a complete subgraph. Output: size of maximum clique.</p>
+    <p><strong>Decision version:</strong> Does G contain a clique of size ≥ k? Output: YES or NO.</p>
+    <p>The decision version is NP-Complete. The optimization version is NP-Hard.</p>
+    <div class="highlight-box">
+      <strong>Example:</strong> In K₄ (complete graph on 4 vertices), maximum clique size = 4 (all 4 vertices). In a path graph 1-2-3-4, maximum clique size = 2 (any single edge).
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- ================================================================== -->
+<!-- CHEAT SHEET -->
+<!-- ================================================================== -->
+<div class="important-topics">
+  <h2>Part A — Last Minute Cheat Sheet (30 Marks)</h2>
+
+  <div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+    <p style="font-size: 14px; color: #ce93d8; font-weight: bold; margin-bottom: 12px;">Questions appearing in 4+ papers (very likely in your paper):</p>
+    <div class="topic-row"><span class="must">Q2</span> Master's Theorem — 3 cases, apply to T(n)=4T(n/2)+n³ type recurrence</div>
+    <div class="topic-row"><span class="must">Q5</span> Control Abstraction — know BOTH Greedy and D&amp;C pseudocode</div>
+    <div class="topic-row"><span class="must">Q4</span> Topological Sort — definition + Kahn's algorithm steps</div>
+    <div class="topic-row"><span class="must">Q8</span> Backtracking vs B&amp;B — comparison table (3 differences)</div>
+    <div class="topic-row"><span class="must">Q6</span> Strassen's — why better, recurrence T(n)=7T(n/2)+O(n²), O(n^2.807)</div>
+    <div class="topic-row"><span class="must">Q7</span> DP elements — Optimal Substructure + Overlapping Subproblems</div>
+    <div class="topic-row"><span class="must">Q9</span> P, NP, NP-Complete, NP-Hard — definitions + examples</div>
+  </div>
+
+  <div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+    <p style="font-size: 14px; color: #ce93d8; font-weight: bold; margin-bottom: 12px;">Questions appearing in 3 papers (likely):</p>
+    <div class="topic-row"><span class="should">Q1</span> Big-Oh proof — find c and n₀, write 2-3 lines</div>
+    <div class="topic-row"><span class="should">Q10</span> Las Vegas vs Monte Carlo — table with correctness / runtime / example</div>
+    <div class="topic-row"><span class="should">Q10</span> Graph Coloring — definition + chromatic number + NP-Complete</div>
+    <div class="topic-row"><span class="should">Q3</span> AVL Tree — definition + balance factor + 4 rotation types (names only)</div>
+    <div class="topic-row"><span class="should">Q3</span> Disjoint Set — MAKE-SET / UNION / FIND-SET + path compression / union by rank</div>
+    <div class="topic-row"><span class="should">Q7</span> MCM Recurrence — m[i,j] = min{m[i,k]+m[k+1,j]+pᵢ₋₁·pₖ·pⱼ}</div>
+  </div>
+
+  <div style="background: rgba(255,255,255,0.15); border-radius: 8px; padding: 16px;">
+    <p style="font-size: 14px; color: #ff8a65; font-weight: bold; margin-bottom: 8px;">Pattern observed across all 6 papers:</p>
+    <p>Q1-Q2 → Module I (always recurrence/proof)</p>
+    <p>Q3-Q4 → Module II (always graph/tree data structure + topological sort)</p>
+    <p>Q5-Q6 → Module III (always control abstraction + Strassen's/knapsack)</p>
+    <p>Q7-Q8 → Module IV (always DP elements + backtracking vs B&amp;B)</p>
+    <p>Q9-Q10 → Module V (always P/NP + Las Vegas/Monte Carlo OR graph coloring)</p>
+    <p style="margin-top: 8px; color: #a5d6a7;">Learn one question from each slot → guaranteed 24-27/30 in Part A.</p>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,336 @@
+1200CST362042502
+1/9
+Scheme of Valuation/Answer Key
+(Scheme of evaluation (marks in brackets) and answers of problems/key)
+APJ ABDUL KALAM TECHNOLOGICAL UNIVERSITY
+B.Tech Degree S6 (R,S) / (WP), S4 (PT) Exam April 2025 (2019 Scheme)
+Course Code: CST362
+Course Name: PROGRAMMING IN PYTHON
+Max. Marks: 100 Duration: 3 Hours
+PART A
+Answer all questions, each carries 3 marks. Marks
+1 Definite Iteration -for loop with example – 1.5 marks
+Indefinite Iteration – while loop with example – 1.5 marks
+(3)
+2 Correct program for reverse of a number - 1.5 marks and sum - 1.5 marks. (3)
+3 Recursion definition 1 mark and program 2 marks. (3)
+4 Definition with examples
+Mapping- 1 mark filtering – 1 mark reducing – 1 mark
+(3)
+5 import turtle
+t = turtle.Turtle()
+t.right(75)
+t.forward(100)
+for i in range(4):
+t.right(144)
+t.forward(100)
+Or this program
+import turtle
+t = turtle.Turtle()
+for i in range(5):
+t.right(144)
+t.forward(100)
+(3)
+6 Definition with programming example 3 marks. (3)
+7 Definition with example. Accessors 1.5 marks. Mutators 1.5 marks. (3)
+8 Definition of method overriding– 1 mark Example- 2 marks (3)
+
+-- 1 of 10 --
+
+1200CST362042502
+2/9
+9 Definition with mentioning the applicable area - 3 marks (3)
+10 Definition of flask and component specification - 3 marks. (3)
+PART B
+Answer one full question from each module, each carries 14 marks.
+Module I
+11 a) Explanation of the steps 4 marks. Diagram 4 marks (8)
+b) rows = 5
+for i in range(0, rows + 1):
+for j in range(rows - i, 0, -1):
+print(j, end=' ')
+print()
+(6)
+OR
+12 a) for num in range(100, 1000):
+# Calculate the sum of digits of the current number
+digit_sum = sum(int(digit) for digit in str(num))
+# Check if the sum of digits is divisible by 3
+if digit_sum % 3 == 0:
+# Print the number if the condition is met
+print(num)
+(8)
+b) Concept - 3 marks
+Programming example - 3 marks.
+(6)
+Module II
+13 a) Definition: 1 mark Example- 1 mark
+Encrypt.py
+plainText=input("Enter a one-word,lowercase message: ")
+distance= int(input("Enter the distance value: "))
+code=""
+for ch in plainText:
+print(ch)
+ordvalue= ord(ch)
+cipherValue = ordvalue + distance
+print(cipherValue)
+(8)
+
+-- 2 of 10 --
+
+1200CST362042502
+3/9
+if cipherValue > ord('z'):
+cipherValue = ord('a') + distance -(ord('z')-ordvalue + 1)
+code+= chr(cipherValue)
+print(code) - 3marks
+Decrypt.py
+code=input("Enter the coded text: ")
+distance= int(input("Enter the distance value: "))
+plaintext =""
+for ch in code:
+ordvalue= ord(ch)
+cipherValue = ordvalue - distance
+if cipherValue < ord(‘a'):
+cipherValue = ord('z') – (distance -(ord('a')- ordvalue – 1))
+plaintext+= chr(cipherValue)
+print(plaintext) - 3 marks
+b) 2 marks each for method and implementation with example. (6)
+OR
+14 a) Append, extend, insert, pop, sort(any four) with programming example 2 marks
+each.
+(8)
+b) decimal = int(input("Enter a decimal integer: "))
+if decimal == 0:
+print(0)
+else:
+print("Quotient Remainder Binary")
+bitString = ""
+while decimal > 0:
+remainder = decimal % 2
+decimal = decimal // 2
+bitString = str(remainder) + bitString
+print("%5d%8d%12s" % (decimal, remainder,bitString))
+(6)
+
+-- 3 of 10 --
+
+1200CST362042502
+4/9
+print("The binary representation is", bitString)
+Module III
+15 a) Any module can be used for creating GUI programs (tkinter or
+breezypythongui). Marks can be given for any correct program.
+from breezypythongui import EasyFrame, EasyCanvas
+class MouseDemo(EasyFrame):
+"""Draws coordinates of mouse presses on a canvas."""
+def __init__(self):
+"""Sets up the window and widgets."""
+EasyFrame.__init__(self, title = "Mouse Demo 1")
+# Canvas
+self.shapeCanvas = ShapeCanvas(self)
+self.addCanvas(self.shapeCanvas, row = 0, column = 0,
+width = 300, height = 150)
+class ShapeCanvas(EasyCanvas):
+"""Displays the coordinates of the point where the mouse is pressed."""
+def __init__(self, parent):
+"""Background is gray."""
+EasyCanvas.__init__(self, parent, background = "gray")
+def mousePressed(self, event):
+"""Draws the coordinates of the mouse press."""
+(7)
+
+-- 4 of 10 --
+
+1200CST362042502
+5/9
+coordString = "(" + str(event.x) + "," + str(event.y) + ")"
+self.drawText(coordString, event.x, event.y)
+# Instantiate and pop up the window."""
+if __name__ == "__main__":
+MouseDemo().mainloop()
+b)
+from functools import reduce
+def blur(image):
+"""Builds and returns a new image which is a
+blurred copy of the argument image."""
+def tripleSum(triple1, triple2):
+(r1, g1, b1) = triple1
+(r2, g2, b2) = triple2
+return (r1 + r2, g1 + g2, b1 + b2)
+new = image.clone()
+for y in range(1, image.getHeight() - 1):
+for x in range(1, image.getWidth() - 1):
+oldP = image.getPixel(x, y)
+left = image.getPixel(x - 1, y) # To left
+right = image.getPixel(x + 1, y) # To right
+top = image.getPixel(x, y - 1) # Above
+bottom = image.getPixel(x, y + 1) # Below
+sums = reduce(tripleSum,[oldP, left, right, top, bottom])
+averages = tuple(map(lambda x: x // 5, sums))
+new.setPixel(x, y, averages)
+return new
+(7)
+
+-- 5 of 10 --
+
+1200CST362042502
+6/9
+from images import Image
+def main(filename = "car.gif"):
+image = Image(filename)
+print("Close the image window to continue.")
+image.draw()
+newImage=Image(image.getHeight(),image.getWidth())
+newImage=blur(image)
+print("Close the image window to quit.")
+newImage.draw()
+if __name__ == "__main__":
+main() -7 marks
+Program written using Python Imaging Library (PIL) can also be accepted.
+Marks can be given to correct answer.
+OR
+16 a) Definition- 2 marks
+def detectEdges(image, amount):
+"""Builds and returns a new image in which the edges of
+the argument image are highlighted and the colors are
+reduced to black and white."""
+def average(triple):
+(r, g, b) = triple
+return (r + g + b) // 3
+blackPixel = (0, 0, 0)
+whitePixel = (255, 255, 255)
+new = image.clone()
+for y in range(image.getHeight() - 1):
+for x in range(1, image.getWidth()):
+(8)
+
+-- 6 of 10 --
+
+1200CST362042502
+7/9
+oldPixel = image.getPixel(x, y)
+leftPixel = image.getPixel(x - 1, y)
+bottomPixel = image.getPixel(x, y + 1)
+oldLum = average(oldPixel)
+leftLum = average(leftPixel)
+bottomLum = average(bottomPixel)
+if abs(oldLum - leftLum) > amount or abs(oldLum - bottomLum)>
+amount:
+new.setPixel(x, y, blackPixel)
+else:
+new.setPixel(x, y, whitePixel)
+return new
+from images import Image
+def main(filename = "car.gif"):
+image = Image(filename)
+print("Close the image window to continue.")
+image.draw()
+newImage=Image(image.getHeight(),image.getWidth())
+newImage=detectEdges(image,60)
+print("Close the image window to quit.")
+newImage.draw()
+if __name__ == "__main__":
+main() -6 marks
+Program written using Python Imaging Library (PIL) can also be accepted.
+b) import turtle
+import time
+t=turtle.Turtle()
+t.setheading(180)
+t.down()
+(6)
+
+-- 7 of 10 --
+
+1200CST362042502
+8/9
+t.fillcolor("blue")
+t.begin_fill()
+t.forward(100)
+time.sleep(2)
+t.right(60)
+t.forward(100)
+time.sleep(2)
+t.right(60)
+t.forward(100)
+time.sleep(2)
+t.right(60)
+t.forward(100)
+time.sleep(2)
+t.right(60)
+t.forward(100)
+time.sleep(2)
+t.hideturtle()
+t.end_fill()
+time.sleep(2)
+Module IV
+17 a) Definition 2 marks. Categories with programming examples 5 marks. (7)
+b) Correct program with calculator class and methods for arithmetic operation 7
+marks.
+(7)
+OR
+18 a) Definition with programming example - 3.5 marks
+Mentioning the usage area with application – 3.5 marks.
+(7)
+b) Definition and syntax of abstract class with example and application. (7)
+Module V
+19 a) import numpy as np
+import matplotlib.pyplot as plt
+x = np.linspace(0, 10, 1000)
+(7)
+
+-- 8 of 10 --
+
+1200CST362042502
+9/9
+fig, ax = plt.subplots()
+ax.plot(x, np.sin(x), '--b', label ='Sine')
+ax.plot(x, np.cos(x), c ='r', label ='Cosine')
+ax.axis('equal')
+leg = ax.legend(loc ="lower left");
+plt.show()
+Marks can be awarded to all correct answers
+b) Numpy definition with example 2 marks. Pandas and Random with
+programming example 5 marks.
+(7)
+OR
+20 a) 1). import pandas as pd
+df = pd.read_csv('employee.csv')
+print(df)
+2). import pandas as pd
+df = pd.read_csv('employee.csv')
+df.sort_values(["name"],
+axis=0,
+ascending=[True],
+inplace=True)
+print(df)
+3). import pandas as pd
+df = pd.read_csv('employee.csv')
+print(df.groupby('name').apply(lambda x: x[x['salary'] == x['salary'].max()]))
+4). import pandas as pd
+(8)
+
+-- 9 of 10 --
+
+1200CST362042502
+10/9
+df = pd.read_csv('employee.csv')
+print(df.filter(items=['name','institution']))
+Marks can also be awarded to any other correct answers .
+b) import csv
+with open('player.csv', 'w', newline='') as file:
+writer = csv.writer(file)
+writer.writerow(["Player","Team","Role","ODI Average"])
+writer.writerow(["Saurav Ganguly","India","Hard Hitter",41])
+writer.writerow(["Kane Williamson", "New Zealand","Aspirant",49.2])
+writer.writerow(["Ricky Ponting","Australia","Accumulator",42])
+writer.writerow(["Kevin Peterson","England","Hard Hitter",40.7])
+writer.writerow(["Lance Klusener","South Africa","Accumulator",41.1])
+Data Frame’s “to_csv” method can also be used for
+creating csv files. Marks can be awarded to all right answers.
+The above program can be written using csv package or pandas.
+(6)
+****
+
+-- 10 of 10 --
+

@@ -1,0 +1,1797 @@
+
+===== STREAM 11 =====
+0300CST362052204
+Page
+1
+of
+4
+Course Code: CST362
+Course Name:
+PROGRAMMING IN PYTHON
+Max. Marks: 100
+Duration: 3 Hours
+PART A
+Answer all questions, each carries 3 marks.
+Marks
+1
+Evaluate the following Python expressions and write the result:
+a\)
+2**3**2
+b\) round\(83.37\)
+c\) chr\(ord\('A'\) + 3\)
+\(3\)
+2
+Write a Python program to count the positive and negative numbers in a given set
+of numbers.
+\(3\)
+3
+mechanisms?
+\(3\)
+4
+Assume that the variable
+mydata
+refers to the list [5, 3, 7] . Write the values of the
+following expressions:
+a\)
+mydata
+[0:2]
+b\)
+mydata
+[
+-
+1]
+c\) tuple\(
+mydata
+\)
+\(3\)
+5
+What is turtle graphics? Write any two turtle methods.
+\(3\)
+6
+methods used.
+\(3\)
+7
+Write the syntax of Python class definition and object creation. What is the role
+of __init__\(\) method ?
+\(3\)
+8
+What is inheritance ? How can you inherit from a super class in Python?
+\(3\)
+9
+Explain the following functions from os module
+getcwd\(\)      listdir\(\)        walk\(\)
+\(3\)
+10
+What is Flask in Python? What are its basic components?
+\(3\)
+PART B
+Answer one full question from each module, each carries 14 marks.
+Module I
+11
+a\)
+Given the income amount, write a Python program to compute the income tax as
+per following tax rules:
+\(7\)
+
+===== STREAM 16 =====
+0300CST362052204
+Page
+2
+of
+4
+1. If the income amount <= Rs. 2,50,000 then zero tax.
+2. If the income amount <= Rs. 5,00,000 then tax is 5% of the amount exceeding
+Rs. 2,50,000
+3. If the income amount <= Rs. 10,00,000 then tax is Rs. 12500 + 10% of the
+amount exceeding Rs. 5,00,000
+4. If the income amount > Rs. 10,00,000 then tax is Rs. 62500 + 20% of total
+income exceeding Rs. 10,00,000
+b\)
+Write a Python program to check whether a number is prime or not.
+\(7\)
+OR
+12
+a\)
+Write a Python program to
+compute the Highest Common Factor\(HCF\) of two
+numbers.
+\(7\)
+b\)
+Given the value of x, write a Python program to evaluate the following series upto
+n terms.
+\(7\)
+Module II
+13
+a\)
+Write a Python program that takes your full name as input and displays the
+abbreviations of the first and middle names followed by the last name which is
+displayed as it is. For example, if your name is Rani Bennet Rose, then the output
+should be R.B.Rose.
+\(7\)
+b\)
+Assume that a file contains integers separated by newlines. Write a Python code
+segment that opens the file and prints the average value of the integers.
+\(7\)
+OR
+14
+a\)
+The factorial of a positive integer n , fact\(n\) , is defined  as follows:
+fact\( n \) = 1, when n = 1
+fact\( n \) = n * fact\( n
+-
+1 \) , otherwise.
+Write a Python program using function to find the factorial of a given positive
+integer. Also write another program using a recursive function fact, that returns
+the factorial of a given positive integer.
+\(7\)
+b\)
+Assume that the variable
+my_data
+refers to the dictionary {'b':20, 'a':35} . Write
+the expressions that perform the following tasks:
+\(7\)
+
+===== STREAM 20 =====
+0300CST362052204
+Page
+3
+of
+4
+1. Replace the value at the key 'b' in
+my_data
+2. Add the key/value pair 'c':40 to
+my_data
+.
+3. Remove the value at key 'b' in
+my_data
+, safely.
+4. Print the keys in
+my_data
+in alphabetical order.
+5. Print a list of tuples containing the keys and values for each entry in
+my_data
+.
+Module III
+15
+a\)
+Write a Python program to draw a
+rectangle and fill it with blue colour. Explain
+the turtle methods used in it.
+\(7\)
+b\)
+Write a python program to convert a colour image to gray scale image. Explain
+the image methods used in it. The relative luminance proportions of green, red,
+and blue are .587, .299, and .114, respectively.
+\(7\)
+OR
+16
+a\)
+Write a GUI
+-
+based program that allows the user to take an input integer from a
+field, compute the square root of this value, and output the result, rounded to two
+decimal places, to a second field.
+The interface should have labeled entry fields for input and output. These
+components should be arranged in a grid where the input label and entry field
+occupy the first row and the output label and entry field  occupy the second row.
+If the data entered is not an integer or a negative number, the program should pop
+up a message box with the appropriate error message.
+\(10\)
+b\)
+What is entry field in Python GUI ? How it can be used for input and output?
+\(4\)
+Module IV
+17
+a\)
+Write a Python
+class named Circle constructed by a radius and two methods which
+will compute the area and the perimeter of a circle.
+\(7\)
+b\)
+What is operator overloading? Illustrate it by creating a ComplexNumber class
+operator.
+\(7\)
+OR
+18
+a\)
+Create a Time class and initialize it with hours and minutes.
+1. Make a method addTime which should take two time object and add them.
+E.g.
+-
+\(2 hour and 50 min\)+\(1 hr and 20 min\) is \(4 hr and 10 min\)
+2. Make a method displayTime which should print the time.
+3. Make a method DisplayMinute which should display the total minutes in the
+Time. E.g.
+-
+\(1 hr 2 min\) should display 62 minute.
+\(10\)
+
+===== STREAM 24 =====
+0300CST362052204
+Page
+4
+of
+4
+b\)
+Explain exception handling in Python with example.
+\(4\)
+Module V
+19
+a\)
+Write a Python code to perform addition, and subtraction on two 3 * 3 arrays.
+\(7\)
+b\)
+Write Python program to write the following University Topper data of final
+semester to a CSV file.
+\(7\)
+OR
+20
+a\)
+Write a Python  program using Pandas to read a csv file named
+student_academics.csv with fields
+Name
+, Reg No, Internal Mark, Attendance,
+Arrear_count, and CGPA
+and to
+print the following:
+1. Number of rows and columns
+2. Last five rows
+\(4\)
+b\)
+Percentage of marks and attendance attained by a student on different semesters
+Semester, Marks
+and Attendance.
+1.Draw a bar chart of the student performance with Semester on the x
+-
+axis and
+Marks on the y
+-
+axis.
+2. .Draw a pie chart to visualize student Attendance.
+Give appropriate titles and labels in the plots.
+\(10\)
+****
+
+===== STREAM 31 =====
+12
+00
+C
+ST3
+6
+2
+0
+4
+2
+5
+0
+2
+1
+/3
+Course Code:
+C
+ST3
+6
+2
+Course Name:
+PROGRAMMING IN PYTHON
+Max. Marks: 100
+Duration: 3 Hours
+PART A
+Answer
+all
+questions
+, e
+ach carries
+3
+marks
+.
+Marks
+1
+Differentiate between definite iteration and indefinite iteration in Python
+\(
+3
+\)
+2
+Write a python program to reverse a number and also find the sum of the digits of
+that number.
+\(
+3
+\)
+3
+Define recursion and write a program in python to generate Fibonacci series using
+recursion.
+\(
+3
+\)
+4
+Define higher order functions used for
+mapping, filtering and reducing
+with
+examples.
+\(
+3
+\)
+5
+Write a python program to draw a star using turtle.
+\(
+3
+\)
+6
+Explain event driven programming in python with a programming example.
+\(3\)
+7
+Explain the terms ac
+cessors and mutators in
+Python class definition
+.
+\(3\)
+8
+Illustrate method over
+riding
+in python with a programming example.
+\(3\)
+9
+Demonstrate the significance of sys module in python.
+\(3\)
+10
+Narrate the use of flask in web development.
+\(3\)
+PART B
+Answer
+one
+full
+question
+from
+each module,
+e
+ach carries 1
+4
+marks
+.
+Module I
+11
+a\)
+Discuss the steps involved in the waterfall model of software development
+process with the help of a neat diagram.
+\(
+8
+\)
+b\)
+Write a python program to print the pattern using for
+loop.
+5   4   3   2   1
+4   3   2   1
+3   2    1
+2    1
+1
+\(
+6
+\)
+OR
+12
+a\)
+Write a Python program to print all numbers between 100 and 1000 whose sum
+\(
+8
+\)
+
+===== STREAM 37 =====
+12
+00
+C
+ST3
+6
+2
+0
+4
+2
+5
+0
+2
+2
+/3
+of digits is divisible by
+3
+.
+b\)
+Explain the concept of lazy evaluation in python with a
+programming example.
+\(
+6
+\)
+Module II
+13
+a\)
+Define the concept of Caesar cipher and write the programs for encryption and
+decryption with distance +3 for the lowercase alphabet.
+\(
+8
+\)
+b\)
+Define how dictionary associates
+data values and keys in python. Explain with
+syntax and example.
+a.
+Adding a key value pair.
+b.
+Accessing values.
+c.
+Traversing a Dictionary.
+\(
+6
+\)
+OR
+14
+a\)
+Demonstrate the use of any four list methods with programming examples.
+\(
+8
+\)
+b\)
+Write a Python
+program to convert a decimal number to its binary equivalent.
+\(
+6
+\)
+Module III
+15
+a\)
+Write a python GUI program
+which draws coordinates of mouse presses on a
+canvas.
+\(
+7
+\)
+b\)
+Write a python program to blur an image.
+\(
+7
+\)
+OR
+16
+a\)
+Define image
+processing an
+d
+write a python program for detecting the edges of a
+colour image.
+\(
+8
+\)
+b\)
+W
+rite a program to draw a pentagon
+an
+d fill colour blue using turtle without using
+loop and with a delay of 2 secs.
+\(
+6
+\)
+Module I
+V
+17
+a\)
+Define Inheritance in python. Explain single inheritance and hybrid inheritance
+with programming examples.
+\(
+7
+\)
+b\)
+Write a Python program
+for a simple calculator using the concept of class
+definition. The calculator class must contain the methods to
+perform basic
+arithmetic operations.
+\(
+7
+\)
+OR
+18
+a\)
+What are exceptions? How does Python catch it? Illustrate the usage.
+\(
+7
+\)
+b\)
+Explain in detail about abstract class in python with an example.
+\(
+7
+\)
+Module V
+19
+a\)
+Create a m
+atplotlib plot
+with two lines representing the functions y=sin\(x\) for
+\(
+7
+\)
+
+===== STREAM 40 =====
+12
+00
+C
+ST3
+6
+2
+0
+4
+2
+5
+0
+2
+3
+/3
+Customize the plot by adding appropriate ticks, labels for the x and y axes, and a
+legend to distinguish between the two functions.
+b\)
+Define Numpy. Explain the libraries random and pandas in python with
+programming examples
+.
+\(
+7
+\)
+OR
+20
+a\)
+joining date
+, salary
+, institution
+\). Write commands
+to do the following using
+pandas library.
+1. Print all records from employee file.
+2. Print all employee names in alphabetical order.
+3. Print the names
+of the employees
+based on salary from highest to lowest
+.
+4. Print all names of employees with respective institution they belong.
+\(
+8
+\)
+b\)
+Write Python program to write the following data to a CSV file.
+Player
+Team
+Role
+ODI
+Average
+Saurav Ganguly
+India
+Hard Hitter
+41
+Kane Williamson
+New Zealand
+Aspirant
+49.2
+Ricky Ponting
+Australia
+Accumulator
+42
+Kevin Peterson
+England
+Hard Hitter
+40.7
+Lance Klusener
+South Africa
+Accumulator
+41.1
+\(
+6
+\)
+****
+
+===== STREAM 47 =====
+1200CST362052302
+Page
+1
+of
+4
+Course Code: CST362
+Course Name:
+PROGRAMMING IN PYTHON
+Max. Marks: 100
+Duration: 3 Hours
+PART A
+Answer all questions, each carries 3 marks.
+Marks
+1
+Assuming num=125, determine the value of each of the following
+Python expressions.
+\(i\) num//100
+\(ii\)num%100
+\(iii\)not\(\(num<45.9\)&\(6*2<=13\)\)
+\(3\)
+2
+Which of the following can be used as valid variable identifier\(s\) in Python?
+\(i\) 4thSum
+\(ii\) Data
+\(iii\) Number#
+\(3\)
+3
+Write the output for the following python statements.
+t1= \(10, 20, 30,40\)
+print \(t1[:3]\)
+print\(t1[:]\)
+\(3\)
+4
+List one
+similarity and one difference between List and Dictionary datatype
+\(3\)
+5
+What are lossless and lossy compression methods of images?
+\(3\)
+6
+Explain three
+GUI
+window attribute?
+\(3\)
+7
+What is the use of
+__init__\(\)
+function? Give example.
+\(3\)
+8
+Explain abstract class with an example.
+\(3\)
+9
+W
+hat will be the output of the following code?
+import pandas as pd
+import numpy as np
+data = np.array\(['a1','b1','c1','d1','e1']\)
+S= pd.Series\(data, index = [1001, 1002, 1003, 1004, 1005]\)
+print\(S[[1002, 1003, 1004]]
+\(3\)
+
+===== STREAM 53 =====
+1200CST362052302
+Page
+2
+of
+4
+10
+Explain following python functions:
+i\)
+getcwd\(\)
+ii\)
+mkdir\(\)
+iii\)
+walk\(\)
+\(3\)
+PART B
+Answer one full question from each module, each carries 14 marks.
+Module I
+11
+a\)
+Describe the waterfall model of software development process with a
+neat
+figure.?
+\(8\)
+b\)
+Using while loop write a python program to print the multiplication table of a
+given number.?
+\(6\)
+OR
+12
+a\)
+Describe Arithmetic Operators,  Comparison
+Operators, Logical Operators and
+Bitwise operators  in detail with examples.?
+\(8\)
+b\)
+Report the Value for sin\(x\) up to n terms using
+the
+series
+where
+x
+is in degrees
+\(6\)
+Module II
+13
+a\)
+Write Python program using function to generate a dictionary that contains
+\(
+i:
+i*i
+\)
+such that
+i
+is a number ranging from 1
+to 6.?
+\(7\)
+b\)
+Write Python program that accepts a sentence and calculate the number of
+words, digits, uppercase letters and lowercase letters.?
+\(7\)
+OR
+14
+a\)
+Alice was asked to accept a list of even numbers but she did not put the relevant
+condition while accepting the list. Write a user
+-
+defined function oddtoeven\(L\)
+that accepts the List L as an argument and converts all the odd numbers into
+even by multiplying them by 2.?
+\(7\)
+b\)
+Write a python program to read numbers from a file named num.txt. Write all
+positive numbers from num.txt to file named positive.txt and all negative
+numbers to negative.txt.?
+\(7\)
+Module III
+15
+a\)
+Describe any two image
+processing libraries in python, with illustration of two
+methods of each library.
+\(
+7\)
+
+===== STREAM 59 =====
+1200CST362052302
+Page
+3
+of
+4
+b\)
+Write a GUI program to display an image with  title?
+\(7\)
+OR
+16
+a\)
+Write a GUI
+application that serves as interest calculator. Your GUI must take
+Principle, Rate of interest and time in years as inputs from the user. It must let
+the user choose whether they want to calculate Simple interest or Compound
+interest and the final output is displayed in a single output filed  accordingly?
+\(8\)
+b\)
+W
+rite  a python program to draw a parallelogram using turtle and fill with a
+color
+\(6\)
+Module IV
+17
+a\)
+Write any two types of inheritance in Python? Give an example for each.
+\(8\)
+b\)
+Write Python Program to simulate a Bank Account with support for
+depositMoney, withdrawMoney and showBalance Operations.?
+\(6\)
+OR
+18
+a\)
+-
+__add__, __sub__ .?
+\(8\)
+b\)
+What is the use of exceptions?
+Write a Python code to raise an  exception using
+the
+raise
+keyword.?
+\(6\)
+Module V
+19
+a\)
+Assume a data frame df1 that contains data about climatic conditions of various
+cities with C1, C2, C3, C4 and C5 as indexes shown below
+Give the output of the questions
+i\) df1.shape
+ii\) df1[1:2]
+iii\) df1.loc['C1':'C3','City']
+iv\) df1.iloc[2]
+\(8\)
+CITY
+MAXTEMP
+MINTEMP
+RAINFALL
+C1
+DELHI
+40
+32
+24.1
+C2
+BENGALURU
+31
+25
+36.2
+C3
+CHENNAI
+35
+27
+40.8
+C4
+MUMBAI
+29
+21
+35.2
+C5
+KOLKATA
+39
+23
+41.8
+
+===== STREAM 63 =====
+1200CST362052302
+Page
+4
+of
+4
+b\)
+Write a Python program to plot the bar graph to depict the popularity of various
+programming languages. Label the graph with x
+-
+axis, y
+-
+axis, x
+-
+ticks,y
+-
+ticks,
+legend and title.
+Data
+:
+Programming languages: Python, C++, Java, Perl, Scala, Lisp
+Usage= 10,8,6,4,2,1
+\(6\)
+OR
+20
+a\)
+Consider the following record in dataframe IPL
+Player
+Team
+Category
+BidPrice
+Runs
+Hardik Pandya
+Mumbai
+Indians
+Batsman
+13
+1000
+KL Rahul
+Kings
+Eleven
+Batsman
+12
+2400
+Andre Russel
+Kolkata
+Knight rid-
+ers
+Batsman
+7
+900
+Jasprit Bumrah
+Mumbai
+Indians
+Bowler
+10
+200
+Virat Kohli
+RCB
+Batsman
+17
+3600
+Rohit Sharma
+Mumbai
+Indians
+Batsman
+15
+3700
+i\)
+Write a command to Print total players per team.
+ii\)
+Write a command to Find player who had highest BidPrice from each team.
+iii\)
+Write a command to Find average runs of
+each team.
+iv\)
+Write a command to Sort all players according to BidPrice.
+\(
+8\)
+b\)
+Using Numpy  write a program to
+1\)
+find transpose of a matrix
+2\)
+find trace of a matrix
+3\)
+create identity matrix
+\(6\)
+****
+
+===== STREAM 73 =====
+1200CST362012401
+Page
+1
+of
+3
+Course Code: CST362
+Course Name:
+PROGRAMMING IN PYTHON
+Max. Marks: 100
+Duration: 3 Hours
+PART A
+Answer all questions, each carries 3 marks.
+Marks
+1
+Let the variable x be "dog" and the variable y be "cat".
+Write the values returned
+by the following operations:      a\) x*4 + '   ' + 4*y                     b\)   x*len\(x+y\)
+\(3\)
+2
+What will be the output if the following code fragments are executed?
+for j in range\(2,10,4\):
+print\(j\)
+\(3\)
+3
+Write a python program to create a list of squares for the numbers from 0 to 9
+using list comprehension.
+\(3\)
+4
+Write a user
+-
+defined function to generate even numbers between 1 and 25.
+\(3\)
+5
+How
+can
+you
+set
+the
+drawing
+speed
+of
+the
+turtle
+in
+the
+Turtle
+module?
+Give
+an
+example
+\(3\)
+6
+List the steps to create a GUI application using Tkinter
+\(3\)
+7
+How
+can
+you
+achieve
+method
+overriding
+in
+Python
+OOP?
+\(3\)
+8
+How
+does
+the
+__init__
+method
+differ
+from
+other
+methods
+in
+a
+Python
+class?
+\(3\)
+9
+Write a python program to create a 3x3 matrix named A with random integer
+values between 1 and 10.
+\(3\)
+10
+How does the
+isnull\(\)
+function in pandas contribute to handling missing values?.
+\(3\)
+PART B
+Answer one full question from each module, each carries 14 marks.
+Module I
+11
+a\)
+Write a python program to find out the eldest and youngest of three individuals ,
+with their ages being input through the keyboard.\(without using max, min
+functions\)
+\(7\)
+b\)
+Consider the mathematical expression \(
+a
++
+b
+\)
+2
+=
+a
+2
++2
+ab
++
+b
+2
+. Write a Python
+program that takes user input for values of
+a
+and
+b
+, then evaluates both sides of
+\(7\)
+
+===== STREAM 77 =====
+1200CST362012401
+Page
+2
+of
+3
+the expression. Finally, compare the results and print whether the equation holds
+true or false.
+OR
+12
+a\)
+Enumerate the various selection structures and control statement types in Python
+and elucidate each with suitable examples.
+\(8\)
+b\)
+Write a python program to print factorial of a given number.
+\(6\)
+Module II
+13
+a\)
+Describe the concept of recursive function in Python with suitable example.
+\(7\)
+b\)
+Explain how to read numeric values from a file, perform some operations, and
+then write the results back to the file?
+\(7\)
+OR
+14
+a\)
+Compare and contrast the fundamental characteristics and use cases of lists,
+tuples, and sets in Python.
+\(7\)
+b\)
+Create a Python program that uses a dictionary to store the names and ages of
+people. Ask the user to enter a name, and the program should display the age of
+that person.
+\(7\)
+Module III
+15
+a\)
+How to draw a square and hexagon using turtle module in Python.
+\(7\)
+b\)
+Describe the methods and Python modules commonly used for converting a
+color image to a grayscale image.
+\(7\)
+OR
+16
+a\)
+Design a Python GUI program that takes user input for the length and width of a
+rectangle, and when a button is pressed, calculates and displays the area of the
+rectangle.
+\(8\)
+b\)
+How do you display an image with a caption using Python in a graphical
+interface?
+\(6\)
+Module IV
+17
+a\)
+A class Car with attributes
+registration_number,
+color
+, mileage and year, and a
+method to display information about the car. Write a Python program to create
+an instance of the Car class and demonstrate how to access and modify its
+attributes.
+\(7\)
+b\)
+Define a base class "Shape" with attributes width and height, and a method to
+calculate the area. Create two subclasses: "Rectangle" and "Triangle" inheriting
+\(7\)
+
+===== STREAM 82 =====
+1200CST362012401
+Page
+3
+of
+3
+from the "Shape" class. Demonstrate polymorphism by calling the area
+calculation method on instances of both subclasses.
+OR
+18
+a\)
+What is an
+abstract class in Python OOP? Explain with an example.
+\(7\)
+b\)
+Illustrate with suitable examples how exceptions are handled  in Python.
+\(7\)
+Module V
+19
+a\)
+Write a python program to create two numpy
+arrays of random integers between
+0 and 20 of shape \(3, 3\) and perform the following operations.
+1. Perform element
+-
+wise addition of two NumPy arrays.
+2. Calculate the mean and standard deviation of first NumPy array.
+3. Multiply each element of first NumPy array by a scalar value.
+4.Compute the dot product of two matrices using NumPy.
+\(7\)
+b\)
+Create a Matplotlib plot with two lines representing the functions y=sin\(x\) for
+Customize the plot by adding appropriate ticks, labels for the x and y axes, and a
+legend to distinguish between the two functions.
+\(7\)
+OR
+20
+a\)
+Consider a CSV file 'students.csv' with columns such as 'student_id', 'name',
+'gender', 'birth_date', and
+'grade'. Write commands to do the following using
+panda library.
+1\) Display the first 5 records
+2\) Print all student names  in ascending alphabetical order
+3\) Print the name of the student with the highest grade
+4\) List the names of male students
+\(7\)
+b\)
+Write Python program to write the data given below to a CSV file
+Name
+Age
+City
+Occupation
+Salary
+Ram Roy
+35
+Mumbai
+Teacher
+75,000
+Jack  Tom
+37
+Delhi
+Doctor
+90,000
+Susan  Jit
+33
+Chennai
+Engineer
+85,000
+Jilt Joy
+40
+Kolkata
+Architect
+70,000
+.
+\(7\)
+****
+
+===== STREAM 91 =====
+12
+00
+C
+ST3
+6
+2
+052
+3
+0
+1
+Page
+1
+of
+3
+Course Code:
+C
+ST3
+6
+2
+Course Name:
+PROGRAMMING IN PYTHON
+Max. Marks:
+100
+Duration:
+3
+Hours
+PART A
+Answer
+all
+questions
+, e
+ach carries
+3
+marks
+.
+Marks
+1
+Explain type conversion with example.
+\(
+3
+\)
+2
+Write a program that accepts the lengths of thre
+e sides of a triangle as inputs and
+output
+s
+whether or not the triangle is a right triangle.
+\(
+3
+\)
+3
+Differentiate between lists and tuples with the help of examples.
+\(
+3
+\)
+4
+Write a Python program to print all palindromes in a line of text.
+\(
+3
+\)
+5
+Comment on
+event driven programming
+.
+\(
+3
+\)
+6
+Write a Python program to draw a hexagon using turtle graphics.
+\(3\)
+7
+Give an example for constructor overloading.
+\(3\)
+8
+Explain method overriding
+in Python.
+\(3\)
+9
+Explain
+the attributes of an ndarray object.
+\(3\)
+10
+Explain the use of flask in web development.
+\(3\)
+PART B
+Answer
+one
+full
+question
+from
+each module,
+e
+ach carries 1
+4
+marks
+.
+Module I
+11
+a\)
+Discuss the steps involved in the waterfall model of
+software development
+process with the help of a neat diagram.
+\(
+8
+\)
+b\)
+Write a Python program to print all numbers between 100 and 1000 whose sum
+of digits is divisible by 9.
+\(
+6
+\)
+OR
+12
+a\)
+Illustrate the use of range\(\) in Python.
+\(
+6
+\)
+b\)
+Write a Python program to print all
+prime
+factors of a given number.
+\(
+8
+\)
+Module II
+13
+a\)
+Write a Python
+program
+to compute the sum of the series \(1
+-
+x
+2
+/2
+!
++ x
+4
+/4
+!
+x
+6
+/6
+!
++..........n terms\).
+\(6\)
+b\)
+Illustrate the use of any four dictionary
+methods.
+\(8\)
+
+===== STREAM 95 =====
+12
+00
+C
+ST3
+6
+2
+052
+3
+0
+1
+Page
+2
+of
+3
+OR
+14
+a\)
+Write a Python program to convert a decimal number to its binary equivalent.
+\(
+7
+\)
+b\)
+Write a Python program to read a
+text
+file and store the count of occurrences of
+each
+character
+in a dictionary.
+\(
+7
+\)
+Module III
+15
+a\)
+Write a Python program to convert a color image to a grayscale image.
+\(
+6
+\)
+b\)
+E
+xplain the attributes and methods of Turtle object.
+\(
+8
+\)
+OR
+16
+a\)
+Write Python GUI program
+to input two s
+trings
+and output
+a concatenated string
+when a button is
+pressed.
+\(
+6
+\)
+b\)
+Discuss on the types of window components and their functions.
+\(
+8
+\)
+Module IV
+17
+a\)
+Illus
+trate the use of abstract classes in Python.
+\(
+6
+\)
+b\)
+Define a class
+Student
+in Python
+with attributes
+to
+store the roll number, name
+and marks of three subjects for each student.
+Define the
+following methods:
+readData\(\)
+-
+to assign values to
+the
+attributes
+computeTotal\(\)
+to
+find the total marks
+print_details\(\)
+-
+to display the attribute values and the total marks
+Create an object of the class and invoke the methods.
+\(
+8
+\)
+OR
+18
+a\)
+Explain, with the help of suitable examples,
+the different types of inheritance.
+\(
+8
+\)
+b\)
+Write a Python program to demonstrate the use of try, except and finally
+blocks.
+\(
+6
+\)
+Module V
+19
+a\)
+weather
+\(
+date,
+temperature, humidity, wind
+Speed, precipitationType
+,
+place,
+weather
+{Rainy,
+Cloudy, Sunny}
+\)
+.
+Write commands to do the following using
+P
+anda
+s
+library.
+1. P
+rint first
+10 rows of weather data.
+2.
+Find
+the maximum
+and minimum temperature
+3.
+List the places with temperature less than 28
+o
+C.
+4.
+5.
+Sort and d
+isplay each weather and its frequency
+6. Create a bar plot to visualize temperature of each day.
+\(
+8
+\)
+
+===== STREAM 98 =====
+12
+00
+C
+ST3
+6
+2
+052
+3
+0
+1
+Page
+3
+of
+3
+b\)
+Explain the different ways by which numpy arrays are created.
+\(
+6
+\)
+OR
+20
+a\)
+Write Python program to write the data given below to a CSV file.
+Sl No.
+Title
+Author
+Available
+Count
+1
+The Great Gatsby
+F. Scott Fitzgerald
+Y
+20
+2
+Pride and Prejudice
+Jane Austen
+Y
+15
+3
+The Time Machine
+H.G. Wells
+N
+0
+\(
+5
+\)
+b\)
+Write a Python program to input two matrices and perform the following
+operations using numpy and display the results:
+1.
+Add the matrices
+2.
+Subtract the matrices
+3.
+Multiply the matrices
+4.
+Find transpose of the matrices
+\(
+9
+\)
+****
+
+===== STREAM 108 =====
+0300CST362052201
+Page
+1
+of
+4
+Course Code: CST362
+Course Name:
+PROGRAMMING IN PYTHON
+Max. Marks: 100
+Duration: 3 Hours
+PART A
+Answer all questions, each carries 3 marks.
+Marks
+1
+Jack says that he will not bother with analysis and design but proceed directly to
+coding his programs. Why is that not a good idea?
+\(3\)
+2
+Write the output of the following python statements :
+i\) round\(12.57\)    ii\) 5//2     iii\) int\(6.5\)
+\(3\)
+3
+Write the output of following python code :
+print\(S[::2]\)
+print\(S[::
+-
+1]\)
+print\(S[:]\)
+\(3\)
+4
+Write a recursive function in python to find GCD of two numbers.
+\(3\)
+5
+Illustrate the function of following methods in turtle
+i\) turtle.setheading\(0\)    ii\)turtle.forward\(50\)    iii\) turtle.left\(90\)
+\(3\)
+6
+Describe two fundamental
+differences between terminal
+-
+based user interfaces
+and GUIs.
+\(3\)
+7
+Explain what the
+__ str __
+method does and why it is a useful method to include
+in a class.
+\(3\)
+8
+Compare multiple and multilevel inheritance
+\(3\)
+9
+Write the output of the following python code:
+import numpy as np
+arr1 = np.arange\(6\).reshape\(\(3, 2\)\)
+arr2 = np.arange\(6\).reshape\(\(3,2\)\)
+arr3 = arr1 + arr2[0].reshape\(\(1, 2\)\)
+print\(arr3\)
+\(3\)
+
+===== STREAM 113 =====
+0300CST362052201
+Page
+2
+of
+4
+10
+What is the difference between
+loc
+and
+iloc
+in pandas DataFrame. Give a suitable
+example.
+\(3\)
+PART B
+Answer one full question from each module, each carries 14 marks.
+Module I
+11
+a\)
+Write a python program to find the sum of the cosine series 1
+-
+x^2/2! + x^4/4!
+-
+.......
+\(7\)
+b\)
+Write a python program to find X^Y or
+pow\(X,Y\)
+without using standard
+function
+\(7\)
+OR
+12
+a\)
+Write a python program to generate the following type of pattern for the given N
+rows where N <= 26.
+A
+A B
+A B C D
+A B C D
+E
+\(7\)
+b\)
+Write a python program to generate prime numbers within a certain range
+\(7\)
+Module II
+13
+a\)
+Assume that the variable data refers to the string "Python rules!"
+. Use a string
+method
+to
+perform the following tasks:
+a. Obtain a list of the words in the string.
+b. Convert the string to uppercase.
+c. Locate the position of the string "rules" .
+d. Replace the exclamation point with a question mark.
+\(6\)
+b\)
+Write a code segment that opens a
+file for input and prints the number of
+four
+-
+letter words in the file
+\(8\)
+OR
+14
+a\)
+. Write a python program to
+find the median of
+list
+of numbers in the file without using standard function for
+median.
+\(10\)
+b\)
+Use higher order python function
+filter
+to extract a list of
+positive numbers from
+a given list of numbers
+. You should use a lambda to create the auxiliary function.
+\(4\)
+
+===== STREAM 116 =====
+0300CST362052201
+Page
+3
+of
+4
+Module III
+15
+a\)
+Write a python function to draw a square using turtle graphics
+\(5\)
+b\)
+Write a python function to covert an image to black and white using image
+processing methods.
+\(9\)
+OR
+16
+a\)
+Write a python function to draw an hexagon using turle graphics
+\(5\)
+b\)
+Write a python function to shrink an image by a given factor. The function suppose
+to builds and returns a new image which is smaller copy of the argument image,
+by the factor argument.
+\(9\)
+Module IV
+17
+a\)
+Write Python program to create a class called as
+Complex
+to model complex
+numbers and implement  _
+add__\( \)  and __mul__\(\) methods to add and multiply
+two complex numbers. Display the result by overloading the + and *  operator.
+\(9\)
+b\)
+Explain
+multiple inheritance in Python with a suitable example
+\(5\)
+OR
+18
+a\)
+Write a Python program to create a class called as
+Rational
+to model rational
+numbers and associated operations. Implement the following methods in the class.
+Use operator overloading.
+1. Reduce\(\)
+to return the simplified fraction form
+2. __add__\(\)
+-
+to add two ratioanal numbers
+3. __lt__\(\)
+-
+to compare two rat
+ional numbers \(less than operation\)
+\(9\)
+b\)
+What is Exception handling
+? Write a program that opens a file and writes "Hello
+Good moring"
+to it. Handle
+exceptions that can be generated during I/O operations
+\(5\)
+Module V
+19
+a\)
+Write a code segment that prints the names of all of the items in the current
+working directory.
+\(5\)
+b\)
+Write a python program to create two numpy arrays of random integers between
+0 and 20 of shape \(3, 3\) and perform matrix addition, multiplication and
+transpose
+of the product matrix.
+\(9\)
+OR
+20
+a\)
+Write Python program to write the data given below to a CSV file named
+student.csv
+fields = ['Name', 'Branch', 'Year', 'CGPA']
+\(4\)
+
+===== STREAM 119 =====
+0300CST362052201
+Page
+4
+of
+4
+rows = [ ['Nikhil', 'CSE', '2', '8.0'],
+['Sanchit', 'CSE', '2', '9.1'],
+['Aditya', 'IT', '2', '9.3'],
+['Sagar', 'IT', '1', '9.5']]
+b\)
+Consider the above
+student.csv
+file with fields Name, Branch, Year, CGPA .
+Write python code using pandas to
+1\) To find the average CGPA of the students
+2\) To display the details of all students having CGPA > 9
+3\) To display the details of all CSE students with CGPA > 9
+4\) To display the details of student with maximum CGPA
+5\) T
+o display average CGPA of each branch
+\(10\)
+****

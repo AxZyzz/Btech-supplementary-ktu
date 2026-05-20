@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EST100 – Engineering Mechanics Part A Revision Guide</title>
+<style>
+:root{--c1:#1b5e20;--c2:#2e7d32;--c3:#e65100;--c4:#1a237e;--c5:#880e4f;--bg:#f0f4f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;line-height:1.75;color:#1a1a1a;background:var(--bg)}
+.cover{min-height:60vh;background:linear-gradient(135deg,#1a2a0d,#263a1a,#3a5a2d);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px}
+.cover h1{font-size:52px;font-weight:900;letter-spacing:-1px;margin-bottom:8px;text-shadow:2px 2px 8px rgba(0,0,0,0.5)}
+.cover h2{font-size:20px;font-weight:300;opacity:.85;margin-bottom:30px}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:25px}
+.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:8px 18px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.cover-note{max-width:680px;font-size:15px;opacity:.8;line-height:1.8;background:rgba(255,255,255,.08);border-radius:12px;padding:20px 28px}
+.toc{max-width:940px;margin:40px auto;background:#fff;border-radius:16px;padding:30px 36px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.toc h3{font-size:20px;color:#1b5e20;margin-bottom:16px;border-bottom:2px solid #c8e6c9;padding-bottom:8px}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.toc a{color:#2e7d32;text-decoration:none;font-size:14px;padding:3px 0;display:block}
+.toc a:hover{text-decoration:underline}
+.toc-mod{font-weight:700;color:#333;font-size:13px;margin-top:12px;text-transform:uppercase;letter-spacing:.5px}
+.mod-wrap{max-width:940px;margin:0 auto;padding:30px 20px}
+.mod-header{padding:20px 28px;border-radius:14px;color:#fff;margin-bottom:28px}
+.m1 .mod-header{background:linear-gradient(135deg,#1b5e20,#43a047)}
+.m2 .mod-header{background:linear-gradient(135deg,#bf360c,#ff7043)}
+.m3 .mod-header{background:linear-gradient(135deg,#1a237e,#3949ab)}
+.m4 .mod-header{background:linear-gradient(135deg,#880e4f,#ad1457)}
+.m5 .mod-header{background:linear-gradient(135deg,#e65100,#ff8f00)}
+.mod-header h2{font-size:24px;font-weight:800;margin-bottom:4px}
+.mod-header p{opacity:.85;font-size:14px}
+.qcard{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.07);margin-bottom:24px;overflow:hidden;border:1px solid #e0e0e0}
+.qcard-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid #f0f0f0;background:#fafffe}
+.marks-badge{background:#e8f5e9;color:#2e7d32;font-size:12px;font-weight:700;border-radius:8px;padding:5px 12px}
+.qtitle{font-weight:800;font-size:16px;flex:1;color:#1b5e20}
+.years-row{width:100%;display:flex;flex-wrap:wrap;gap:6px;padding:0 24px 10px}
+.year-chip{font-size:11px;background:#e8f5e9;color:#1b5e20;border-radius:6px;padding:3px 9px;font-weight:600}
+.cbody{padding:20px 24px}
+.past-qs{background:linear-gradient(135deg,#f9fbe7,#f1f8e9);border-left:5px solid #7cb342;border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:16px}
+.past-qs .label{font-size:11px;font-weight:800;color:#33691e;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;display:block}
+.past-qs .pq-item{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #dce775}
+.past-qs .pq-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.past-qs .pq-year{display:inline-block;font-size:11px;background:#33691e;color:#fff;border-radius:4px;padding:2px 7px;font-weight:700;margin-right:6px;margin-bottom:3px}
+.past-qs .pq-text{font-size:14px;color:#1b3a10;line-height:1.6}
+.method-box{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-left:5px solid #2e7d32;border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:16px}
+.method-box .label{font-size:11px;font-weight:800;color:#1b5e20;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.method-box p,.method-box li{color:#1b3320;font-size:14px}
+.method-box ol,.method-box ul{margin-left:18px;margin-top:6px}
+.method-box li{margin-bottom:3px}
+.examtip{background:linear-gradient(135deg,#fff3e0,#fff8e1);border-left:5px solid #f57c00;border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:16px}
+.examtip .label{font-size:11px;font-weight:800;color:#e65100;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.examtip p{color:#bf360c;font-size:14px}
+.ans{background:#f8fdf8;border-radius:10px;padding:18px 22px;margin-bottom:14px;border:1px solid #c8e6c9}
+.ans .alabel{font-size:12px;font-weight:800;color:#2e7d32;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;display:block;border-bottom:1px solid #c8e6c9;padding-bottom:7px}
+.ans p{margin-bottom:8px;color:#2c2c2c}
+.ans ul,.ans ol{margin:6px 0 10px 20px;color:#2c2c2c}
+.ans li{margin-bottom:5px}
+.ans strong{color:#1b5e20}
+.math{font-style:italic;font-family:Georgia,serif;color:#1b5e20;font-size:15px}
+.math-block{display:block;text-align:center;margin:8px 0;font-style:italic;font-family:Georgia,serif;color:#1b5e20;font-size:15px;padding:7px;background:#f1f8f1;border-radius:6px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th{background:#1b5e20;color:#fff;padding:9px 12px;text-align:left;font-size:13px}
+td{border:1px solid #dde;padding:7px 12px;vertical-align:top}
+tr:nth-child(even){background:#f5f9f5}
+.table-wrap{overflow-x:auto;margin:12px 0}
+hr.mod-div{border:none;border-top:3px solid #c8e6c9;margin:36px 0}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:#1b5e20;color:#fff;border-radius:50%;font-size:13px;font-weight:800;margin-right:8px;flex-shrink:0}
+.q-slot-tag{background:#1b5e20;color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:4px 10px}
+.note-box{background:#e3f2fd;border-left:4px solid #1976d2;border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:12px;font-size:13.5px;color:#0d47a1}
+@media(max-width:600px){
+  .cover h1{font-size:34px}
+  .toc-grid{grid-template-columns:1fr}
+  .qcard-head{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>EST100</h1>
+  <h2>Engineering Mechanics — Part A Complete Revision Guide</h2>
+  <div class="badge-row">
+    <span class="badge">3 Papers Extracted (Dec 2023 · Jan 2024 · May 2024)</span>
+    <span class="badge">Q1–Q10 · 3 Marks Each</span>
+    <span class="badge">30 Marks Total</span>
+    <span class="badge">Actual Exam Questions Included</span>
+  </div>
+  <div class="cover-note">
+    Part A = 10 questions × 3 marks = <strong style="color:#a5d6a7">30 marks</strong>. Each card shows the
+    <strong style="color:#a5d6a7">verbatim past exam questions</strong> with simple, easy-to-understand answers.
+    June 2024 paper was scanned — questions not extractable.
+    <strong style="display:block;margin-top:10px;color:#a5d6a7">Module I → Q1–Q2 &nbsp;·&nbsp; Module II → Q3–Q4 &nbsp;·&nbsp; Module III → Q5–Q6 &nbsp;·&nbsp; Module IV → Q7–Q8 &nbsp;·&nbsp; Module V → Q9–Q10</strong>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc" style="margin-top:40px">
+  <h3>Quick Navigation — By Question Slot</h3>
+  <div class="toc-grid">
+    <div>
+      <div class="toc-mod">Module I — Forces &amp; Equilibrium (Q1–Q2)</div>
+      <a href="#m1q1">Q1 — Force Laws / FBD Definition / Resultant Numerical</a>
+      <a href="#m1q2">Q2 — Parallelogram Law / FBD of Bodies / Force Resultant</a>
+      <div class="toc-mod">Module II — Friction &amp; Beams (Q3–Q4)</div>
+      <a href="#m2q3">Q3 — Friction Definitions (Static vs Dynamic / Angle / Cone)</a>
+      <a href="#m2q4">Q4 — Beam Reactions / Types of Beams</a>
+      <div class="toc-mod">Module III — MI &amp; 3D Equilibrium (Q5–Q6)</div>
+      <a href="#m3q5">Q5 — MI Theorems (Parallel Axis / Triangle / Definitions)</a>
+      <a href="#m3q6">Q6 — Mass MI / Pappus Theorem / 3D Equilibrium Conditions</a>
+    </div>
+    <div>
+      <div class="toc-mod">Module IV — Dynamics &amp; Projectile (Q7–Q8)</div>
+      <a href="#m4q7">Q7 — Newton's Law Numericals / Projectile Definitions</a>
+      <a href="#m4q8">Q8 — Projectile Angle / Equation of Motion / Impulse</a>
+      <div class="toc-mod">Module V — Rotation &amp; SHM (Q9–Q10)</div>
+      <a href="#m5q9">Q9 — Instantaneous Centre / SHM Amplitude+Period / Vibrations</a>
+      <a href="#m5q10">Q10 — Springs in Series / Vibration Types / SHM from Equation</a>
+      <div class="toc-mod" style="margin-top:16px">Quick References</div>
+      <a href="#formulasheet">All-Module Formula Sheet</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MODULE I ═══════════════ -->
+<div class="mod-wrap m1">
+  <div class="mod-header">
+    <h2>Module I — Concurrent Forces &amp; Equilibrium</h2>
+    <p>Question slots Q1 and Q2 in every paper</p>
+  </div>
+
+  <!-- Q1 SLOT -->
+  <div class="qcard" id="m1q1">
+    <div class="qcard-head">
+      <span class="q-slot-tag">Q1 SLOT</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="qtitle">Force Laws · FBD Definition · Resultant Numerical</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="cbody">
+
+      <div class="past-qs">
+        <span class="label">Past Exam Questions — Q1</span>
+        <div class="pq-item">
+          <span class="pq-year">Dec 2023</span>
+          <span class="pq-text">Explain superposition law and law of transmissibility.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">Jan 2024</span>
+          <span class="pq-text">Define the free body diagram of a body in an equilibrium system, and explain its importance.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">May 2024</span>
+          <span class="pq-text">Determine the magnitude of the resultant of the two forces of magnitude 12 N and 9 N acting at a point, if the angle between the two forces is 30°.</span>
+        </div>
+      </div>
+
+      <!-- Dec 2023 answer -->
+      <div class="ans">
+        <span class="alabel">Dec 2023 — Superposition Law &amp; Law of Transmissibility</span>
+        <p><strong>Law of Superposition (simple idea):</strong><br>
+        When multiple forces act on a body, you can replace all of them with a single force (their resultant) and the effect on the body stays the same. In other words — forces can be added together.</p>
+        <p><em>Example: Three people pushing a car from the same side is the same as one person pushing with the combined force.</em></p>
+        <p><strong>Law of Transmissibility (simple idea):</strong><br>
+        You can slide a force anywhere along its own line of action — the effect on the rigid body does not change, as long as direction and magnitude stay the same.</p>
+        <p><em>Example: Pushing a box from the left side or pulling it with a rope attached at the same height on the right side (same line of action) produces the same external effect on the box.</em></p>
+      </div>
+
+      <!-- Jan 2024 answer -->
+      <div class="ans">
+        <span class="alabel">Jan 2024 — Free Body Diagram (FBD)</span>
+        <p><strong>What is an FBD?</strong><br>
+        Draw the body alone (isolated from everything around it). Then show every force acting on it — including the forces that supports and contacts exert on it. That drawing is the FBD.</p>
+        <p><strong>Why is it important?</strong></p>
+        <ul>
+          <li>It shows you all forces clearly in one place — nothing is hidden or forgotten</li>
+          <li>You can then write equilibrium equations (ΣF = 0) directly from it</li>
+          <li>It prevents confusion between internal forces and external forces</li>
+        </ul>
+        <p><strong>Support reactions to remember:</strong><br>
+        Roller → 1 force (perpendicular to surface) &nbsp;|&nbsp; Pin/Hinge → 2 forces (H and V) &nbsp;|&nbsp; Fixed wall → 2 forces + 1 moment</p>
+      </div>
+
+      <!-- May 2024 answer -->
+      <div class="ans">
+        <span class="alabel">May 2024 — Resultant of 12 N and 9 N at 30°</span>
+        <p><strong>Formula:</strong> R² = P² + Q² + 2PQ cosθ</p>
+        <span class="math-block">R² = 12² + 9² + 2 × 12 × 9 × cos30°</span>
+        <span class="math-block">R² = 144 + 81 + 216 × 0.866 = 144 + 81 + 187.1 = 412.1</span>
+        <span class="math-block"><strong>R = √412.1 = 20.3 N</strong></span>
+        <p><strong>Direction</strong> (angle α from the 12 N force):</p>
+        <span class="math-block">tan α = 9 × sin30° / (12 + 9 × cos30°) = 4.5 / 19.79 = 0.227</span>
+        <span class="math-block"><strong>α = 12.8°</strong> from the 12 N force</span>
+      </div>
+
+      <div class="examtip"><div class="label">Pattern Alert</div><p>Q1 goes between theory (laws/FBD) and numerical (resultant). For theory: 1 mark definition + 2 marks explanation + example. For numerical: just plug into R = √(P²+Q²+2PQ cosθ). Special cases: θ = 90° → R = √(P²+Q²); θ = 0° → R = P+Q; θ = 180° → R = |P−Q|.</p></div>
+    </div>
+  </div>
+
+  <!-- Q2 SLOT -->
+  <div class="qcard" id="m1q2">
+    <div class="qcard-head">
+      <span class="q-slot-tag">Q2 SLOT</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="qtitle">FBD of Bodies in Contact · Parallelogram Law Proof · Force Resultant</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="cbody">
+
+      <div class="past-qs">
+        <span class="label">Past Exam Questions — Q2</span>
+        <div class="pq-item">
+          <span class="pq-year">Dec 2023</span>
+          <span class="pq-text">Two smooth identical spheres A and B are placed in a rectangular channel as shown in figure. Draw the free body diagram of each sphere.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">Jan 2024</span>
+          <span class="pq-text">A right triangle ABC has its side AB = 40 mm along positive x-axis and side BC = 30 mm along positive y-axis. Three forces of 40 N, 50 N and 30 N act along the sides AB, BC and CA respectively. Determine magnitude of the resultant.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">May 2024</span>
+          <span class="pq-text">State and prove parallelogram law of vectors with neat sketch.</span>
+        </div>
+      </div>
+
+      <!-- Dec 2023 answer -->
+      <div class="ans">
+        <span class="alabel">Dec 2023 — FBD of Two Spheres in Channel</span>
+        <p><strong>Key rule for smooth spheres:</strong> Smooth means no friction. So every contact force is perpendicular (normal) to the surface at the contact point. Between two spheres, the contact force always points along the line joining their two centres.</p>
+        <p><strong>FBD of Sphere A</strong> (upper/left sphere — touches wall and sphere B):</p>
+        <ul>
+          <li>Weight W ↓ (downward through centre)</li>
+          <li>Normal from wall → (horizontal, pushing sphere away from wall)</li>
+          <li>Normal from sphere B (along line of centres, pushing spheres apart)</li>
+        </ul>
+        <p><strong>FBD of Sphere B</strong> (lower/right sphere — touches floor, wall, and sphere A):</p>
+        <ul>
+          <li>Weight W ↓ (downward through centre)</li>
+          <li>Normal from floor ↑ (vertical, upward)</li>
+          <li>Normal from wall → (horizontal, pushing inward)</li>
+          <li>Normal from sphere A (equal and opposite to A's push on B, along line of centres)</li>
+        </ul>
+      </div>
+
+      <!-- Jan 2024 answer -->
+      <div class="ans">
+        <span class="alabel">Jan 2024 — Resultant of Forces on Triangle ABC</span>
+        <p><strong>Coordinates:</strong> A = (0, 0), B = (40, 0), C = (40, 30) mm.</p>
+        <p>Resolve each force into x and y components using the direction of each side:</p>
+        <p><strong>40 N along AB</strong> → direction: A to B = +x axis → F₁ = (40, 0) N</p>
+        <p><strong>50 N along BC</strong> → direction: B to C = +y axis → F₂ = (0, 50) N</p>
+        <p><strong>30 N along CA</strong> → direction: C to A = (−40, −30)/50 = (−0.8, −0.6) → F₃ = (−24, −18) N</p>
+        <span class="math-block">R<sub>x</sub> = 40 + 0 − 24 = 16 N &nbsp;;&nbsp; R<sub>y</sub> = 0 + 50 − 18 = 32 N</span>
+        <span class="math-block"><strong>R = √(16² + 32²) = √1280 = 35.8 N</strong></span>
+        <span class="math-block">θ = arctan(32/16) = arctan(2) = <strong>63.4°</strong> from x-axis</span>
+      </div>
+
+      <!-- May 2024 answer -->
+      <div class="ans">
+        <span class="alabel">May 2024 — Parallelogram Law (State &amp; Prove)</span>
+        <p><strong>Statement:</strong> If two forces acting at a point are drawn as two sides of a parallelogram (from the same corner), then the diagonal from that corner gives the resultant — in both size and direction.</p>
+        <p><strong>Proof (using geometry):</strong><br>
+        Let forces P and Q act at O with angle θ between them. Draw parallelogram OACB. Drop a perpendicular from C to the line OA extended, meeting at D.</p>
+        <span class="math-block">AD = Q cosθ &nbsp;;&nbsp; CD = Q sinθ</span>
+        <span class="math-block">OC² = OD² + CD² = (P + Q cosθ)² + (Q sinθ)²</span>
+        <span class="math-block">= P² + 2PQ cosθ + Q²cos²θ + Q²sin²θ</span>
+        <span class="math-block"><strong>R = √(P² + Q² + 2PQ cosθ)</strong> ✓</span>
+        <p><strong>Direction:</strong> tan α = Q sinθ / (P + Q cosθ), where α = angle of R from P.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ═══════════════ MODULE II ═══════════════ -->
+<div class="mod-wrap m2">
+  <div class="mod-header">
+    <h2>Module II — Friction &amp; Beam Reactions</h2>
+    <p>Question slots Q3 and Q4 in every paper</p>
+  </div>
+
+  <!-- Q3 SLOT -->
+  <div class="qcard" id="m2q3">
+    <div class="qcard-head">
+      <span class="q-slot-tag">Q3 SLOT</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="qtitle">Friction Definitions — Static vs Dynamic · Angle · Coefficient · Cone</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="cbody">
+
+      <div class="past-qs">
+        <span class="label">Past Exam Questions — Q3</span>
+        <div class="pq-item">
+          <span class="pq-year">Dec 2023</span>
+          <span class="pq-text">Distinguish between static friction and dynamic friction.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">Jan 2024</span>
+          <span class="pq-text">Define angle of friction, coefficient of friction and cone of friction.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">May 2024</span>
+          <span class="pq-text">Distinguish between Static friction and Dynamic friction.</span>
+        </div>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Dec 2023 / May 2024 — Static vs Dynamic Friction</span>
+        <div class="table-wrap"><table>
+          <tr><th>Aspect</th><th>Static Friction</th><th>Dynamic (Kinetic) Friction</th></tr>
+          <tr><td>When?</td><td>Body is not moving yet</td><td>Body is already sliding</td></tr>
+          <tr><td>Value</td><td>Adjusts from 0 up to a maximum (μₛN)</td><td>Fixed constant value (μ_k N)</td></tr>
+          <tr><td>Which is bigger?</td><td>Always bigger</td><td>Always smaller than static</td></tr>
+          <tr><td>Simple meaning</td><td>Friction stopping motion from starting</td><td>Friction slowing down an already moving body</td></tr>
+        </table></div>
+        <p><em>Think of it like this: it takes more effort to start pushing a heavy box than to keep it moving. The higher "starting resistance" is static friction; the lower "moving resistance" is dynamic friction.</em></p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Jan 2024 — Angle of Friction · Coefficient · Cone of Friction</span>
+        <p><strong>Coefficient of Friction (μ):</strong><br>
+        A number that tells how rough two surfaces are. It is the ratio of friction force to normal force when sliding is about to begin: μ = F/N. Higher μ = rougher surface. Typical values: rubber on concrete ≈ 0.7, ice on ice ≈ 0.03.</p>
+        <p><strong>Angle of Friction (φ):</strong><br>
+        When a body is about to slip, the surface pushes back with both a normal force N and a friction force F. The total reaction R = √(N²+F²) makes an angle φ with the normal. This angle φ is the angle of friction.</p>
+        <span class="math-block">tan φ = F/N = μ &nbsp;&nbsp;→&nbsp;&nbsp; φ = arctan(μ)</span>
+        <p><strong>Cone of Friction:</strong><br>
+        Imagine rotating the angle of friction (φ) all the way around the normal axis — it sweeps out a cone shape. Any applied force whose direction falls inside this cone will NOT cause the body to slip. If the force direction goes outside the cone, the body slides.</p>
+      </div>
+
+      <div class="examtip"><div class="label">Q3 Pattern</div><p>Dec 2023 and May 2024 asked the exact same question. Jan 2024 asked three definitions in one question. Memorise both. For a distinction question, a table always scores well. For definitions, write: what it is → formula → one-line physical meaning.</p></div>
+    </div>
+  </div>
+
+  <!-- Q4 SLOT -->
+  <div class="qcard" id="m2q4">
+    <div class="qcard-head">
+      <span class="q-slot-tag">Q4 SLOT</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="qtitle">Beam Reactions (Point Loads) · Types of Beams</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="cbody">
+
+      <div class="past-qs">
+        <span class="label">Past Exam Questions — Q4</span>
+        <div class="pq-item">
+          <span class="pq-year">Dec 2023</span>
+          <span class="pq-text">A simply supported beam AB of span 5m is carrying point loads 4N, 3N &amp; 5N at 2m, 3m &amp; 4m respectively from support A. Calculate reactions at supports A and B.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">Jan 2024</span>
+          <span class="pq-text">Calculate the reactions at A and B of the given loaded beam. [figure with loads and dimensions]</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">May 2024</span>
+          <span class="pq-text">Explain different types of beams with neat sketch.</span>
+        </div>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Dec 2023 — Beam Reactions (Full Solution)</span>
+        <p><strong>Given:</strong> Span = 5 m. Loads: 4 N at 2 m, 3 N at 3 m, 5 N at 4 m from A.</p>
+        <p><strong>Step 1 — Take moments about A</strong> (to find R<sub>B</sub> directly):</p>
+        <span class="math-block">R<sub>B</sub> × 5 = 4×2 + 3×3 + 5×4 = 8 + 9 + 20 = 37</span>
+        <span class="math-block"><strong>R<sub>B</sub> = 37/5 = 7.4 N</strong></span>
+        <p><strong>Step 2 — ΣFy = 0</strong> (sum of all vertical forces = 0):</p>
+        <span class="math-block">R<sub>A</sub> + 7.4 = 4 + 3 + 5 = 12</span>
+        <span class="math-block"><strong>R<sub>A</sub> = 4.6 N</strong></span>
+        <p><strong>Check:</strong> 4.6 + 7.4 = 12 N = total load ✓</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">May 2024 — Types of Beams</span>
+        <p><strong>1. Simply Supported Beam:</strong> One end on a pin (hinge), other end on a roller. Free to bend. Most common type in problems.</p>
+        <p><strong>2. Cantilever Beam:</strong> One end fully fixed into a wall, other end is free. The fixed end provides two forces and one moment reaction.</p>
+        <p><strong>3. Overhanging Beam:</strong> Like a simply supported beam, but the beam extends beyond one or both supports (hangs over).</p>
+        <p><strong>4. Fixed Beam:</strong> Both ends are built into walls. Cannot rotate at either end. More support reactions than equations — statically indeterminate.</p>
+        <p><strong>5. Propped Cantilever:</strong> Fixed at one end and resting on a roller at the other end. Indeterminate.</p>
+        <p><strong>6. Continuous Beam:</strong> A single beam resting on more than two supports. Indeterminate.</p>
+        <p><em>Simply supported and cantilever are the two types that almost always appear in Part B problems.</em></p>
+      </div>
+
+      <div class="examtip"><div class="label">Beam Reaction Method</div><p>Always take moments about one support first — this gives the other reaction in one step, without needing to know the first. Then use ΣFy = 0 to get the first reaction. Check: both reactions must add up to total vertical load.</p></div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ═══════════════ MODULE III ═══════════════ -->
+<div class="mod-wrap m3">
+  <div class="mod-header">
+    <h2>Module III — Moment of Inertia &amp; 3D Equilibrium</h2>
+    <p>Question slots Q5 and Q6 in every paper</p>
+  </div>
+
+  <!-- Q5 SLOT -->
+  <div class="qcard" id="m3q5">
+    <div class="qcard-head">
+      <span class="q-slot-tag">Q5 SLOT</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="qtitle">MI Theorems · MI of Triangle About Vertex · Definitions</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="cbody">
+
+      <div class="past-qs">
+        <span class="label">Past Exam Questions — Q5</span>
+        <div class="pq-item">
+          <span class="pq-year">Dec 2023</span>
+          <span class="pq-text">State and prove parallel axis theorem.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">Jan 2024</span>
+          <span class="pq-text">Show that the moment of inertia of a triangle with base B and height H about its axis passing through the vertex opposite to its base is BH³/4.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">May 2024</span>
+          <span class="pq-text">Define Radius of gyration, Product of inertia and moment of inertia.</span>
+        </div>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Dec 2023 — Parallel Axis Theorem (State &amp; Prove)</span>
+        <p><strong>Statement:</strong> The moment of inertia (MI) about any axis = MI about the parallel axis through the centroid + Area × (distance between the two axes)².</p>
+        <span class="math-block">I = I<sub>G</sub> + A·d²</span>
+        <p><strong>Proof (simple version):</strong><br>
+        Let the centroidal axis be x-x and the new parallel axis be x'-x', at distance d away. For a tiny area element dA at height y above the centroidal axis, its distance from x'-x' is (y + d).</p>
+        <span class="math-block">I<sub>x'</sub> = ∫(y + d)² dA = ∫y² dA + 2d·∫y dA + d²·∫dA</span>
+        <p>The middle term: ∫y dA = ȳ × A. Since we measured y from the centroidal axis, ȳ = 0. So the middle term drops out.</p>
+        <span class="math-block"><strong>I<sub>x'</sub> = I<sub>G</sub> + A·d²</strong> &nbsp;(proved ✓)</span>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Jan 2024 — MI of Triangle About Vertex (Show BH³/4)</span>
+        <p><strong>Known results to start with:</strong></p>
+        <ul>
+          <li>MI about base = BH³/12</li>
+          <li>Centroid is at H/3 from the base</li>
+          <li>Area A = BH/2</li>
+        </ul>
+        <p><strong>Step 1 — Find MI about centroidal axis</strong> (using parallel axis theorem, shifting from base to centroid, d = H/3):</p>
+        <span class="math-block">I<sub>base</sub> = I<sub>G</sub> + A·(H/3)²</span>
+        <span class="math-block">BH³/12 = I<sub>G</sub> + (BH/2)·(H²/9)</span>
+        <span class="math-block">I<sub>G</sub> = BH³/12 − BH³/18 = BH³/36</span>
+        <p><strong>Step 2 — Shift from centroid to vertex</strong> (distance = H − H/3 = 2H/3):</p>
+        <span class="math-block">I<sub>vertex</sub> = I<sub>G</sub> + A·(2H/3)² = BH³/36 + (BH/2)·(4H²/9)</span>
+        <span class="math-block">= BH³/36 + 2BH³/9 = BH³/36 + 8BH³/36</span>
+        <span class="math-block"><strong>I<sub>vertex</sub> = 9BH³/36 = BH³/4 ✓</strong></span>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">May 2024 — Definitions: MI, Radius of Gyration, Product of Inertia</span>
+        <p><strong>Moment of Inertia (I):</strong><br>
+        Think of it as how hard it is to bend or rotate a shape about an axis. Larger I = harder to rotate. It is calculated as I = ∫y² dA — every piece of area is multiplied by the square of its distance from the axis. Units: mm⁴ or m⁴.</p>
+        <p><strong>Radius of Gyration (k):</strong><br>
+        Instead of distributing the area everywhere, imagine concentrating all of it at one single distance k from the axis to get the same MI. That distance k is the radius of gyration.</p>
+        <span class="math-block">k = √(I/A) &nbsp;&nbsp;or equivalently&nbsp;&nbsp; I = A·k²</span>
+        <p><strong>Product of Inertia (I<sub>xy</sub>):</strong><br>
+        Calculated as I<sub>xy</sub> = ∫xy dA. It is zero whenever the shape is symmetric about either axis. It is used to find the direction of the axes about which MI is maximum and minimum (called principal axes).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 SLOT -->
+  <div class="qcard" id="m3q6">
+    <div class="qcard-head">
+      <span class="q-slot-tag">Q6 SLOT</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="qtitle">Mass MI of Ring · Pappus-Guldinus Theorem · 3D Equilibrium Conditions</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="cbody">
+
+      <div class="past-qs">
+        <span class="label">Past Exam Questions — Q6</span>
+        <div class="pq-item">
+          <span class="pq-year">Dec 2023</span>
+          <span class="pq-text">Determine the mass moment of inertia of a ring about zz axis. Density of material = ρ.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">Jan 2024</span>
+          <span class="pq-text">State and explain Pappus-Guldinus theorems.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">May 2024</span>
+          <span class="pq-text">State the conditions of equilibrium for a particle in space.</span>
+        </div>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Dec 2023 — Mass MI of Ring About zz Axis</span>
+        <p><strong>Setup:</strong> A thin circular ring of radius R, cross-section area a, density ρ. The zz axis passes through the centre, perpendicular to the plane of the ring.</p>
+        <p><strong>Key insight:</strong> Every particle of the ring is at exactly the same distance R from the zz axis. So:</p>
+        <span class="math-block">I<sub>zz</sub> = R² × m &nbsp;&nbsp;(since every bit of mass is at distance R)</span>
+        <p><strong>Mass of the ring:</strong> m = ρ × volume = ρ × (2πR) × a</p>
+        <span class="math-block"><strong>I<sub>zz</sub> = mR² = 2πρaR³</strong></span>
+        <p><em>For a ring, mass MI about the axis through centre perpendicular to plane is simply mR². This is also the maximum possible MI for a given mass and radius.</em></p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Jan 2024 — Pappus-Guldinus Theorems</span>
+        <p><strong>Simple idea:</strong> Both theorems relate the area/volume of a 3D shape formed by rotating a 2D shape, to the distance the centroid travels.</p>
+        <p><strong>First Theorem — Surface Area:</strong><br>
+        When you rotate a line (curve) about an external axis, the surface area swept = length of the line × distance the centroid of the line travels.</p>
+        <span class="math-block">Surface Area = L × 2π × ȳ<sub>centroid of line</sub></span>
+        <p><em>Example: Rotating a straight line of length L around an axis gives a cylindrical surface.</em></p>
+        <p><strong>Second Theorem — Volume:</strong><br>
+        When you rotate a flat area about an external axis, the volume swept = area × distance the centroid of the area travels.</p>
+        <span class="math-block">Volume = A × 2π × ȳ<sub>centroid of area</sub></span>
+        <p><em>Example: Rotating a circle of radius r about an axis at distance R gives a torus (doughnut shape) with volume = πr² × 2πR = 2π²Rr².</em></p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">May 2024 — Equilibrium Conditions for Particle in 3D Space</span>
+        <p><strong>Simple rule:</strong> A particle is in equilibrium if and only if the net force in every direction is zero. In 3D, that means three separate conditions must all be satisfied at the same time:</p>
+        <span class="math-block">ΣF<sub>x</sub> = 0 &nbsp;&nbsp;&nbsp; ΣF<sub>y</sub> = 0 &nbsp;&nbsp;&nbsp; ΣF<sub>z</sub> = 0</span>
+        <p>All forces must be resolved into x, y, z components before adding:</p>
+        <span class="math-block">F<sub>x</sub> = F cosα, &nbsp;F<sub>y</sub> = F cosβ, &nbsp;F<sub>z</sub> = F cosγ</span>
+        <p>where α, β, γ are the angles the force makes with x, y, z axes. These three equations let you find up to 3 unknown forces.</p>
+        <p><em>Note: For a 2D problem only 2 equations (ΣFx = 0, ΣFy = 0) are needed. For 3D, you need all three.</em></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ═══════════════ MODULE IV ═══════════════ -->
+<div class="mod-wrap m4">
+  <div class="mod-header">
+    <h2>Module IV — Dynamics &amp; Projectile</h2>
+    <p>Question slots Q7 and Q8 in every paper</p>
+  </div>
+
+  <!-- Q7 SLOT -->
+  <div class="qcard" id="m4q7">
+    <div class="qcard-head">
+      <span class="q-slot-tag">Q7 SLOT</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="qtitle">Newton's 2nd Law Numerical · Retarding Force · Projectile Definitions</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="cbody">
+
+      <div class="past-qs">
+        <span class="label">Past Exam Questions — Q7</span>
+        <div class="pq-item">
+          <span class="pq-year">Dec 2023</span>
+          <span class="pq-text">A 45 kg body rests on a horizontal surface for which coefficient of kinetic friction is μ_k = 0.3. If the body is subjected to a 200 N force as shown below, determine the acceleration of the body.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">Jan 2024</span>
+          <span class="pq-text">A constant retarding force of 50 N is applied to a body of mass 20 kg moving initially with a velocity of 13 m/s. How long will the body take to stop?</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">May 2024</span>
+          <span class="pq-text">Define angle of projection, time of flight and horizontal range.</span>
+        </div>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Dec 2023 — 45 kg Body with Friction and 200 N Force</span>
+        <p><strong>Given:</strong> m = 45 kg, μ_k = 0.3, applied force F = 200 N (horizontal).</p>
+        <span class="math-block">Normal force: N = mg = 45 × 9.81 = 441.45 N</span>
+        <span class="math-block">Friction force: F<sub>f</sub> = μ_k × N = 0.3 × 441.45 = 132.4 N (opposing motion)</span>
+        <span class="math-block">Net force = 200 − 132.4 = 67.6 N</span>
+        <span class="math-block"><strong>a = F<sub>net</sub>/m = 67.6/45 = 1.5 m/s²</strong></span>
+        <div class="note-box">Figure not available (scanned paper). Answer above assumes force is horizontal. If force is at angle θ: N = mg − 200sinθ, and net = 200cosθ − μN.</div>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Jan 2024 — Body Stopping Under Retarding Force</span>
+        <p><strong>Given:</strong> Retarding force = 50 N, mass = 20 kg, initial velocity u = 13 m/s, final velocity v = 0.</p>
+        <span class="math-block">Deceleration: a = −F/m = −50/20 = −2.5 m/s²</span>
+        <p>Use v = u + at:</p>
+        <span class="math-block">0 = 13 + (−2.5) × t</span>
+        <span class="math-block"><strong>t = 13/2.5 = 5.2 seconds</strong></span>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">May 2024 — Projectile Definitions</span>
+        <p><strong>Angle of Projection (θ):</strong> The angle at which an object is thrown, measured from the horizontal. At θ = 45° the range is maximum. It decides how much of the initial speed goes horizontal (u cosθ) vs vertical (u sinθ).</p>
+        <p><strong>Time of Flight (T):</strong> The total time from launch to landing (at the same level). The projectile takes equal time going up and coming down.</p>
+        <span class="math-block">T = 2u sinθ / g</span>
+        <p><strong>Horizontal Range (R):</strong> The total horizontal distance covered during the flight. Since horizontal velocity is constant (no air resistance):</p>
+        <span class="math-block">R = u² sin 2θ / g</span>
+        <p>Maximum range R<sub>max</sub> = u²/g occurs at θ = 45°.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 SLOT -->
+  <div class="qcard" id="m4q8">
+    <div class="qcard-head">
+      <span class="q-slot-tag">Q8 SLOT</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="qtitle">Projectile Angle from H/R Ratio · Equation of Motion · Impulse-Momentum</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="cbody">
+
+      <div class="past-qs">
+        <span class="label">Past Exam Questions — Q8</span>
+        <div class="pq-item">
+          <span class="pq-year">Dec 2023</span>
+          <span class="pq-text">A body is projected at an angle such that its horizontal displacement is 2 times that of maximum height. Find the angle of projection.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">Jan 2024</span>
+          <span class="pq-text">The equation of motion of an engine is given by s = 2t³ − 6t² − 5, where s is in metres and t in seconds. Calculate displacement and acceleration when velocity is zero.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">May 2024</span>
+          <span class="pq-text">Explain impulse momentum equation.</span>
+        </div>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Dec 2023 — Find Projection Angle when R = 2H</span>
+        <p><strong>Given:</strong> Range R = 2 × Maximum Height H.</p>
+        <span class="math-block">R = u²sin2θ/g &nbsp;&nbsp;and&nbsp;&nbsp; H = u²sin²θ/(2g)</span>
+        <span class="math-block">Setting R = 2H: &nbsp; u²sin2θ/g = 2 × u²sin²θ/(2g)</span>
+        <span class="math-block">sin2θ = sin²θ &nbsp;→ &nbsp;2sinθcosθ = sin²θ &nbsp;→ &nbsp;2cosθ = sinθ</span>
+        <span class="math-block">tanθ = 2 &nbsp;→ &nbsp;<strong>θ = arctan(2) = 63.4°</strong></span>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Jan 2024 — Equation of Motion s = 2t³ − 6t² − 5</span>
+        <p><strong>Velocity</strong> = ds/dt = 6t² − 12t. Set v = 0:</p>
+        <span class="math-block">6t(t − 2) = 0 &nbsp;→ &nbsp;t = 0 s &nbsp;or &nbsp;t = 2 s</span>
+        <p><strong>Acceleration</strong> = dv/dt = 12t − 12</p>
+        <p><strong>At t = 0:</strong></p>
+        <span class="math-block">s = 2(0)−6(0)−5 = <strong>−5 m</strong> &nbsp;;&nbsp; a = 12(0)−12 = <strong>−12 m/s²</strong></span>
+        <p><strong>At t = 2 s:</strong></p>
+        <span class="math-block">s = 2(8)−6(4)−5 = 16−24−5 = <strong>−13 m</strong> &nbsp;;&nbsp; a = 12(2)−12 = <strong>+12 m/s²</strong></span>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">May 2024 — Impulse-Momentum Equation</span>
+        <p><strong>Simple idea:</strong> A large force applied for a short time changes an object's momentum. A small force applied for a long time can cause the same change. Impulse = that "force × time" quantity.</p>
+        <span class="math-block">Impulse = F × t &nbsp;&nbsp;(for constant force)</span>
+        <span class="math-block">Momentum = m × v</span>
+        <p><strong>The theorem:</strong> Impulse = Change in momentum</p>
+        <span class="math-block">F × t = mv₂ − mv₁</span>
+        <p><strong>Where it comes from:</strong> Newton's 2nd law F = ma = m(dv/dt). Multiply both sides by dt and integrate → F·t = m·v₂ − m·v₁.</p>
+        <p><em>Example use: A cricket ball (0.15 kg) bowled at 30 m/s is hit back at 40 m/s. If contact lasts 0.01 s, force = Δ(mv)/t = (0.15×70)/0.01 = 1050 N.</em></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ═══════════════ MODULE V ═══════════════ -->
+<div class="mod-wrap m5">
+  <div class="mod-header">
+    <h2>Module V — Rotation, Pulley &amp; SHM / Vibrations</h2>
+    <p>Question slots Q9 and Q10 in every paper</p>
+  </div>
+
+  <!-- Q9 SLOT -->
+  <div class="qcard" id="m5q9">
+    <div class="qcard-head">
+      <span class="q-slot-tag">Q9 SLOT</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="qtitle">Instantaneous Centre · SHM Amplitude &amp; Period · Free vs Forced Vibration</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="cbody">
+
+      <div class="past-qs">
+        <span class="label">Past Exam Questions — Q9</span>
+        <div class="pq-item">
+          <span class="pq-year">Dec 2023</span>
+          <span class="pq-text">Explain instantaneous centre of zero velocity. How can you locate it?</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">Jan 2024</span>
+          <span class="pq-text">Find the amplitude and time period of a particle moving with simple harmonic motion, which has a velocity of 9 m/s and 4 m/s at a distance of 2 m and 3 m respectively from the centre.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">May 2024</span>
+          <span class="pq-text">Distinguish between free vibration and forced vibration.</span>
+        </div>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Dec 2023 — Instantaneous Centre of Zero Velocity</span>
+        <p><strong>Simple idea:</strong> When a rigid body moves in a plane (like a rolling wheel or a sliding ladder), at every instant there is one special point on (or near) the body that has zero velocity at that moment. The body appears to be rotating about that point right now. This point is the instantaneous centre (IC).</p>
+        <p><em>Example: A wheel rolling on a flat road — the contact point at the bottom is touching the ground and has zero velocity at that instant, so that's the IC.</em></p>
+        <p><strong>How to find it:</strong></p>
+        <ol>
+          <li>Pick any two points A and B on the body whose velocities are known in direction.</li>
+          <li>Draw lines perpendicular to each velocity (a velocity is always perpendicular to the line from IC).</li>
+          <li>Where these two perpendicular lines intersect = the Instantaneous Centre.</li>
+        </ol>
+        <p><strong>Useful formula:</strong> v<sub>any point</sub> = ω × (distance from that point to IC)</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Jan 2024 — SHM Amplitude and Period from Two Velocities</span>
+        <p><strong>Given:</strong> v = 9 m/s at x = 2 m; &nbsp;v = 4 m/s at x = 3 m.</p>
+        <p>Use SHM velocity formula: v² = ω²(A² − x²)</p>
+        <span class="math-block">81 = ω²(A² − 4) &nbsp;...(1) &nbsp;&nbsp;&nbsp;&nbsp; 16 = ω²(A² − 9) &nbsp;...(2)</span>
+        <p>Divide (1) ÷ (2) to eliminate ω²:</p>
+        <span class="math-block">81/16 = (A²−4)/(A²−9) &nbsp;→ &nbsp;81A²−729 = 16A²−64</span>
+        <span class="math-block">65A² = 665 &nbsp;→ &nbsp;<strong>A = √10.23 = 3.2 m</strong></span>
+        <p>Substitute back into (1): ω² = 81/(10.23−4) = 81/6.23 = 13.0 → ω = 3.606 rad/s</p>
+        <span class="math-block"><strong>T = 2π/ω = 2π/3.606 = 1.74 s</strong></span>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">May 2024 — Free Vibration vs Forced Vibration</span>
+        <div class="table-wrap"><table>
+          <tr><th>Aspect</th><th>Free Vibration</th><th>Forced Vibration</th></tr>
+          <tr><td>What causes it?</td><td>A one-time push or pull, then left alone</td><td>A continuous repeating external force keeps driving it</td></tr>
+          <tr><td>Which frequency?</td><td>Vibrates at its own natural frequency ω<sub>n</sub></td><td>Vibrates at the frequency of the applied force ω</td></tr>
+          <tr><td>Amplitude</td><td>Stays same (undamped) or slowly dies down (damped)</td><td>Can get very large if ω ≈ ω<sub>n</sub> (resonance)</td></tr>
+          <tr><td>Resonance risk?</td><td>No</td><td>Yes — dangerous when forcing frequency = natural frequency</td></tr>
+          <tr><td>Real example</td><td>Plucked string, swinging pendulum</td><td>Engine on car frame, washing machine vibrating the floor</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10 SLOT -->
+  <div class="qcard" id="m5q10">
+    <div class="qcard-head">
+      <span class="q-slot-tag">Q10 SLOT</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="qtitle">Springs in Series · Free vs Forced Vibration · SHM from x = A cos(ωt)</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="cbody">
+
+      <div class="past-qs">
+        <span class="label">Past Exam Questions — Q10</span>
+        <div class="pq-item">
+          <span class="pq-year">Dec 2023</span>
+          <span class="pq-text">A block of mass 50 kg supported by two springs connected in series hangs from the ceiling. The stiffness of two springs are 4 kN/m and 6 kN/m. Find the equivalent stiffness.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">Jan 2024</span>
+          <span class="pq-text">Explain the terms free vibration and forced vibration.</span>
+        </div>
+        <div class="pq-item">
+          <span class="pq-year">May 2024</span>
+          <span class="pq-text">For a particle undergoing SHM, the displacement is given by x = 4 cos 3t. Determine: (a) position at t = 1.25 s; (b) amplitude and frequency.</span>
+        </div>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Dec 2023 — Springs in Series, Equivalent Stiffness</span>
+        <p><strong>Given:</strong> k₁ = 4 kN/m, k₂ = 6 kN/m, in series.</p>
+        <p><strong>Springs in series</strong> (end-to-end, like links in a chain): the same force passes through both, but each spring stretches. Total stretch = stretch₁ + stretch₂ → the combination is weaker.</p>
+        <span class="math-block">1/k<sub>eq</sub> = 1/k₁ + 1/k₂ = 1/4 + 1/6 = 3/12 + 2/12 = 5/12</span>
+        <span class="math-block"><strong>k<sub>eq</sub> = 12/5 = 2.4 kN/m</strong></span>
+        <p><em>Quick check: equivalent stiffness in series is always less than the smallest spring (2.4 &lt; 4) ✓</em></p>
+        <p><strong>Compare — Springs in parallel</strong> (side by side): k<sub>eq</sub> = k₁ + k₂ = 4 + 6 = 10 kN/m (stronger).</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Jan 2024 — Free and Forced Vibration (Definitions)</span>
+        <p><strong>Free Vibration:</strong><br>
+        Give a system a push (or pull it and let go) — it vibrates on its own without any further external force. It always vibrates at its own natural frequency ω<sub>n</sub> = √(k/m). If there's damping (friction, air resistance), the vibration slowly dies out. If no damping, it continues forever.</p>
+        <p><em>Examples: pendulum, tuning fork, guitar string after being plucked.</em></p>
+        <p><strong>Forced Vibration:</strong><br>
+        A periodic (repeating) external force continuously drives the vibration. The system vibrates at the frequency of that force, not its own natural frequency. When the applied frequency matches the natural frequency, <strong>resonance</strong> occurs — amplitude grows dangerously large.</p>
+        <p><em>Examples: engine vibrations travelling through a car chassis, a wine glass shattering from a singer's voice at just the right frequency.</em></p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">May 2024 — SHM with x = 4 cos 3t</span>
+        <p>Compare with standard SHM form x = A cos(ωt):</p>
+        <span class="math-block"><strong>Amplitude A = 4 m</strong> &nbsp;(the number in front of cos)</span>
+        <span class="math-block"><strong>Angular frequency ω = 3 rad/s</strong> &nbsp;(the coefficient of t inside cos)</span>
+        <span class="math-block"><strong>Frequency f = ω/(2π) = 3/(2π) = 0.477 Hz</strong></span>
+        <p><strong>(a) Position at t = 1.25 s:</strong></p>
+        <span class="math-block">x = 4 cos(3 × 1.25) = 4 cos(3.75 rad)</span>
+        <span class="math-block">cos(3.75) = −0.821</span>
+        <span class="math-block"><strong>x = 4 × (−0.821) = −3.28 m</strong></span>
+        <p>(Negative means the particle is on the opposite side from its starting position.)</p>
+      </div>
+
+      <div class="examtip"><div class="label">Q10 Pattern</div><p>Q10 is always vibration definitions OR reading off SHM parameters from x = A cos(ωt). Reading the equation: A = coefficient of cos/sin, ω = coefficient of t, then f = ω/2π, T = 2π/ω, V<sub>max</sub> = ωA, a<sub>max</sub> = ω²A. Memorise these 5 relationships.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- FORMULA SHEET -->
+<div id="formulasheet" style="max-width:940px;margin:0 auto 40px;background:#fff;border-radius:16px;padding:30px 36px;box-shadow:0 4px 20px rgba(0,0,0,.06)">
+  <h3 style="color:#1b5e20;margin-bottom:18px;border-bottom:2px solid #c8e6c9;padding-bottom:8px">Quick Formula Reference — Part A Essentials</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div>
+      <p style="font-weight:700;color:#1b5e20;margin-bottom:8px">Module I — Forces</p>
+      <ul style="margin-left:18px;font-size:13.5px;line-height:2">
+        <li>R = √(P²+Q²+2PQ cosθ)</li>
+        <li>Direction: tan α = Q sinθ / (P + Q cosθ)</li>
+        <li>Lami: F₁/sinα₁ = F₂/sinα₂ = F₃/sinα₃</li>
+        <li>M = F × d (perpendicular distance)</li>
+      </ul>
+      <p style="font-weight:700;color:#bf360c;margin:12px 0 8px">Module II — Friction &amp; Beams</p>
+      <ul style="margin-left:18px;font-size:13.5px;line-height:2">
+        <li>F = μN &nbsp;(N = W cosθ on incline)</li>
+        <li>tan φ = μ &nbsp;(φ = angle of friction)</li>
+        <li>Beam: ΣM<sub>A</sub> = 0 → R<sub>B</sub>; ΣFy = 0 → R<sub>A</sub></li>
+      </ul>
+      <p style="font-weight:700;color:#1a237e;margin:12px 0 8px">Module III — MI</p>
+      <ul style="margin-left:18px;font-size:13.5px;line-height:2">
+        <li>Rectangle: I<sub>G</sub> = bh³/12; I<sub>base</sub> = bh³/3</li>
+        <li>Triangle: I<sub>G</sub> = bh³/36; I<sub>base</sub> = bh³/12; I<sub>vertex</sub> = bh³/4</li>
+        <li>Circle: I = πd⁴/64 &nbsp;;&nbsp; Ring: I<sub>zz</sub> = mR²</li>
+        <li>Parallel axis: I = I<sub>G</sub> + Ad²</li>
+        <li>k = √(I/A)</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-weight:700;color:#880e4f;margin-bottom:8px">Module IV — Dynamics</p>
+      <ul style="margin-left:18px;font-size:13.5px;line-height:2">
+        <li>F = ma &nbsp;(Newton's 2nd)</li>
+        <li>v = u + at; &nbsp;s = ut + ½at²; &nbsp;v² = u² + 2as</li>
+        <li>R = u²sin2θ/g &nbsp;;&nbsp; H = u²sin²θ/(2g)</li>
+        <li>T = 2u sinθ/g &nbsp;(time of flight)</li>
+        <li>Impulse = F·t = Δ(mv) = mv₂ − mv₁</li>
+      </ul>
+      <p style="font-weight:700;color:#e65100;margin:12px 0 8px">Module V — Rotation &amp; SHM</p>
+      <ul style="margin-left:18px;font-size:13.5px;line-height:2">
+        <li>ω = 2πN/60 &nbsp;(N in rpm)</li>
+        <li>ω = ω₀+αt; &nbsp;θ = ω₀t+½αt²; &nbsp;ω² = ω₀²+2αθ</li>
+        <li>v = ω√(A²−x²); &nbsp;V<sub>max</sub> = ωA; &nbsp;a<sub>max</sub> = ω²A</li>
+        <li>T = 2π/ω; &nbsp;f = ω/(2π)</li>
+        <li>Springs series: 1/k_eq = 1/k₁ + 1/k₂</li>
+        <li>Springs parallel: k_eq = k₁ + k₂</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:40px 20px;color:#555;font-size:13px;background:#fff;border-top:2px solid #c8e6c9">
+  <strong style="color:#1b5e20">EST100 Engineering Mechanics — Part A Revision Guide</strong><br>
+  APJ Abdul Kalam Technological University · 2019 Scheme<br>
+  Questions extracted from Dec 2023, Jan 2024, May 2024 papers · June 2024 paper scanned (not extractable)<br>
+  For 14-mark solutions → see <strong>EST100_PartB_RevisionGuide.html</strong>
+</div>
+
+</body>
+</html>

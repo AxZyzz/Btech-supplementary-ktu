@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAT101 – Part A Master Revision Guide</title>
+<style>
+:root{--c1:#1a237e;--c2:#1565c0;--c3:#6a1b9a;--c4:#2e7d32;--c5:#bf360c;--bg:#f0f4f8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;line-height:1.75;color:#1a1a2e;background:var(--bg)}
+
+.cover{min-height:100vh;background:linear-gradient(135deg,#0d1b2a,#1b3a4b,#2d4a6f);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px}
+.cover h1{font-size:52px;font-weight:900;letter-spacing:-1px;margin-bottom:8px;text-shadow:2px 2px 8px rgba(0,0,0,0.5)}
+.cover h2{font-size:20px;font-weight:300;opacity:.85;margin-bottom:30px}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:25px}
+.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:8px 18px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.cover-note{max-width:640px;font-size:15px;opacity:.8;line-height:1.8;background:rgba(255,255,255,.08);border-radius:12px;padding:20px 28px}
+
+.toc{max-width:900px;margin:40px auto;background:#fff;border-radius:16px;padding:30px 36px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.toc h3{font-size:20px;color:#1a237e;margin-bottom:16px;border-bottom:2px solid #e8eaf6;padding-bottom:8px}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.toc a{color:#1565c0;text-decoration:none;font-size:14px;padding:3px 0;display:block}
+.toc a:hover{text-decoration:underline}
+.toc-mod{font-weight:700;color:#333;font-size:13px;margin-top:12px;text-transform:uppercase;letter-spacing:.5px}
+
+.freq-table{max-width:900px;margin:0 auto 30px;background:#fff;border-radius:16px;padding:24px 36px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.freq-table h3{font-size:17px;color:#1a237e;margin-bottom:14px}
+table.ft{width:100%;border-collapse:collapse;font-size:13.5px}
+table.ft th{background:#1a237e;color:#fff;padding:9px 12px;text-align:left}
+table.ft td{border:1px solid #dde;padding:7px 12px;vertical-align:middle}
+table.ft tr:nth-child(even){background:#f5f6ff}
+.score-red{font-weight:800;color:#c62828}
+.score-orange{font-weight:800;color:#e65100}
+.score-blue{font-weight:700;color:#1565c0}
+
+.mod-wrap{max-width:900px;margin:0 auto;padding:30px 20px}
+.mod-header{padding:20px 28px;border-radius:14px;color:#fff;margin-bottom:28px}
+.m1 .mod-header{background:linear-gradient(135deg,var(--c1),#3949ab)}
+.m2 .mod-header{background:linear-gradient(135deg,var(--c2),#42a5f5)}
+.m3 .mod-header{background:linear-gradient(135deg,var(--c4),#66bb6a)}
+.m4 .mod-header{background:linear-gradient(135deg,var(--c5),#ff7043)}
+.m5 .mod-header{background:linear-gradient(135deg,var(--c3),#ab47bc)}
+.mod-header h2{font-size:24px;font-weight:800;margin-bottom:4px}
+.mod-header p{opacity:.85;font-size:14px}
+
+.qcard{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.07);margin-bottom:36px;overflow:hidden;border:1px solid #e8eaf6}
+.qcard-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid #f0f0f0;background:#fafbff}
+.freq-badge{font-size:11px;font-weight:800;border-radius:20px;padding:5px 14px;color:#fff;text-transform:uppercase;letter-spacing:.5px}
+.fb-red{background:#e53935}.fb-orange{background:#f57c00}.fb-blue{background:#1976d2}
+.marks-badge{background:#fff3e0;color:#e65100;font-size:12px;font-weight:700;border-radius:8px;padding:5px 12px}
+.alert-badge{background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:700;border-radius:8px;padding:5px 12px;border:1px solid #a5d6a7}
+.qtitle{font-weight:800;font-size:17px;flex:1;color:#1a237e}
+.years-row{width:100%;display:flex;flex-wrap:wrap;gap:6px;padding:0 24px 12px}
+.year-chip{font-size:11px;background:#e8eaf6;color:#3949ab;border-radius:6px;padding:3px 9px;font-weight:600}
+
+.qasked{padding:16px 24px 4px;border-bottom:1px solid #f5f5f5}
+.qlabel{font-size:11px;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:10px}
+.qitem{margin-bottom:10px}
+.qyear{display:inline-block;font-size:11px;font-weight:700;background:#e8eaf6;color:#1a237e;border-radius:4px;padding:2px 7px;margin-right:8px}
+.qtext{font-size:14px;color:#2c2c2c}
+
+.cbody{padding:24px}
+
+.method-box{background:linear-gradient(135deg,#e3f2fd,#e8eaf6);border-left:5px solid #1565c0;border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:20px}
+.method-box .label{font-size:11px;font-weight:800;color:#0d47a1;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.method-box p,.method-box li{color:#0d2137;font-size:14.5px}
+.method-box ol,.method-box ul{margin-left:18px;margin-top:6px}
+.method-box li{margin-bottom:4px}
+
+.examtip{background:linear-gradient(135deg,#fce4ec,#fce4ec);border-left:5px solid #e91e63;border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:20px}
+.examtip .label{font-size:11px;font-weight:800;color:#c2185b;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.examtip p{color:#880e4f;font-size:14px}
+
+.warn-box{background:linear-gradient(135deg,#fff8e1,#fff3e0);border-left:5px solid #f9a825;border-radius:0 10px 10px 0;padding:14px 20px;margin-bottom:20px}
+.warn-box .label{font-size:11px;font-weight:800;color:#e65100;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.warn-box p{color:#bf360c;font-size:14px}
+
+.ans{background:#f8f9fe;border-radius:10px;padding:20px 24px;margin-bottom:18px;border:1px solid #e8eaf6}
+.ans .alabel{font-size:12px;font-weight:800;color:#1565c0;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;display:block;border-bottom:1px solid #e0e4ff;padding-bottom:8px}
+.ans h4{color:#1a237e;margin:14px 0 6px;font-size:15px}
+.ans h5{color:#3949ab;margin:10px 0 4px;font-size:14px}
+.ans p{margin-bottom:10px;color:#2c2c2c}
+.ans ul,.ans ol{margin:8px 0 12px 22px;color:#2c2c2c}
+.ans li{margin-bottom:6px}
+.ans strong{color:#0d47a1}
+
+.ans-card{background:#fff;border:1px solid #c5cae9;border-radius:10px;padding:16px 20px;margin:10px 0}
+.ans-card h5{color:#1a237e;font-size:14px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e8eaf6}
+
+pre,code{font-family:'Consolas','Courier New',monospace}
+pre{background:#1e1e2e;color:#cdd6f4;padding:16px 18px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.6;margin:14px 0}
+code{background:#e8eaf6;color:#c62828;padding:2px 6px;border-radius:4px;font-size:91%}
+
+.math{font-style:italic;font-family:Georgia,serif;color:#1a237e;font-size:15px}
+.math-block{display:block;text-align:center;margin:10px 0;font-style:italic;font-family:Georgia,serif;color:#1a237e;font-size:15px;padding:8px;background:#f5f6ff;border-radius:6px}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th{background:#1a237e;color:#fff;padding:10px 12px;text-align:left;font-size:13px}
+td{border:1px solid #dde;padding:8px 12px;vertical-align:top}
+tr:nth-child(even){background:#f5f6ff}
+.table-wrap{overflow-x:auto;margin:14px 0}
+
+.step{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start}
+.step-num{min-width:32px;height:32px;background:#1a237e;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;margin-top:2px}
+.step-content{flex:1}
+.step-content strong{display:block;color:#1a237e;margin-bottom:2px}
+
+hr.mod-div{border:none;border-top:3px solid #e8eaf6;margin:40px 0}
+
+@media(max-width:600px){
+  .cover h1{font-size:34px}
+  .toc-grid{grid-template-columns:1fr}
+  .qcard-head{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>MAT101</h1>
+  <h2>Linear Algebra &amp; Calculus — Part A Complete Revision Guide</h2>
+  <div class="badge-row">
+    <span class="badge">4 Papers Analysed (Dec 2019 – Dec 2021)</span>
+    <span class="badge">Top 10 Most-Asked Questions</span>
+    <span class="badge">3-Mark Ready Answers</span>
+    <span class="badge">Exact Past Paper Questions</span>
+    <span class="badge">Full Worked Solutions</span>
+  </div>
+  <div class="cover-note">
+    Every question here is ranked by how many times it appeared across 4 past papers (Dec 2019, Dec 2020, Jan 2021, Dec 2021).
+    Four topics appeared in <strong style="color:#a5d6a7">EVERY single paper</strong> — learn those first.
+    <strong style="display:block;margin-top:10px;color:#a5d6a7">⚡ Part A = 30 marks. Master these 10 questions = guaranteed 24+ marks.</strong>
+  </div>
+</div>
+
+<!-- FREQUENCY TABLE -->
+<div class="freq-table">
+  <h3>Frequency Analysis — All 4 Papers</h3>
+  <div class="table-wrap"><table class="ft">
+    <tr><th>Topic</th><th>Module</th><th>Dec'19</th><th>Dec'20</th><th>Jan'21</th><th>Dec'21</th><th>Score</th></tr>
+    <tr><td><strong>Rank of Matrix</strong></td><td>I</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Partial Derivatives</strong></td><td>II</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Test Series Convergence</strong></td><td>IV</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Maclaurin / Taylor Series</strong></td><td>V</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Triple Integral (xyz)</strong></td><td>III</td><td>-</td><td>✓</td><td>✓</td><td>✓</td><td class="score-orange">3/4 🟠</td></tr>
+    <tr><td>Geometric Series / Repeating Decimal</td><td>IV</td><td>-</td><td>✓</td><td>-</td><td>✓</td><td class="score-blue">2/4</td></tr>
+    <tr><td>Chain Rule (dz/dt)</td><td>II</td><td>-</td><td>✓</td><td>✓</td><td>-</td><td class="score-blue">2/4</td></tr>
+    <tr><td>Quadratic Form / Conic Section</td><td>I</td><td>-</td><td>✓</td><td>✓</td><td>-</td><td class="score-blue">2/4</td></tr>
+    <tr><td>Mass of Lamina</td><td>III</td><td>✓</td><td>-</td><td>-</td><td>✓</td><td class="score-blue">2/4</td></tr>
+    <tr><td>Half Range Sine Series</td><td>V</td><td>✓</td><td>-</td><td>✓</td><td>-</td><td class="score-blue">2/4</td></tr>
+  </table></div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h3>Quick Navigation — Sorted by Frequency</h3>
+  <div class="toc-grid">
+    <div>
+      <div class="toc-mod">Module 1 — Linear Algebra</div>
+      <a href="#m1q1">🔴 Rank of Matrix (4/4 papers)</a>
+      <a href="#m1q2">🟠 Quadratic Form / Conic Section (2/4)</a>
+      <a href="#m1q3">🔵 Eigenvalues Without Char. Eq. (2/4)</a>
+      <div class="toc-mod">Module 2 — Multivariable Calculus</div>
+      <a href="#m2q1">🔴 Partial Derivatives (4/4 papers)</a>
+      <a href="#m2q2">🟠 Chain Rule — dz/dt (2/4)</a>
+    </div>
+    <div>
+      <div class="toc-mod">Module 3 — Multiple Integrals</div>
+      <a href="#m3q1">🟠 Triple Integral xyz (3/4 papers — SAME Q repeated!)</a>
+      <a href="#m3q2">🔵 Mass of Lamina (2/4)</a>
+      <div class="toc-mod">Module 4 — Series Convergence</div>
+      <a href="#m4q1">🔴 Test Convergence — Main Tests (4/4 papers)</a>
+      <a href="#m4q2">🟠 Geometric Series / Repeating Decimal (2/4)</a>
+      <div class="toc-mod">Module 5 — Fourier &amp; Power Series</div>
+      <a href="#m5q1">🔴 Maclaurin / Taylor Series (4/4 papers)</a>
+      <a href="#m5q2">🟠 Half Range Sine Series (2/4)</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= MODULE 1 ============================= -->
+<div class="mod-wrap m1">
+  <div class="mod-header" id="mod1">
+    <h2>Module 1 — Linear Algebra</h2>
+    <p>Rank · Eigenvalues · Quadratic Forms · Systems of Equations</p>
+  </div>
+
+  <!-- M1 Q1: RANK -->
+  <div class="qcard" id="m1q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 4/4 Papers</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="alert-badge">⚡ GUARANTEED Q1 Every Year</span>
+      <div class="qtitle">Find the Rank of a Matrix</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span>
+      <span class="year-chip">Dec 2020</span>
+      <span class="year-chip">Jan 2021</span>
+      <span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Exact Questions From Past Papers</span>
+      <div class="qitem"><span class="qyear">Dec 2019 (3m)</span><span class="qtext">Determine the rank of the matrix A = [1 1 1; 1 2 3; 1 2 5]</span></div>
+      <div class="qitem"><span class="qyear">Dec 2020 (3m)</span><span class="qtext">Find the rank of the matrix [1 2 −1 3; 2 2 4 1; 5 6 7 5]</span></div>
+      <div class="qitem"><span class="qyear">Jan 2021 (3m)</span><span class="qtext">Determine the rank of the matrix A = [1 −1 0; 1 3 −1; 5 3 −2]</span></div>
+      <div class="qitem"><span class="qyear">Dec 2021 (3m)</span><span class="qtext">Find the rank of the matrix [0 1 0; −1 0 −4; 0 4 0]</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Row Reduction (Echelon Form)</div>
+        <ol>
+          <li>Write the matrix</li>
+          <li>Apply row operations (R₂ → R₂ − k·R₁, etc.) to get upper triangular form</li>
+          <li>Count the number of <strong>non-zero rows</strong> in echelon form = Rank</li>
+        </ol>
+        <p style="margin-top:8px"><strong>Key Rule:</strong> If row becomes all zeros, it does NOT count. Rank = number of pivot (leading) elements.</p>
+      </div>
+
+      <div class="examtip">
+        <div class="label">Exam Write Tip</div>
+        <p>Show each row operation clearly (write "R₂ → R₂ − 2R₁" beside each step). Draw the final echelon matrix and state "Number of non-zero rows = Rank = ___". That's all you need for 3 marks.</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Worked Solutions</span>
+
+        <div class="ans-card">
+          <h5>Dec 2019: A = [1 1 1 | 1 2 3 | 1 2 5]</h5>
+          <p>R₂ → R₂ − R₁: [0 1 2]</p>
+          <p>R₃ → R₃ − R₁: [0 1 4]</p>
+          <p>R₃ → R₃ − R₂: [0 0 2]</p>
+          <p>Echelon form: [1 1 1 | 0 1 2 | 0 0 2] → 3 non-zero rows</p>
+          <p><strong>∴ Rank(A) = 3</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2020: A = [1 2 −1 3 | 2 2 4 1 | 5 6 7 5]</h5>
+          <p>R₂ → R₂ − 2R₁: [0 −2 6 −5]</p>
+          <p>R₃ → R₃ − 5R₁: [0 −4 12 −10]</p>
+          <p>R₃ → R₃ − 2R₂: [0 0 0 0]</p>
+          <p>Echelon form: [1 2 −1 3 | 0 −2 6 −5 | 0 0 0 0] → 2 non-zero rows</p>
+          <p><strong>∴ Rank(A) = 2</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Jan 2021: A = [1 −1 0 | 1 3 −1 | 5 3 −2]</h5>
+          <p>R₂ → R₂ − R₁: [0 4 −1]</p>
+          <p>R₃ → R₃ − 5R₁: [0 8 −2]</p>
+          <p>R₃ → R₃ − 2R₂: [0 0 0]</p>
+          <p>Echelon form: [1 −1 0 | 0 4 −1 | 0 0 0] → 2 non-zero rows</p>
+          <p><strong>∴ Rank(A) = 2</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2021: A = [0 1 0 | −1 0 −4 | 0 4 0]</h5>
+          <p>R₁ ↔ R₂ (swap to get pivot in first position): [−1 0 −4 | 0 1 0 | 0 4 0]</p>
+          <p>R₃ → R₃ − 4R₂: [0 0 0]</p>
+          <p>Echelon form: [−1 0 −4 | 0 1 0 | 0 0 0] → 2 non-zero rows</p>
+          <p><strong>∴ Rank(A) = 2</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M1 Q2: QUADRATIC FORM -->
+  <div class="qcard" id="m1q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 2/4 Papers</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Quadratic Form — Identify Conic Section</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2020</span>
+      <span class="year-chip">Jan 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Exact Questions From Past Papers</span>
+      <div class="qitem"><span class="qyear">Dec 2020 (3m)</span><span class="qtext">What type of conic section does Q = 17x₁² − 30x₁x₂ + 17x₂² = 128 represent?</span></div>
+      <div class="qitem"><span class="qyear">Jan 2021 (3m)</span><span class="qtext">What kind of conic section is represented by 7x₁² + 6x₁x₂ + 7x₂² = 200? Transform it into canonical form.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Find Eigenvalues of Symmetric Matrix</div>
+        <ol>
+          <li>Write matrix A where aᵢⱼ = coefficient of xᵢxⱼ (<strong>cross-term coefficient ÷ 2</strong> for off-diagonal)</li>
+          <li>Solve characteristic eq: λ² − (trace)λ + |A| = 0</li>
+          <li>Both eigenvalues positive → <strong>Ellipse</strong></li>
+          <li>Eigenvalues opposite signs → <strong>Hyperbola</strong></li>
+          <li>One eigenvalue = 0 → <strong>Parabola</strong></li>
+          <li>Canonical form: λ₁y₁² + λ₂y₂² = RHS value</li>
+        </ol>
+      </div>
+
+      <div class="examtip">
+        <div class="label">Exam Write Tip</div>
+        <p>Write matrix A → find λ → state canonical form → name the conic. Four steps = 3 marks. Don't forget: the cross-term −30x₁x₂ gives a₁₂ = a₂₁ = <strong>−15</strong> (half the coefficient).</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Worked Solutions</span>
+
+        <div class="ans-card">
+          <h5>Dec 2020: Q = 17x₁² − 30x₁x₂ + 17x₂² = 128</h5>
+          <p>Matrix A = [17 −15; −15 17]</p>
+          <p>Characteristic equation: λ² − (trace)λ + |A| = 0</p>
+          <p>Trace = 34, |A| = (17)(17) − (−15)² = 289 − 225 = 64</p>
+          <p>λ² − 34λ + 64 = 0 → (λ − 32)(λ − 2) = 0</p>
+          <p>Eigenvalues: λ₁ = 2, λ₂ = 32 (both positive)</p>
+          <p>Canonical form: 2y₁² + 32y₂² = 128 → y₁²/64 + y₂²/4 = 1</p>
+          <p><strong>∴ Ellipse</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Jan 2021: Q = 7x₁² + 6x₁x₂ + 7x₂² = 200</h5>
+          <p>Matrix A = [7 3; 3 7]</p>
+          <p>Trace = 14, |A| = 49 − 9 = 40</p>
+          <p>λ² − 14λ + 40 = 0 → (λ − 10)(λ − 4) = 0</p>
+          <p>Eigenvalues: λ₁ = 4, λ₂ = 10 (both positive)</p>
+          <p>Canonical form: 4y₁² + 10y₂² = 200 → y₁²/50 + y₂²/20 = 1</p>
+          <p><strong>∴ Ellipse</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M1 Q3: EIGENVALUES WITHOUT CHAR EQ -->
+  <div class="qcard" id="m1q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/4 Papers</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Eigenvalues Without Characteristic Equation</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span>
+      <span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Exact Questions From Past Papers</span>
+      <div class="qitem"><span class="qyear">Dec 2019 (3m)</span><span class="qtext">If 2 is an eigenvalue of [3 −1 1; −1 5 −1; 1 −1 3], find the other eigenvalues without using the characteristic equation.</span></div>
+      <div class="qitem"><span class="qyear">Dec 2021 (3m)</span><span class="qtext">Find the eigenvalues of A = [1 2; 0 3]. What are the eigenvalues of A², A⁻¹ without using the characteristic equation?</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Use Trace and Determinant Properties</div>
+        <p><strong>Property 1:</strong> Sum of eigenvalues = Trace(A) = sum of diagonal elements</p>
+        <p><strong>Property 2:</strong> Product of eigenvalues = |A| (determinant)</p>
+        <p><strong>Property 3:</strong> If A has eigenvalues λ, then A² has λ², A⁻¹ has 1/λ, A−kI has λ−k</p>
+        <p>For 3×3 with one known eigenvalue λ₁: find λ₂+λ₃ from trace, λ₂·λ₃ from |A|/λ₁, then solve quadratic.</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Worked Solutions</span>
+
+        <div class="ans-card">
+          <h5>Dec 2019: Given λ₁ = 2 for A = [3 −1 1; −1 5 −1; 1 −1 3]</h5>
+          <p>Trace(A) = 3 + 5 + 3 = 11 → λ₁ + λ₂ + λ₃ = 11 → λ₂ + λ₃ = 9</p>
+          <p>|A| = 3(15−1) + 1(−3+1) + 1(1−5) = 42 − 2 − 4 = 36</p>
+          <p>λ₁·λ₂·λ₃ = 36 → 2·λ₂·λ₃ = 36 → λ₂·λ₃ = 18</p>
+          <p>Solve: t² − 9t + 18 = 0 → (t−3)(t−6) = 0</p>
+          <p><strong>∴ Eigenvalues: 2, 3, 6</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2021: A = [1 2; 0 3] (upper triangular — eigenvalues = diagonal entries)</h5>
+          <p>Eigenvalues of A: λ₁ = 1, λ₂ = 3</p>
+          <p>Eigenvalues of A²: λ₁² = 1, λ₂² = 9</p>
+          <p>Eigenvalues of A⁻¹: 1/λ₁ = 1, 1/λ₂ = 1/3</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ============================= MODULE 2 ============================= -->
+<div class="mod-wrap m2">
+  <div class="mod-header" id="mod2">
+    <h2>Module 2 — Multivariable Calculus</h2>
+    <p>Partial Derivatives · Chain Rule · Extrema · Linear Approximation</p>
+  </div>
+
+  <!-- M2 Q1: PARTIAL DERIVATIVES -->
+  <div class="qcard" id="m2q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 4/4 Papers</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="alert-badge">⚡ GUARANTEED Every Year</span>
+      <div class="qtitle">Partial Derivatives — Find or Evaluate</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span>
+      <span class="year-chip">Dec 2020</span>
+      <span class="year-chip">Jan 2021</span>
+      <span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Exact Questions From Past Papers</span>
+      <div class="qitem"><span class="qyear">Dec 2019 (3m)</span><span class="qtext">If f(x,y) = xe⁻ʸ + 5y, find the slope of f(x,y) in the x-direction at (4,0).</span></div>
+      <div class="qitem"><span class="qyear">Dec 2020 (3m)</span><span class="qtext">If U = (x³+y³)/(x−y), find ∂U/∂x + ∂U/∂y.</span></div>
+      <div class="qitem"><span class="qyear">Jan 2021 (3m)</span><span class="qtext">Let f(x,y) = √(3x+2y). Find the slope of z = f(x,y) in the y-direction at the point (2,5).</span></div>
+      <div class="qitem"><span class="qyear">Dec 2021 (3m)</span><span class="qtext">If Z = xy/(x²+y²), find ∂Z/∂x and ∂Z/∂y.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method</div>
+        <p><strong>∂f/∂x:</strong> Treat y as constant, differentiate with respect to x normally.</p>
+        <p><strong>∂f/∂y:</strong> Treat x as constant, differentiate with respect to y normally.</p>
+        <p><strong>Slope in x-direction at (a,b):</strong> Compute ∂f/∂x, then substitute x=a, y=b.</p>
+        <p><strong>Euler's Theorem shortcut:</strong> If U is homogeneous of degree n, then x·∂U/∂x + y·∂U/∂y = n·U.</p>
+      </div>
+
+      <div class="examtip">
+        <div class="label">Exam Write Tip</div>
+        <p>For "find slope in x/y direction at point (a,b)": first write the partial derivative formula, then substitute the point. Two steps = 3 marks. For ∂U/∂x + ∂U/∂y type questions, check if Euler's theorem applies (homogeneous function) for a shortcut.</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Worked Solutions</span>
+
+        <div class="ans-card">
+          <h5>Dec 2019: f(x,y) = xe⁻ʸ + 5y — slope in x-direction at (4,0)</h5>
+          <p>∂f/∂x = e⁻ʸ (derivative of xe⁻ʸ w.r.t. x, treating e⁻ʸ as constant)</p>
+          <p>At (4,0): ∂f/∂x = e⁻⁰ = <strong>1</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2020: U = (x³+y³)/(x−y) — find ∂U/∂x + ∂U/∂y</h5>
+          <p>Compute directly using quotient rule:</p>
+          <p>∂U/∂x = [3x²(x−y) − (x³+y³)·1]/(x−y)² = (2x³ − 3x²y − y³)/(x−y)²</p>
+          <p>∂U/∂y = [3y²(x−y) + (x³+y³)]/(x−y)² = (x³ + 3xy² − 2y³)/(x−y)²</p>
+          <p>∂U/∂x + ∂U/∂y = (3x³ − 3x²y + 3xy² − 3y³)/(x−y)²</p>
+          <p>= 3(x²+y²)(x−y)/(x−y)²</p>
+          <p><strong>= 3(x²+y²)/(x−y)</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Jan 2021: f(x,y) = √(3x+2y) — slope in y-direction at (2,5)</h5>
+          <p>∂f/∂y = 2/(2√(3x+2y)) = 1/√(3x+2y)</p>
+          <p>At (2,5): 1/√(6+10) = 1/√16 = <strong>1/4</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2021: Z = xy/(x²+y²) — find ∂Z/∂x and ∂Z/∂y</h5>
+          <p>Using quotient rule:</p>
+          <p>∂Z/∂x = [y(x²+y²) − xy·2x]/(x²+y²)² = y(y²−x²)/(x²+y²)²</p>
+          <p>∂Z/∂y = [x(x²+y²) − xy·2y]/(x²+y²)² = x(x²−y²)/(x²+y²)²</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M2 Q2: CHAIN RULE -->
+  <div class="qcard" id="m2q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 2/4 Papers</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Chain Rule — Find dz/dt</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2020</span>
+      <span class="year-chip">Jan 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Exact Questions From Past Papers</span>
+      <div class="qitem"><span class="qyear">Dec 2020 (3m)</span><span class="qtext">If z = x²y; x = t², y = t³, find dz/dt using chain rule.</span></div>
+      <div class="qitem"><span class="qyear">Jan 2021 (3m)</span><span class="qtext">Find the derivative of ω = x²+y² w.r.t. t along the path x = at², y = 2at.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Chain Rule Formula</div>
+        <p>If z = f(x,y) and x = x(t), y = y(t), then:</p>
+        <span class="math-block">dz/dt = (∂z/∂x)·(dx/dt) + (∂z/∂y)·(dy/dt)</span>
+        <p>Steps: (1) find ∂z/∂x and ∂z/∂y, (2) find dx/dt and dy/dt, (3) substitute and simplify.</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Worked Solutions</span>
+
+        <div class="ans-card">
+          <h5>Dec 2020: z = x²y, x = t², y = t³</h5>
+          <p>∂z/∂x = 2xy, ∂z/∂y = x²</p>
+          <p>dx/dt = 2t, dy/dt = 3t²</p>
+          <p>dz/dt = 2xy·(2t) + x²·(3t²)</p>
+          <p>= 2(t²)(t³)(2t) + (t⁴)(3t²) = 4t⁶ + 3t⁶</p>
+          <p><strong>∴ dz/dt = 7t⁶</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Jan 2021: ω = x²+y², x = at², y = 2at</h5>
+          <p>∂ω/∂x = 2x, ∂ω/∂y = 2y</p>
+          <p>dx/dt = 2at, dy/dt = 2a</p>
+          <p>dω/dt = 2x·(2at) + 2y·(2a)</p>
+          <p>= 2(at²)(2at) + 2(2at)(2a) = 4a²t³ + 8a²t</p>
+          <p><strong>∴ dω/dt = 4a²t(t² + 2)</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ============================= MODULE 3 ============================= -->
+<div class="mod-wrap m3">
+  <div class="mod-header" id="mod3">
+    <h2>Module 3 — Multiple Integrals</h2>
+    <p>Double Integrals · Triple Integrals · Area · Volume · Mass</p>
+  </div>
+
+  <!-- M3 Q1: TRIPLE INTEGRAL -->
+  <div class="qcard" id="m3q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 3/4 Papers</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="alert-badge">⚠️ Same exact question appeared in Dec 2020 AND Dec 2021!</span>
+      <div class="qtitle">Triple Integral — Evaluate ∫∫∫ xyz dxdydz</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2020</span>
+      <span class="year-chip">Jan 2021</span>
+      <span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Exact Questions From Past Papers</span>
+      <div class="qitem"><span class="qyear">Dec 2020 (3m)</span><span class="qtext">Evaluate ∫₀³∫₀²∫₀¹ xyz dx dy dz</span></div>
+      <div class="qitem"><span class="qyear">Jan 2021 (3m)</span><span class="qtext">Evaluate ∫₀ᵃ∫₀ᵃ∫₀ᵃ (yz + xz + xy) dx dy dz</span></div>
+      <div class="qitem"><span class="qyear">Dec 2021 (3m)</span><span class="qtext">Evaluate ∫₀³∫₀²∫₀¹ xyz dx dy dz</span></div>
+    </div>
+    <div class="cbody">
+      <div class="warn-box">
+        <div class="label">⚠️ High Probability Alert</div>
+        <p>The EXACT same question ∫₀³∫₀²∫₀¹ xyz dxdydz appeared in BOTH Dec 2020 and Dec 2021. This is very likely to appear again. Memorise this solution completely.</p>
+      </div>
+
+      <div class="method-box">
+        <div class="label">Method — Evaluate from Innermost Integral Outward</div>
+        <ol>
+          <li>Evaluate innermost integral (fix y,z, integrate w.r.t. x)</li>
+          <li>Evaluate middle integral (fix z, integrate result w.r.t. y)</li>
+          <li>Evaluate outermost integral (integrate final result w.r.t. z)</li>
+        </ol>
+        <p><strong>Key trick:</strong> When variables are separable (like xyz), the triple integral splits: ∫∫∫ xyz dxdydz = (∫x dx)(∫y dy)(∫z dz)</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Worked Solutions</span>
+
+        <div class="ans-card">
+          <h5>Dec 2020 &amp; Dec 2021 (SAME QUESTION): ∫₀³∫₀²∫₀¹ xyz dx dy dz</h5>
+          <p><strong>Step 1 — Inner (x from 0 to 1):</strong></p>
+          <p>∫₀¹ xyz dx = yz · [x²/2]₀¹ = yz/2</p>
+          <p><strong>Step 2 — Middle (y from 0 to 2):</strong></p>
+          <p>∫₀² (yz/2) dy = z/2 · [y²/2]₀² = z/2 · 2 = z</p>
+          <p><strong>Step 3 — Outer (z from 0 to 3):</strong></p>
+          <p>∫₀³ z dz = [z²/2]₀³ = 9/2</p>
+          <p><strong>∴ Answer = 9/2</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Jan 2021: ∫₀ᵃ∫₀ᵃ∫₀ᵃ (yz + xz + xy) dx dy dz</h5>
+          <p><strong>Inner integral (x from 0 to a):</strong></p>
+          <p>∫₀ᵃ (yz + xz + xy) dx = [xyz + x²z/2 + x²y/2]₀ᵃ = a·yz + a²z/2 + a²y/2</p>
+          <p><strong>Middle integral (y from 0 to a):</strong></p>
+          <p>∫₀ᵃ (ayz + a²z/2 + a²y/2) dy = [ay²z/2 + a²zy/2 + a²y²/4]₀ᵃ</p>
+          <p>= a³z/2 + a³z/2 + a⁴/4 = a³z + a⁴/4</p>
+          <p><strong>Outer integral (z from 0 to a):</strong></p>
+          <p>∫₀ᵃ (a³z + a⁴/4) dz = [a³z²/2 + a⁴z/4]₀ᵃ = a⁵/2 + a⁵/4 = 3a⁵/4</p>
+          <p><strong>∴ Answer = 3a⁵/4</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 Q2: MASS OF LAMINA -->
+  <div class="qcard" id="m3q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/4 Papers</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Mass of Lamina — Double Integral with Density</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span>
+      <span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Exact Questions From Past Papers</span>
+      <div class="qitem"><span class="qyear">Dec 2019 (3m)</span><span class="qtext">Find the mass of the square lamina with vertices (0,0), (1,0), (1,1), (0,1) and density function δ(x,y) = x²y.</span></div>
+      <div class="qitem"><span class="qyear">Dec 2021 (3m)</span><span class="qtext">Find the mass of the lamina with density δ(x,y) = x + 2y bounded by the x-axis, the line x = 1, and the curve y² = x.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method</div>
+        <p><strong>Mass M = ∬ δ(x,y) dA</strong></p>
+        <ol>
+          <li>Identify the region of integration from given bounds</li>
+          <li>Set up limits: inner integral first (usually y), outer integral (usually x)</li>
+          <li>Integrate step by step</li>
+        </ol>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Worked Solutions</span>
+
+        <div class="ans-card">
+          <h5>Dec 2019: Square [0,1]×[0,1], δ = x²y</h5>
+          <p>M = ∫₀¹∫₀¹ x²y dy dx</p>
+          <p>Inner: ∫₀¹ x²y dy = x²[y²/2]₀¹ = x²/2</p>
+          <p>Outer: ∫₀¹ x²/2 dx = [x³/6]₀¹ = 1/6</p>
+          <p><strong>∴ M = 1/6</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2021: δ = x+2y, bounded by x-axis, x=1, y²=x</h5>
+          <p>Region: y from 0 to √x, x from 0 to 1</p>
+          <p>M = ∫₀¹∫₀^√x (x+2y) dy dx</p>
+          <p>Inner: ∫₀^√x (x+2y) dy = [xy + y²]₀^√x = x·√x + x = x^(3/2) + x</p>
+          <p>Outer: ∫₀¹ (x^(3/2) + x) dx = [2x^(5/2)/5 + x²/2]₀¹ = 2/5 + 1/2 = 9/10</p>
+          <p><strong>∴ M = 9/10</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ============================= MODULE 4 ============================= -->
+<div class="mod-wrap m4">
+  <div class="mod-header" id="mod4">
+    <h2>Module 4 — Series &amp; Convergence</h2>
+    <p>Ratio Test · Root Test · Comparison Test · Alternating Series · Geometric Series</p>
+  </div>
+
+  <!-- M4 Q1: CONVERGENCE TESTS -->
+  <div class="qcard" id="m4q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 4/4 Papers</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="alert-badge">⚡ GUARANTEED Every Year</span>
+      <div class="qtitle">Test Convergence of Series — Main Tests</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span>
+      <span class="year-chip">Dec 2020</span>
+      <span class="year-chip">Jan 2021</span>
+      <span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Exact Questions From Past Papers</span>
+      <div class="qitem"><span class="qyear">Dec 2019 (3m)</span><span class="qtext">Test the convergence of Σ k/(2k+1)</span></div>
+      <div class="qitem"><span class="qyear">Dec 2019 (3m)</span><span class="qtext">Check the convergence of Σ 1/k^(k/2)</span></div>
+      <div class="qitem"><span class="qyear">Dec 2020 (3m)</span><span class="qtext">Test the convergence of Σ k²/(2k²−1)</span></div>
+      <div class="qitem"><span class="qyear">Jan 2021 (3m)</span><span class="qtext">Test the convergence of Σ 1/(2k+3)^17</span></div>
+      <div class="qitem"><span class="qyear">Jan 2021 (3m)</span><span class="qtext">Examine whether Σ 1/(ln(k+1))^k converges or not</span></div>
+      <div class="qitem"><span class="qyear">Dec 2021 (3m)</span><span class="qtext">Examine the convergence of Σ k²/(2k²+3)</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Which Test to Use — Quick Decision Guide</div>
+        <div class="table-wrap"><table>
+          <tr><th>Series Form</th><th>Test to Use</th><th>Conclusion</th></tr>
+          <tr><td>aₖ → L ≠ 0 as k→∞</td><td><strong>Divergence Test</strong></td><td>Series diverges (lim ≠ 0)</td></tr>
+          <tr><td>Similar to 1/kᵖ</td><td><strong>Limit Comparison Test</strong></td><td>Compare with p-series</td></tr>
+          <tr><td>Contains k!</td><td><strong>Ratio Test</strong></td><td>L&lt;1 converges, L&gt;1 diverges</td></tr>
+          <tr><td>aₖ^(1/k) form (root in exponent)</td><td><strong>Root Test</strong></td><td>L&lt;1 converges</td></tr>
+          <tr><td>Alternating (−1)^k</td><td><strong>Alternating Series Test</strong></td><td>aₖ decreasing → 0</td></tr>
+          <tr><td>Σ(r)^k form</td><td><strong>Geometric Series</strong></td><td>|r|&lt;1 converges</td></tr>
+        </table></div>
+      </div>
+
+      <div class="examtip">
+        <div class="label">Exam Write Tip</div>
+        <p>Always state the test name first. For Divergence Test: write "lim(k→∞) aₖ = [value]". If ≠ 0, immediately conclude "series diverges by divergence test." For Limit Comparison: write "compare with Σ1/kᵖ" and show the limit calculation clearly.</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Worked Solutions</span>
+
+        <div class="ans-card">
+          <h5>Dec 2019 Q7: Σ k/(2k+1) — Divergence Test</h5>
+          <p>lim(k→∞) aₖ = lim(k→∞) k/(2k+1) = lim(k→∞) 1/(2+1/k) = 1/2 ≠ 0</p>
+          <p><strong>∴ Series DIVERGES by Divergence Test</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2019 Q8: Σ 1/k^(k/2) — Root Test</h5>
+          <p>aₖ = k^(−k/2), so aₖ^(1/k) = k^(−1/2) = 1/√k</p>
+          <p>L = lim(k→∞) 1/√k = 0 &lt; 1</p>
+          <p><strong>∴ Series CONVERGES by Root Test</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2020 Q8: Σ k²/(2k²−1) — Divergence Test</h5>
+          <p>lim(k→∞) k²/(2k²−1) = lim(k→∞) 1/(2−1/k²) = 1/2 ≠ 0</p>
+          <p><strong>∴ Series DIVERGES by Divergence Test</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Jan 2021 Q7: Σ 1/(2k+3)^17 — Limit Comparison Test</h5>
+          <p>Compare with bₖ = 1/k^17 (p-series, p=17&gt;1, converges)</p>
+          <p>L = lim(k→∞) aₖ/bₖ = lim(k→∞) [k^17/(2k+3)^17] = (1/2)^17 &gt; 0, finite</p>
+          <p><strong>∴ Series CONVERGES by Limit Comparison Test</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Jan 2021 Q8: Σ 1/(ln(k+1))^k — Root Test</h5>
+          <p>aₖ^(1/k) = [1/(ln(k+1))^k]^(1/k) = 1/ln(k+1)</p>
+          <p>L = lim(k→∞) 1/ln(k+1) = 0 &lt; 1</p>
+          <p><strong>∴ Series CONVERGES by Root Test</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2021 Q8: Σ k²/(2k²+3) — Divergence Test</h5>
+          <p>lim(k→∞) k²/(2k²+3) = lim(k→∞) 1/(2+3/k²) = 1/2 ≠ 0</p>
+          <p><strong>∴ Series DIVERGES by Divergence Test</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M4 Q2: GEOMETRIC SERIES -->
+  <div class="qcard" id="m4q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 2/4 Papers</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Geometric Series — Convergence &amp; Sum / Repeating Decimal</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2020</span>
+      <span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Exact Questions From Past Papers</span>
+      <div class="qitem"><span class="qyear">Dec 2020 (3m)</span><span class="qtext">Does the series Σ(4/5)^k converge? If so, find the sum.</span></div>
+      <div class="qitem"><span class="qyear">Dec 2021 (3m)</span><span class="qtext">Find the rational number represented by the repeating decimal 5.373737…</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Geometric Series</div>
+        <p><strong>Formula:</strong> Σ aᵣrᵏ converges if |r| &lt; 1. Sum = a/(1−r)</p>
+        <p><strong>Repeating decimal trick:</strong> 0.ABABAB... = AB/99 (two repeating digits → divide by 99)</p>
+        <p>General: 0.(AB...) with n digits = (AB...)/(10ⁿ−1)</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Worked Solutions</span>
+
+        <div class="ans-card">
+          <h5>Dec 2020: Σ(4/5)^k, k=1 to ∞</h5>
+          <p>r = 4/5, |r| = 4/5 &lt; 1 → converges</p>
+          <p>First term a = 4/5</p>
+          <p>Sum = a/(1−r) = (4/5)/(1−4/5) = (4/5)/(1/5) = <strong>4</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2021: 5.373737...</h5>
+          <p>5.373737... = 5 + 0.373737...</p>
+          <p>0.373737... = 0.37 + 0.0037 + 0.000037 + ... (geometric, a = 37/100, r = 1/100)</p>
+          <p>= (37/100)/(1−1/100) = (37/100)/(99/100) = 37/99</p>
+          <p>∴ 5.373737... = 5 + 37/99 = (495+37)/99 = <strong>532/99</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ============================= MODULE 5 ============================= -->
+<div class="mod-wrap m5">
+  <div class="mod-header" id="mod5">
+    <h2>Module 5 — Fourier &amp; Power Series</h2>
+    <p>Maclaurin Series · Taylor Series · Binomial Series · Half Range Series · Fourier Series</p>
+  </div>
+
+  <!-- M5 Q1: MACLAURIN/TAYLOR SERIES -->
+  <div class="qcard" id="m5q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 4/4 Papers</span>
+      <span class="marks-badge">3 Marks</span>
+      <span class="alert-badge">⚡ GUARANTEED Every Year</span>
+      <div class="qtitle">Maclaurin / Taylor Series — Up to 3rd Degree</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span>
+      <span class="year-chip">Dec 2020</span>
+      <span class="year-chip">Jan 2021</span>
+      <span class="year-chip">Dec 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Exact Questions From Past Papers</span>
+      <div class="qitem"><span class="qyear">Dec 2019 (3m)</span><span class="qtext">Find the Taylor series for f(x) = cos x about x = π/2 up to third degree terms.</span></div>
+      <div class="qitem"><span class="qyear">Dec 2020 (3m)</span><span class="qtext">Find the Maclaurin's series for f(x) = x cos x up to third degree term.</span></div>
+      <div class="qitem"><span class="qyear">Dec 2020 (3m)</span><span class="qtext">Find the binomial series for f(x) = 1/√(1+x) up to third degree term.</span></div>
+      <div class="qitem"><span class="qyear">Jan 2021 (3m)</span><span class="qtext">Find the Maclaurin series of 1/(x+1) up to third degree term.</span></div>
+      <div class="qitem"><span class="qyear">Dec 2021 (3m)</span><span class="qtext">Find the Taylor series expansion of f(x) = sin(πx) about x = 1/2.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Key Formulas to Memorise</div>
+        <p><strong>Maclaurin (about x=0):</strong> f(x) = f(0) + f'(0)x + f''(0)x²/2! + f'''(0)x³/3! + ...</p>
+        <p><strong>Taylor (about x=a):</strong> f(x) = f(a) + f'(a)(x−a) + f''(a)(x−a)²/2! + ...</p>
+        <p><strong>Standard series to know:</strong></p>
+        <p>eˣ = 1 + x + x²/2! + x³/3! + ...</p>
+        <p>sin x = x − x³/3! + x⁵/5! − ...</p>
+        <p>cos x = 1 − x²/2! + x⁴/4! − ...</p>
+        <p>(1+x)ⁿ = 1 + nx + n(n−1)x²/2! + n(n−1)(n−2)x³/3! + ... (Binomial, |x|&lt;1)</p>
+      </div>
+
+      <div class="examtip">
+        <div class="label">Exam Write Tip</div>
+        <p>Write out f(0), f'(0), f''(0), f'''(0) in a small table. Substitute into the formula. For "x cos x" type: first write the known Maclaurin for cos x, then multiply by x term by term — faster and less error-prone than differentiating x cos x repeatedly.</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Worked Solutions</span>
+
+        <div class="ans-card">
+          <h5>Dec 2020: f(x) = x cos x — Maclaurin, up to 3rd degree</h5>
+          <p>cos x = 1 − x²/2! + x⁴/4! − ... = 1 − x²/2 + ...</p>
+          <p>x·cos x = x(1 − x²/2 + ...) = x − x³/2 + ...</p>
+          <p>But 3rd degree means up to x³, so:</p>
+          <p><strong>x cos x ≈ x − x³/6</strong></p>
+          <p><em>(Note: the x³ coefficient comes from differentiating: f'''(0) of x cos x = −1 → x³/3! = −x³/6)</em></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2020: f(x) = 1/√(1+x) = (1+x)^(−1/2) — Binomial Series</h5>
+          <p>Using (1+x)ⁿ with n = −1/2:</p>
+          <p>= 1 + (−1/2)x + (−1/2)(−3/2)/2! x² + (−1/2)(−3/2)(−5/2)/3! x³ + ...</p>
+          <p><strong>= 1 − x/2 + 3x²/8 − 5x³/16 + ...</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Jan 2021: f(x) = 1/(1+x) — Maclaurin up to 3rd degree</h5>
+          <p>f(0) = 1, f'(x) = −1/(1+x)², f'(0) = −1</p>
+          <p>f''(x) = 2/(1+x)³, f''(0) = 2</p>
+          <p>f'''(x) = −6/(1+x)⁴, f'''(0) = −6</p>
+          <p>f(x) = 1 − x + x² − x³ + ...</p>
+          <p><em>(Also recognisable as geometric series: 1/(1+x) = Σ(−x)ᵏ for |x|&lt;1)</em></p>
+          <p><strong>∴ 1/(1+x) ≈ 1 − x + x² − x³</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2019: f(x) = cos x about x = π/2 — Taylor Series</h5>
+          <p>Let a = π/2. Compute derivatives:</p>
+          <p>f(π/2) = cos(π/2) = 0</p>
+          <p>f'(x) = −sin x → f'(π/2) = −1</p>
+          <p>f''(x) = −cos x → f''(π/2) = 0</p>
+          <p>f'''(x) = sin x → f'''(π/2) = 1</p>
+          <p>f(x) = 0 + (−1)(x−π/2) + 0 + (1/6)(x−π/2)³ + ...</p>
+          <p><strong>∴ cos x ≈ −(x−π/2) + (x−π/2)³/6 − ...</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2021: f(x) = sin(πx) about x = 1/2</h5>
+          <p>Let t = x − 1/2. Compute at x = 1/2:</p>
+          <p>f(1/2) = sin(π/2) = 1</p>
+          <p>f'(x) = π cos(πx) → f'(1/2) = π cos(π/2) = 0</p>
+          <p>f''(x) = −π² sin(πx) → f''(1/2) = −π²</p>
+          <p>f'''(x) = −π³ cos(πx) → f'''(1/2) = 0</p>
+          <p>f(x) = 1 + 0·t + (−π²/2)t² + 0·t³ + ...</p>
+          <p><strong>∴ sin(πx) ≈ 1 − (π²/2)(x−1/2)²</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M5 Q2: HALF RANGE SINE SERIES -->
+  <div class="qcard" id="m5q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 2/4 Papers</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Half Range Fourier Sine Series</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2019</span>
+      <span class="year-chip">Jan 2021</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Exact Questions From Past Papers</span>
+      <div class="qitem"><span class="qyear">Dec 2019 (3m)</span><span class="qtext">Find the Fourier half range sine series of f(x) = eˣ in 0 &lt; x &lt; 1.</span></div>
+      <div class="qitem"><span class="qyear">Jan 2021 (3m)</span><span class="qtext">Find the half range sine series of f(x) = x in 0 &lt; x &lt; π.</span></div>
+      <div class="qitem"><span class="qyear">Dec 2021 (3m)</span><span class="qtext">If f(x) is a periodic function with period 2π defined in [−π,π]. Write the Euler's formulas a₀, aₙ, bₙ for f(x).</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Half Range Sine Series Formula</div>
+        <p>For f(x) in (0, L):</p>
+        <span class="math-block">f(x) = Σ bₙ sin(nπx/L)</span>
+        <span class="math-block">bₙ = (2/L) ∫₀ᴸ f(x) sin(nπx/L) dx</span>
+        <p><strong>Euler's Formulas</strong> (for completeness, Dec 2021 Q10):</p>
+        <p>a₀ = (1/π)∫₋π^π f(x) dx</p>
+        <p>aₙ = (1/π)∫₋π^π f(x) cos(nx) dx</p>
+        <p>bₙ = (1/π)∫₋π^π f(x) sin(nx) dx</p>
+      </div>
+
+      <div class="examtip">
+        <div class="label">Exam Write Tip</div>
+        <p>For 3-mark Part A questions on half range series, write the bₙ formula, set up the integral, and evaluate it (integration by parts for f(x)=x type). Show the final series. For Euler's formula (Dec 2021 Q10), just write all three formulas — that alone is the answer.</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Worked Solutions</span>
+
+        <div class="ans-card">
+          <h5>Dec 2021 Q10: Euler's Formulas (write-only question)</h5>
+          <p>a₀ = (1/π) ∫₋π^π f(x) dx</p>
+          <p>aₙ = (1/π) ∫₋π^π f(x) cos(nx) dx, &nbsp; n = 1, 2, 3, ...</p>
+          <p>bₙ = (1/π) ∫₋π^π f(x) sin(nx) dx, &nbsp; n = 1, 2, 3, ...</p>
+          <p>Fourier series: f(x) = a₀/2 + Σ[aₙcos(nx) + bₙsin(nx)]</p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Jan 2021: f(x) = x in (0, π) — Half Range Sine Series</h5>
+          <p>L = π, so bₙ = (2/π) ∫₀^π x sin(nx) dx</p>
+          <p>Integration by parts: u = x, dv = sin(nx)dx</p>
+          <p>bₙ = (2/π) [−x cos(nx)/n + sin(nx)/n²]₀^π</p>
+          <p>= (2/π) [−π cos(nπ)/n + 0] = (2/π)(−π(−1)ⁿ/n) = −2(−1)ⁿ/n = 2(−1)^(n+1)/n</p>
+          <p>f(x) = Σ (2(−1)^(n+1)/n) sin(nx)</p>
+          <p><strong>= 2[sin x − sin2x/2 + sin3x/3 − ...]</strong></p>
+        </div>
+
+        <div class="ans-card">
+          <h5>Dec 2019: f(x) = eˣ in (0,1) — Half Range Sine Series</h5>
+          <p>L = 1, so bₙ = 2 ∫₀¹ eˣ sin(nπx) dx</p>
+          <p>Using ∫eˣ sin(ax) dx = eˣ(sin(ax) − a cos(ax))/(1+a²):</p>
+          <p>∫₀¹ eˣ sin(nπx) dx = [eˣ(sin(nπx) − nπcos(nπx))/(1+n²π²)]₀¹</p>
+          <p>At x=1: e(0 − nπcos(nπ))/(1+n²π²) = −nπe(−1)ⁿ/(1+n²π²)</p>
+          <p>At x=0: 1(0 − nπ·1)/(1+n²π²) = −nπ/(1+n²π²)</p>
+          <p>∫₀¹ eˣsin(nπx)dx = [−nπe(−1)ⁿ + nπ]/(1+n²π²) = nπ[1 − e(−1)ⁿ]/(1+n²π²)</p>
+          <p>bₙ = 2nπ(1 − (−1)ⁿe)/(1+n²π²)</p>
+          <p><strong>f(x) = Σ [2nπ(1−(−1)ⁿe)/(1+n²π²)] sin(nπx)</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="background:#1a237e;color:#fff;text-align:center;padding:30px;margin-top:40px">
+  <p style="font-size:18px;font-weight:800;margin-bottom:8px">MAT101 Part A — Quick Reference</p>
+  <p style="opacity:.75;font-size:14px">4 GUARANTEED topics (4/4 papers): Rank · Partial Derivatives · Series Convergence · Maclaurin/Taylor Series</p>
+  <p style="opacity:.75;font-size:13px;margin-top:6px">Triple integral ∫₀³∫₀²∫₀¹ xyz dxdydz appeared in BOTH Dec 2020 &amp; Dec 2021 — answer is 9/2</p>
+</div>
+
+</body>
+</html>

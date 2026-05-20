@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EST100 – Engineering Mechanics Part B Revision Guide</title>
+<style>
+:root{--c1:#1b5e20;--c2:#2e7d32;--c3:#e65100;--c4:#1a237e;--c5:#880e4f;--bg:#f0f4f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;line-height:1.75;color:#1a1a1a;background:var(--bg)}
+.cover{min-height:100vh;background:linear-gradient(135deg,#0d1f0d,#1a3a1a,#2d4a2d);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px}
+.cover h1{font-size:52px;font-weight:900;letter-spacing:-1px;margin-bottom:8px;text-shadow:2px 2px 8px rgba(0,0,0,0.5)}
+.cover h2{font-size:20px;font-weight:300;opacity:.85;margin-bottom:30px}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:25px}
+.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:8px 18px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.cover-note{max-width:680px;font-size:15px;opacity:.8;line-height:1.8;background:rgba(255,255,255,.08);border-radius:12px;padding:20px 28px}
+.toc{max-width:940px;margin:40px auto;background:#fff;border-radius:16px;padding:30px 36px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.toc h3{font-size:20px;color:#1b5e20;margin-bottom:16px;border-bottom:2px solid #c8e6c9;padding-bottom:8px}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.toc a{color:#2e7d32;text-decoration:none;font-size:14px;padding:3px 0;display:block}
+.toc a:hover{text-decoration:underline}
+.toc-mod{font-weight:700;color:#333;font-size:13px;margin-top:12px;text-transform:uppercase;letter-spacing:.5px}
+.freq-table{max-width:940px;margin:0 auto 30px;background:#fff;border-radius:16px;padding:24px 36px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.freq-table h3{font-size:17px;color:#1b5e20;margin-bottom:14px}
+table.ft{width:100%;border-collapse:collapse;font-size:13.5px}
+table.ft th{background:#1b5e20;color:#fff;padding:9px 12px;text-align:left}
+table.ft td{border:1px solid #dde;padding:7px 12px;vertical-align:middle}
+table.ft tr:nth-child(even){background:#f1f8f1}
+.score-red{font-weight:800;color:#c62828}
+.score-orange{font-weight:800;color:#e65100}
+.score-blue{font-weight:700;color:#1565c0}
+.mod-wrap{max-width:940px;margin:0 auto;padding:30px 20px}
+.mod-header{padding:20px 28px;border-radius:14px;color:#fff;margin-bottom:28px}
+.m1 .mod-header{background:linear-gradient(135deg,#1b5e20,#43a047)}
+.m2 .mod-header{background:linear-gradient(135deg,#bf360c,#ff7043)}
+.m3 .mod-header{background:linear-gradient(135deg,#1a237e,#3949ab)}
+.m4 .mod-header{background:linear-gradient(135deg,#880e4f,#ad1457)}
+.m5 .mod-header{background:linear-gradient(135deg,#e65100,#ff8f00)}
+.mod-header h2{font-size:24px;font-weight:800;margin-bottom:4px}
+.mod-header p{opacity:.85;font-size:14px}
+.qcard{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.07);margin-bottom:36px;overflow:hidden;border:1px solid #e0e0e0}
+.qcard-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid #f0f0f0;background:#fafffe}
+.freq-badge{font-size:11px;font-weight:800;border-radius:20px;padding:5px 14px;color:#fff;text-transform:uppercase;letter-spacing:.5px}
+.fb-red{background:#e53935}.fb-orange{background:#f57c00}.fb-blue{background:#1976d2}
+.marks-badge{background:#e8f5e9;color:#2e7d32;font-size:12px;font-weight:700;border-radius:8px;padding:5px 12px}
+.qtitle{font-weight:800;font-size:17px;flex:1;color:#1b5e20}
+.years-row{width:100%;display:flex;flex-wrap:wrap;gap:6px;padding:0 24px 12px}
+.year-chip{font-size:11px;background:#e8f5e9;color:#1b5e20;border-radius:6px;padding:3px 9px;font-weight:600}
+.qasked{padding:16px 24px 4px;border-bottom:1px solid #f5f5f5}
+.qlabel{font-size:11px;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:10px}
+.qitem{margin-bottom:10px}
+.qyear{display:inline-block;font-size:11px;font-weight:700;background:#e8f5e9;color:#1b5e20;border-radius:4px;padding:2px 7px;margin-right:8px}
+.qtext{font-size:14px;color:#2c2c2c}
+.cbody{padding:24px}
+.method-box{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-left:5px solid #2e7d32;border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:20px}
+.method-box .label{font-size:11px;font-weight:800;color:#1b5e20;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.method-box p,.method-box li{color:#1b3320;font-size:14.5px}
+.method-box ol,.method-box ul{margin-left:18px;margin-top:6px}
+.method-box li{margin-bottom:4px}
+.examtip{background:linear-gradient(135deg,#fff3e0,#fff8e1);border-left:5px solid #f57c00;border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:20px}
+.examtip .label{font-size:11px;font-weight:800;color:#e65100;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.examtip p{color:#bf360c;font-size:14px}
+.warn-box{background:linear-gradient(135deg,#fce4ec,#fce4ec);border-left:5px solid #e91e63;border-radius:0 10px 10px 0;padding:14px 20px;margin-bottom:20px}
+.warn-box .label{font-size:11px;font-weight:800;color:#c2185b;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.warn-box p{color:#880e4f;font-size:14px}
+.ans{background:#f8fdf8;border-radius:10px;padding:20px 24px;margin-bottom:18px;border:1px solid #c8e6c9}
+.ans .alabel{font-size:12px;font-weight:800;color:#2e7d32;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;display:block;border-bottom:1px solid #c8e6c9;padding-bottom:8px}
+.ans h4{color:#1b5e20;margin:14px 0 6px;font-size:15px}
+.ans h5{color:#2e7d32;margin:10px 0 4px;font-size:14px}
+.ans p{margin-bottom:10px;color:#2c2c2c}
+.ans ul,.ans ol{margin:8px 0 12px 22px;color:#2c2c2c}
+.ans li{margin-bottom:6px}
+.ans strong{color:#1b5e20}
+.part-box{background:#fff;border:2px solid #c8e6c9;border-radius:10px;padding:16px 20px;margin:12px 0}
+.part-box h5{color:#1b5e20;font-size:14px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #c8e6c9;font-weight:800}
+.math{font-style:italic;font-family:Georgia,serif;color:#1b5e20;font-size:15px}
+.math-block{display:block;text-align:center;margin:10px 0;font-style:italic;font-family:Georgia,serif;color:#1b5e20;font-size:15px;padding:8px;background:#f1f8f1;border-radius:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th{background:#1b5e20;color:#fff;padding:10px 12px;text-align:left;font-size:13px}
+td{border:1px solid #dde;padding:8px 12px;vertical-align:top}
+tr:nth-child(even){background:#f5f9f5}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.step{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start}
+.step-num{min-width:32px;height:32px;background:#1b5e20;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;margin-top:2px}
+.step-content{flex:1}
+.step-content strong{display:block;color:#1b5e20;margin-bottom:2px}
+hr.mod-div{border:none;border-top:3px solid #c8e6c9;margin:40px 0}
+@media(max-width:600px){
+  .cover h1{font-size:34px}
+  .toc-grid{grid-template-columns:1fr}
+  .qcard-head{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>EST100</h1>
+  <h2>Engineering Mechanics — Part B Complete Revision Guide</h2>
+  <div class="badge-row">
+    <span class="badge">4 Papers Analysed (Dec 2023 – June 2024)</span>
+    <span class="badge">Top 2–3 Questions Per Module</span>
+    <span class="badge">14-Mark Full Solutions</span>
+    <span class="badge">5 Modules · 12 Question Cards</span>
+    <span class="badge">Frequency-Ranked</span>
+  </div>
+  <div class="cover-note">
+    Part B = 5 modules × 14 marks (choose 1 of 2 questions per module) = <strong style="color:#a5d6a7">70 marks total</strong>.
+    Every card ranked by appearance across 4 past papers: Dec 2023, Jan 2024, May 2024, June 2024.
+    Cards marked 🔴 appeared in <strong>all 4 papers</strong> — treat as exam-guaranteed topics.
+    <strong style="display:block;margin-top:10px;color:#a5d6a7">⚡ Master these 12 question types → full command of Part B.</strong>
+  </div>
+</div>
+
+<!-- FREQUENCY TABLE -->
+<div class="freq-table" style="margin-top:40px">
+  <h3>Part B — Frequency Analysis Across 4 Papers</h3>
+  <div class="table-wrap"><table class="ft">
+    <tr><th>Question Type</th><th>Module</th><th>Dec'23</th><th>Jan'24</th><th>May'24</th><th>Jun'24</th><th>Score</th></tr>
+    <tr><td><strong>Cylinder Equilibrium in Channel / on Planes</strong></td><td>I</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Friction — Wedge / Ladder / Inclined Plane</strong></td><td>II</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Beam Reactions — Hinged + Roller Supports</strong></td><td>II</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Moment of Inertia — Composite/Shaded Areas</strong></td><td>III</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>3D Equilibrium — Cables / Tripod / Boom</strong></td><td>III</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td><strong>Connected Bodies — Newton's 2nd Law</strong></td><td>IV</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td class="score-red">4/4 🔴</td></tr>
+    <tr><td>String / Cable Tensions — Concurrent Forces</td><td>I</td><td>✓</td><td>✓</td><td>✓</td><td>-</td><td class="score-orange">3/4 🟠</td></tr>
+    <tr><td>Resultant of Coplanar Force System</td><td>I</td><td>✓</td><td>-</td><td>✓</td><td>✓</td><td class="score-orange">3/4 🟠</td></tr>
+    <tr><td>Projectile Motion</td><td>IV</td><td>✓</td><td>✓</td><td>✓</td><td>-</td><td class="score-orange">3/4 🟠</td></tr>
+    <tr><td>Pulley System — Rotational Dynamics</td><td>V</td><td>✓</td><td>✓</td><td>✓</td><td>-</td><td class="score-orange">3/4 🟠</td></tr>
+    <tr><td>Simple Harmonic Motion — SHM</td><td>V</td><td>-</td><td>✓</td><td>✓</td><td>✓</td><td class="score-orange">3/4 🟠</td></tr>
+    <tr><td>Angular Kinematics — Flywheel / Grinding Wheel</td><td>V</td><td>✓</td><td>-</td><td>✓</td><td>-</td><td class="score-blue">2/4 🔵</td></tr>
+  </table></div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h3>Quick Navigation — By Module</h3>
+  <div class="toc-grid">
+    <div>
+      <div class="toc-mod">Module I — Concurrent Forces &amp; Equilibrium</div>
+      <a href="#m1q1">🔴 Cylinder Equilibrium in Channel (4/4)</a>
+      <a href="#m1q2">🟠 String / Cable Tensions ABCD (3/4)</a>
+      <a href="#m1q3">🟠 Resultant of Coplanar Force System (3/4)</a>
+      <div class="toc-mod">Module II — Friction &amp; Beam Reactions</div>
+      <a href="#m2q1">🔴 Friction — Ladder &amp; Wedge Problems (4/4)</a>
+      <a href="#m2q2">🔴 Beam Reactions — Hinged + Roller (4/4)</a>
+      <div class="toc-mod">Module III — Moment of Inertia &amp; 3D Equilibrium</div>
+      <a href="#m3q1">🔴 MI of Composite / I-Section Areas (4/4)</a>
+      <a href="#m3q2">🔴 3D Equilibrium with Cables / Boom (4/4)</a>
+    </div>
+    <div>
+      <div class="toc-mod">Module IV — Dynamics &amp; Projectile</div>
+      <a href="#m4q1">🔴 Connected Bodies — Newton's Law (4/4)</a>
+      <a href="#m4q2">🟠 Projectile Motion (3/4)</a>
+      <div class="toc-mod">Module V — Rotation, Pulley &amp; SHM</div>
+      <a href="#m5q1">🟠 Pulley with Rotating Drum — Torque (3/4)</a>
+      <a href="#m5q2">🟠 Simple Harmonic Motion (3/4)</a>
+      <a href="#m5q3">🔵 Angular Kinematics — Flywheel (2/4)</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MODULE I ═══════════════ -->
+<div class="mod-wrap m1">
+  <div class="mod-header">
+    <h2>Module I — Concurrent Forces &amp; Equilibrium</h2>
+    <p>Resultant of forces · Lami's theorem · Cylinder/sphere equilibrium · String tension systems · Free body diagrams</p>
+  </div>
+
+  <!-- M1 Q1 -->
+  <div class="qcard" id="m1q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Cylinder Equilibrium — Two / Three Cylinders in Channel or on Planes</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span><span class="year-chip">Jun 2024</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Representative Past-Paper Questions</span>
+      <div class="qitem"><span class="qyear">Most papers</span><span class="qtext">Three smooth cylinders, each of diameter 80 mm and weight 100 N, are placed in a channel 180 mm wide as shown. Determine (a) the contact force between the upper cylinder and each lower cylinder, (b) the reactions at the channel floor and walls.</span></div>
+      <div class="qitem"><span class="qyear">Variant</span><span class="qtext">Two cylinders of radius 15 cm and weight 1000 N each rest in a horizontal channel. A third cylinder of radius 15 cm and weight 2000 N rests on top and is connected by a horizontal string of length 40 cm to the wall. Find string tension and all contact forces.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Cylinder Equilibrium</div>
+        <ol>
+          <li>Find geometry: locate centres, compute centre-to-centre distances</li>
+          <li>Identify all contact points; contact force acts along the line joining centres (smooth cylinders)</li>
+          <li>Draw FBD of each cylinder — only normal forces + weight act</li>
+          <li>Apply ΣFx = 0 and ΣFy = 0 for each cylinder</li>
+          <li>Solve simultaneously starting from the least constrained body (usually the top cylinder)</li>
+        </ol>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">Full Solution — 3 Cylinders in 180 mm Channel (Each 80 mm dia, 100 N)</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Locate Centres</strong>
+          <p>Channel width = 180 mm, cylinder radius r = 40 mm.<br>
+          Left cylinder centre: 40 mm from left wall → x<sub>L</sub> = 40 mm<br>
+          Right cylinder centre: 40 mm from right wall → x<sub>R</sub> = 140 mm<br>
+          Centre-to-centre (bottom pair): 140 − 40 = <strong>100 mm</strong></p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Height of Top Cylinder Centre</strong>
+          <p>Top cylinder sits on both bottom cylinders (all same radius, touching).<br>
+          Distance between any two touching centres = r + r = 80 mm.<br>
+          Horizontal distance from top centre to each bottom centre = 100/2 = 50 mm.</p>
+          <span class="math-block">Vertical rise h = √(80² − 50²) = √(6400 − 2500) = √3900 = 62.45 mm</span>
+          <p>Top centre height from floor = 40 + 62.45 = 102.45 mm</p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Angle of Contact Force</strong>
+          <p>Line joining bottom centre to top centre: horizontal = 50 mm, vertical = 62.45 mm.</p>
+          <span class="math-block">sin α = 50/80 = 0.625 → α = 38.7° from vertical</span>
+          <span class="math-block">cos α = 62.45/80 = 0.781</span>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>FBD of Top Cylinder — Find Contact Force N</strong>
+          <p>Two contact forces N (from each bottom cylinder) act along the centre lines, angled at α from vertical.<br>
+          Weight = 100 N downward.</p>
+          <p>ΣFy = 0: &nbsp;&nbsp;2N cos α = 100</p>
+          <span class="math-block">N = 100 / (2 × 0.781) = <strong>64.1 N</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>FBD of Left Bottom Cylinder</strong>
+          <p>Forces: Weight 100 N ↓, Floor reaction R<sub>F</sub> ↑, Wall reaction R<sub>W</sub> → (away from wall, so ←), Contact force N from top cylinder acting downward-inward at angle α.</p>
+          <p>Contact force components on left bottom cylinder (N pushes it down-right):<br>
+          Horizontal: N sin α = 64.1 × 0.625 = 40 N (toward left wall)<br>
+          Vertical: N cos α = 64.1 × 0.781 = 50 N (downward)</p>
+          <p>ΣFy = 0: &nbsp;R<sub>F</sub> − 100 − 50 = 0</p>
+          <span class="math-block">R<sub>F</sub> = <strong>150 N</strong> (floor reaction per bottom cylinder)</span>
+          <p>ΣFx = 0: &nbsp;R<sub>W</sub> = N sin α</p>
+          <span class="math-block">R<sub>W</sub> = <strong>40 N</strong> (wall reaction)</span>
+        </div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Verify Global Equilibrium</strong>
+          <p>Total vertical reactions: 2 × 150 = 300 N = 3 × 100 N (total weight) ✓<br>
+          Total horizontal: R<sub>W,left</sub> = R<sub>W,right</sub> = 40 N each (symmetric) ✓</p>
+        </div></div>
+        <div class="part-box">
+          <h5>Results Summary</h5>
+          <ul>
+            <li>Contact force between top and each bottom cylinder: <strong>N = 64.1 N</strong></li>
+            <li>Floor reaction on each bottom cylinder: <strong>R<sub>F</sub> = 150 N</strong></li>
+            <li>Wall reaction on each bottom cylinder: <strong>R<sub>W</sub> = 40 N</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Always sketch the centre triangle first. Contact force direction = line joining centres. For smooth surfaces, no friction — only normal force acts. Check ΣFy = 0 on each cylinder separately. The top cylinder only has weight + 2 symmetric contacts — solve it first, then use N as known for lower cylinders.</p></div>
+    </div>
+  </div>
+
+  <!-- M1 Q2 -->
+  <div class="qcard" id="m1q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">3/4 Papers 🟠</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">String / Cable Tension — Loaded String ABCD</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Past-Paper Question</span>
+      <div class="qitem"><span class="qyear">Dec 2023 / Jan 2024 / May 2024</span><span class="qtext">A string ABCD is attached at A and D to supports. Two loads of 1000 N each hang at B and C. String AB makes 30° with the horizontal. String CD makes 60° with the horizontal. Find the tensions in segments AB, BC, and CD.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Equilibrium at Each Loaded Joint</div>
+        <ol>
+          <li>Draw FBD at each loaded joint (B and C)</li>
+          <li>At each joint three forces act: two tension segments + vertical load</li>
+          <li>Apply ΣFx = 0 and ΣFy = 0 at each joint</li>
+          <li>Note: T in each segment is constant between joints (string in equilibrium)</li>
+          <li>Start at a joint where fewest unknowns appear; use horizontal continuity to find BC angle</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — TAB = ?, TBC = ?, TCD = ?</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Geometry</strong>
+          <p>AB makes 30° with horizontal (A is top-left anchor, so at B string pulls up-left at 30°).<br>
+          CD makes 60° with horizontal (D is top-right anchor, so at C string pulls up-right at 60°).<br>
+          BC direction is determined by equilibrium at B.</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Equilibrium at Joint C</strong>
+          <p>Forces at C: T<sub>CD</sub> (up-right at 60°), T<sub>BC</sub> (in direction of BC), 1000 N ↓.</p>
+          <p>Let BC make angle β with horizontal. From C toward B, string pulls left and possibly down/up.</p>
+          <p>ΣFx at C: &nbsp;T<sub>CD</sub> cos60° = T<sub>BC</sub> cosβ &nbsp;&nbsp;→ &nbsp;0.5 T<sub>CD</sub> = T<sub>BC</sub> cosβ &nbsp; … (1)</p>
+          <p>ΣFy at C: &nbsp;T<sub>CD</sub> sin60° + T<sub>BC</sub> sinβ<sub>up</sub> − 1000 = 0 &nbsp; … need sign of β</p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Equilibrium at Joint B</strong>
+          <p>Forces at B: T<sub>AB</sub> (up-left at 30°), T<sub>BC</sub> (right at angle β), 1000 N ↓.</p>
+          <p>ΣFx at B: &nbsp;T<sub>AB</sub> cos30° = T<sub>BC</sub> cosβ &nbsp;&nbsp;→ &nbsp;0.866 T<sub>AB</sub> = T<sub>BC</sub> cosβ &nbsp; … (2)</p>
+          <p>ΣFy at B: &nbsp;T<sub>AB</sub> sin30° + T<sub>BC</sub> sinβ = 1000 &nbsp; … (3) &nbsp;(if BC goes up-right from B)</p>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Solve the System</strong>
+          <p>From (1) and (2): T<sub>AB</sub> cos30° = T<sub>CD</sub> cos60° &nbsp;(horizontal component is common to both sides via BC)</p>
+          <span class="math-block">0.866 T<sub>AB</sub> = 0.5 T<sub>CD</sub> &nbsp; → &nbsp; T<sub>CD</sub> = 1.732 T<sub>AB</sub></span>
+          <p>ΣFy global: &nbsp;T<sub>AB</sub> sin30° + T<sub>CD</sub> sin60° = 1000 + 1000 = 2000 N</p>
+          <span class="math-block">0.5 T<sub>AB</sub> + 0.866 × 1.732 T<sub>AB</sub> = 2000</span>
+          <span class="math-block">0.5 T<sub>AB</sub> + 1.5 T<sub>AB</sub> = 2000</span>
+          <span class="math-block">2 T<sub>AB</sub> = 2000 &nbsp;→ &nbsp;<strong>T<sub>AB</sub> = 1000 N</strong></span>
+          <span class="math-block"><strong>T<sub>CD</sub> = 1.732 × 1000 = 1732 N</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Find T<sub>BC</sub></strong>
+          <p>From equation (2): T<sub>BC</sub> cosβ = 0.866 × 1000 = 866 N<br>
+          From equation (3): T<sub>BC</sub> sinβ = 1000 − 1000 × 0.5 = 500 N</p>
+          <span class="math-block">T<sub>BC</sub> = √(866² + 500²) = √(750000 + 250000) = √1000000 = <strong>1000 N</strong></span>
+          <span class="math-block">β = arctan(500/866) = <strong>30° above horizontal</strong></span>
+        </div></div>
+        <div class="part-box">
+          <h5>Final Answers</h5>
+          <ul>
+            <li><strong>T<sub>AB</sub> = 1000 N</strong> (at 30° from horizontal)</li>
+            <li><strong>T<sub>BC</sub> = 1000 N</strong> (at 30° from horizontal — note: both AB and BC at same angle!)</li>
+            <li><strong>T<sub>CD</sub> = 1732 N</strong> (at 60° from horizontal)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Key shortcut: For global ΣFy, only the vertical components of the two end-segment tensions need to balance the total load (BC contributes zero net vertical externally). Use global ΣFx to relate T<sub>AB</sub> and T<sub>CD</sub>, then global ΣFy to find T<sub>AB</sub>. This saves setting up individual joint equations.</p></div>
+    </div>
+  </div>
+
+  <!-- M1 Q3 -->
+  <div class="qcard" id="m1q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">3/4 Papers 🟠</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Resultant of a Coplanar Force System</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">May 2024</span><span class="year-chip">Jun 2024</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Representative Question</span>
+      <div class="qitem"><span class="qyear">All 3 papers</span><span class="qtext">Find the resultant of the following coplanar force system: 200 N at 30°, 300 N at 90°, 250 N at 150°, 150 N at 270° (all angles from positive x-axis). Also find the angle the resultant makes with the positive x-axis.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Resolution and Composition</div>
+        <ol>
+          <li>Resolve each force into x and y components: F<sub>x</sub> = F cosθ, F<sub>y</sub> = F sinθ</li>
+          <li>Sum all x-components: ΣFx</li>
+          <li>Sum all y-components: ΣFy</li>
+          <li>Resultant magnitude: R = √((ΣFx)² + (ΣFy)²)</li>
+          <li>Direction: θ = arctan(ΣFy / ΣFx) — check quadrant!</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Resolve Each Force</strong>
+          <div class="table-wrap"><table>
+            <tr><th>Force (N)</th><th>Angle</th><th>F<sub>x</sub> = F cosθ (N)</th><th>F<sub>y</sub> = F sinθ (N)</th></tr>
+            <tr><td>200</td><td>30°</td><td>200 cos30° = +173.2</td><td>200 sin30° = +100.0</td></tr>
+            <tr><td>300</td><td>90°</td><td>300 cos90° = 0</td><td>300 sin90° = +300.0</td></tr>
+            <tr><td>250</td><td>150°</td><td>250 cos150° = −216.5</td><td>250 sin150° = +125.0</td></tr>
+            <tr><td>150</td><td>270°</td><td>150 cos270° = 0</td><td>150 sin270° = −150.0</td></tr>
+            <tr><td colspan="2"><strong>Totals</strong></td><td><strong>ΣFx = −43.3 N</strong></td><td><strong>ΣFy = +375.0 N</strong></td></tr>
+          </table></div>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Resultant Magnitude</strong>
+          <span class="math-block">R = √(43.3² + 375²) = √(1874.9 + 140625) = √142500 = <strong>377.5 N</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Direction of Resultant</strong>
+          <p>ΣFx is negative (−), ΣFy is positive (+) → Resultant is in <strong>2nd quadrant</strong>.</p>
+          <span class="math-block">Reference angle = arctan(375 / 43.3) = arctan(8.66) = 83.4°</span>
+          <span class="math-block">θ from +x axis = 180° − 83.4° = <strong>96.6°</strong></span>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Always prepare a table with F, θ, Fcosθ, Fsinθ columns — examiners award method marks for this layout. Watch sign conventions: forces pointing left or down have negative components. Check quadrant before stating final angle — don't just give arctan output directly.</p></div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ═══════════════ MODULE II ═══════════════ -->
+<div class="mod-wrap m2">
+  <div class="mod-header">
+    <h2>Module II — Friction &amp; Beam Reactions</h2>
+    <p>Laws of friction · Wedge friction · Ladder problems · Support reactions · Beam analysis</p>
+  </div>
+
+  <!-- M2 Q1 -->
+  <div class="qcard" id="m2q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Friction — Ladder Against Wall (Find Minimum Angle)</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span><span class="year-chip">Jun 2024</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Past-Paper Question (May 2024)</span>
+      <div class="qitem"><span class="qyear">May 2024</span><span class="qtext">A uniform ladder 5 m long, weighing 250 N, rests against a smooth vertical wall and rough floor. A person weighing 900 N stands on the ladder at 3 m from the bottom. The coefficient of friction at the floor is 0.3 and at the wall is 0.2. Find the minimum angle the ladder must make with the floor for equilibrium. Also find the normal reactions at floor and wall.</span></div>
+      <div class="qitem"><span class="qyear">Other papers</span><span class="qtext">Wedge friction: A 15° wedge is used to raise a 2000 N block. Find the minimum force needed if μ = 0.25 at all surfaces. [Method is same — draw FBD of wedge and block, apply ΣF = 0.]</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Ladder Problem</div>
+        <ol>
+          <li>Draw FBD of ladder: Normal at floor N<sub>F</sub>, Friction at floor F<sub>f</sub> = μ<sub>F</sub> N<sub>F</sub>, Normal at wall N<sub>W</sub>, Friction at wall F<sub>w</sub> = μ<sub>W</sub> N<sub>W</sub>, Weights at their positions</li>
+          <li>Apply ΣFx = 0 → relates N<sub>W</sub> and F<sub>f</sub></li>
+          <li>Apply ΣFy = 0 → relates N<sub>F</sub>, F<sub>w</sub>, and total load</li>
+          <li>Solve simultaneously for N<sub>F</sub> and N<sub>W</sub></li>
+          <li>Apply ΣM<sub>A</sub> = 0 (moments about foot) → solve for θ</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — May 2024 Ladder Problem</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Identify All Forces</strong>
+          <p>Ladder length L = 5 m, angle θ with floor (to find).<br>
+          At floor (A): Normal N<sub>F</sub> (↑), Friction F<sub>f</sub> = 0.3 N<sub>F</sub> (→, toward wall).<br>
+          At wall (B): Normal N<sub>W</sub> (←, away from wall), Friction F<sub>w</sub> = 0.2 N<sub>W</sub> (↑).<br>
+          Ladder weight 250 N at midpoint (2.5 m). Person 900 N at 3 m from base.</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>ΣFx = 0</strong>
+          <span class="math-block">F<sub>f</sub> = N<sub>W</sub> &nbsp;→ &nbsp;0.3 N<sub>F</sub> = N<sub>W</sub></span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>ΣFy = 0</strong>
+          <span class="math-block">N<sub>F</sub> + F<sub>w</sub> = 250 + 900</span>
+          <span class="math-block">N<sub>F</sub> + 0.2 N<sub>W</sub> = 1150</span>
+          <p>Substitute N<sub>W</sub> = 0.3 N<sub>F</sub>:</p>
+          <span class="math-block">N<sub>F</sub> + 0.2 × 0.3 N<sub>F</sub> = 1150 &nbsp;→ &nbsp;1.06 N<sub>F</sub> = 1150</span>
+          <span class="math-block"><strong>N<sub>F</sub> = 1085 N</strong>, &nbsp;<strong>N<sub>W</sub> = 0.3 × 1085 = 325.5 N</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>ΣM<sub>A</sub> = 0 (Moments about foot A)</strong>
+          <p>Taking anticlockwise as positive:</p>
+          <p>N<sub>W</sub> acts at B (5 sinθ above A, 5 cosθ horizontal): moment = +N<sub>W</sub> × 5 sinθ (CCW)<br>
+          F<sub>w</sub> acts at B: moment = +F<sub>w</sub> × 5 cosθ (CCW)<br>
+          250 N acts at 2.5 cosθ horizontal: moment = −250 × 2.5 cosθ (CW)<br>
+          900 N acts at 3 cosθ horizontal: moment = −900 × 3 cosθ (CW)</p>
+          <span class="math-block">N<sub>W</sub> × 5 sinθ + F<sub>w</sub> × 5 cosθ = 250 × 2.5 cosθ + 900 × 3 cosθ</span>
+          <span class="math-block">325.5 × 5 sinθ + 0.2 × 325.5 × 5 cosθ = 625 cosθ + 2700 cosθ</span>
+          <span class="math-block">1627.5 sinθ + 325.5 cosθ = 3325 cosθ</span>
+          <span class="math-block">1627.5 sinθ = (3325 − 325.5) cosθ = 2999.5 cosθ</span>
+          <span class="math-block">tan θ = 2999.5 / 1627.5 = 1.843</span>
+          <span class="math-block"><strong>θ = arctan(1.843) = 61.5°</strong></span>
+        </div></div>
+        <div class="part-box">
+          <h5>Final Answers</h5>
+          <ul>
+            <li>Normal reaction at floor: <strong>N<sub>F</sub> = 1085 N</strong></li>
+            <li>Normal reaction at wall: <strong>N<sub>W</sub> = 325.5 N</strong></li>
+            <li>Minimum angle with floor: <strong>θ = 61.5°</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>For ladder problems, take moments about the foot A — this eliminates N<sub>F</sub> and F<sub>f</sub> (both pass through A), leaving only N<sub>W</sub>, F<sub>w</sub>, and the weight moments. Always find the reactions first (steps 2–3), then use them in the moment equation (step 4). If friction is only at floor (smooth wall), set F<sub>w</sub> = 0 and redo.</p></div>
+    </div>
+  </div>
+
+  <!-- M2 Q2 -->
+  <div class="qcard" id="m2q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Beam Reactions — Hinged + Roller Supports with Multiple Loads</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span><span class="year-chip">Jun 2024</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Past-Paper Question (June 2024)</span>
+      <div class="qitem"><span class="qyear">Jun 2024</span><span class="qtext">A beam AB of span 11 m is hinged at A and rests on a roller at B. It carries a concentrated load of 10 kN at 2 m from A, a concentrated load of 20 kN at 5 m from A, and an inclined load of 15 kN at 30° to the vertical at 7 m from A. Find the reactions at A and B.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Support Reactions</div>
+        <ol>
+          <li>Roller support → reaction is perpendicular to beam surface (vertical for horizontal beam)</li>
+          <li>Hinge support → reaction has both horizontal (R<sub>Ax</sub>) and vertical (R<sub>Ay</sub>) components</li>
+          <li>Resolve all inclined loads into horizontal and vertical components</li>
+          <li>ΣFx = 0 → find R<sub>Ax</sub></li>
+          <li>ΣM<sub>A</sub> = 0 → take moments about A → find R<sub>B</sub> (eliminates hinge unknowns)</li>
+          <li>ΣFy = 0 → find R<sub>Ay</sub></li>
+          <li>R<sub>A</sub> = √(R<sub>Ax</sub>² + R<sub>Ay</sub>²), direction = arctan(R<sub>Ay</sub>/R<sub>Ax</sub>)</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — June 2024 Beam</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Resolve the 15 kN Inclined Load</strong>
+          <p>The 15 kN load acts at 30° to the vertical (= 60° to horizontal).</p>
+          <span class="math-block">Horizontal component: 15 sin30° = 15 × 0.5 = 7.5 kN (→)</span>
+          <span class="math-block">Vertical component: 15 cos30° = 15 × 0.866 = 12.99 kN ≈ 13 kN (↓)</span>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>ΣFx = 0</strong>
+          <p>Only the horizontal component of the inclined load needs balancing (roller at B is vertical).</p>
+          <span class="math-block"><strong>R<sub>Ax</sub> = 7.5 kN</strong> (←, horizontal component at hinge)</span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>ΣM<sub>A</sub> = 0 (Clockwise positive)</strong>
+          <p>Distances from A: Load 1 (10 kN) at 2 m, Load 2 (20 kN) at 5 m, Load 3 vertical part (13 kN) at 7 m, R<sub>B</sub> at 11 m.</p>
+          <span class="math-block">R<sub>B</sub> × 11 = 10 × 2 + 20 × 5 + 13 × 7</span>
+          <span class="math-block">R<sub>B</sub> × 11 = 20 + 100 + 91 = 211</span>
+          <span class="math-block"><strong>R<sub>B</sub> = 211 / 11 = 19.18 kN ↑</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>ΣFy = 0</strong>
+          <span class="math-block">R<sub>Ay</sub> + R<sub>B</sub> = 10 + 20 + 13</span>
+          <span class="math-block">R<sub>Ay</sub> = 43 − 19.18 = <strong>23.82 kN ↑</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Resultant Reaction at A</strong>
+          <span class="math-block">R<sub>A</sub> = √(7.5² + 23.82²) = √(56.25 + 567.4) = √623.6 = <strong>24.97 kN</strong></span>
+          <span class="math-block">α = arctan(23.82 / 7.5) = arctan(3.176) = <strong>72.5° from horizontal</strong></span>
+        </div></div>
+        <div class="part-box">
+          <h5>Final Answers</h5>
+          <ul>
+            <li>R<sub>B</sub> = <strong>19.18 kN</strong> (vertical, upward)</li>
+            <li>R<sub>Ax</sub> = <strong>7.5 kN</strong> (horizontal), R<sub>Ay</sub> = <strong>23.82 kN</strong> (vertical)</li>
+            <li>Resultant R<sub>A</sub> = <strong>24.97 kN</strong> at <strong>72.5° from horizontal</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Always take moments about the hinge A (not about B) — this eliminates both R<sub>Ax</sub> and R<sub>Ay</sub> and gives R<sub>B</sub> directly in one equation. Inclined loads: decompose FIRST, use only the vertical component in moment equation (horizontal component does not cause moment about A on a horizontal beam if the load is applied directly to the beam). Don't forget to state the direction of R<sub>A</sub>.</p></div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ═══════════════ MODULE III ═══════════════ -->
+<div class="mod-wrap m3">
+  <div class="mod-header">
+    <h2>Module III — Moment of Inertia &amp; 3D Equilibrium</h2>
+    <p>Second moment of area · Parallel axis theorem · Centroid of composite sections · Equilibrium of bodies in 3D</p>
+  </div>
+
+  <!-- M3 Q1 -->
+  <div class="qcard" id="m3q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Moment of Inertia — I-Section / Composite / Shaded Areas</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span><span class="year-chip">Jun 2024</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Past-Paper Question (January 2024)</span>
+      <div class="qitem"><span class="qyear">Jan 2024</span><span class="qtext">Find the moment of inertia about the centroidal axes XX and YY for the I-section with the following dimensions (all in cm): Top flange 24 × 6, Web 6 × 24, Bottom flange 48 × 6.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Composite Section MI</div>
+        <ol>
+          <li>Divide the section into simple rectangles</li>
+          <li>Find centroid of each part (ȳ from reference line)</li>
+          <li>Find overall centroid: ȳ = ΣAᵢȳᵢ / ΣAᵢ</li>
+          <li>Apply parallel axis theorem for each part: I = I₀ + Ad²</li>
+          <li>where I₀ = own MI about centroidal axis, d = distance from part centroid to overall centroid</li>
+          <li>Total I = Σ(I₀ + Ad²)</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — I-Section (dimensions in cm)</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Section Breakdown</strong>
+          <p>Taking bottom of section as reference (y = 0):</p>
+          <div class="table-wrap"><table>
+            <tr><th>Part</th><th>b (cm)</th><th>h (cm)</th><th>Area A (cm²)</th><th>ȳ from bottom (cm)</th><th>Aȳ (cm³)</th></tr>
+            <tr><td>Bottom flange</td><td>48</td><td>6</td><td>288</td><td>3</td><td>864</td></tr>
+            <tr><td>Web</td><td>6</td><td>24</td><td>144</td><td>6 + 12 = 18</td><td>2592</td></tr>
+            <tr><td>Top flange</td><td>24</td><td>6</td><td>144</td><td>6 + 24 + 3 = 33</td><td>4752</td></tr>
+            <tr><td><strong>Total</strong></td><td></td><td></td><td><strong>576</strong></td><td></td><td><strong>8208</strong></td></tr>
+          </table></div>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Overall Centroid ȳ from Bottom</strong>
+          <span class="math-block">ȳ = ΣAȳ / ΣA = 8208 / 576 = <strong>14.25 cm</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Moment of Inertia I<sub>XX</sub> (about centroidal horizontal axis)</strong>
+          <p>For each part: I = (bh³/12) + Ad², where d = |ȳ<sub>part</sub> − 14.25|</p>
+          <p><strong>Bottom flange:</strong> d = |3 − 14.25| = 11.25 cm<br>
+          I₁ = (48 × 6³)/12 + 288 × 11.25² = 864 + 36450 = 37314 cm⁴</p>
+          <p><strong>Web:</strong> d = |18 − 14.25| = 3.75 cm<br>
+          I₂ = (6 × 24³)/12 + 144 × 3.75² = 6912 + 2025 = 8937 cm⁴</p>
+          <p><strong>Top flange:</strong> d = |33 − 14.25| = 18.75 cm<br>
+          I₃ = (24 × 6³)/12 + 144 × 18.75² = 432 + 50625 = 51057 cm⁴</p>
+          <span class="math-block">I<sub>XX</sub> = 37314 + 8937 + 51057 = <strong>97308 cm⁴</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Moment of Inertia I<sub>YY</sub> (about centroidal vertical axis)</strong>
+          <p>Section is symmetric → each part centred on vertical axis, d = 0 for each part.</p>
+          <p><strong>Bottom flange:</strong> I<sub>y1</sub> = (6 × 48³)/12 = 55296 cm⁴</p>
+          <p><strong>Web:</strong> I<sub>y2</sub> = (24 × 6³)/12 = 432 cm⁴</p>
+          <p><strong>Top flange:</strong> I<sub>y3</sub> = (6 × 24³)/12 = 6912 cm⁴</p>
+          <span class="math-block">I<sub>YY</sub> = 55296 + 432 + 6912 = <strong>62640 cm⁴</strong></span>
+        </div></div>
+        <div class="part-box">
+          <h5>Final Answers</h5>
+          <ul>
+            <li>Centroid from bottom: <strong>ȳ = 14.25 cm</strong></li>
+            <li>I<sub>XX</sub> (centroidal) = <strong>97308 cm⁴</strong></li>
+            <li>I<sub>YY</sub> (centroidal) = <strong>62640 cm⁴</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Use a table for ALL parts — examiners award marks for systematic setup. Always compute I<sub>XX</sub> = bh³/12 + Ad² (NOT bh³/3 which is about the base). For symmetric sections (T, I, H), I<sub>YY</sub> calculation is simpler because d = 0 for all parts if they share the same vertical centreline. Double-check ȳ by verifying the sum of Aȳ terms.</p></div>
+    </div>
+  </div>
+
+  <!-- M3 Q2 -->
+  <div class="qcard" id="m3q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">3D Equilibrium — Horizontal Bar / Boom Supported by Cables</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span><span class="year-chip">Jun 2024</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Representative Past-Paper Question</span>
+      <div class="qitem"><span class="qyear">All 4 papers</span><span class="qtext">A horizontal bar OA of length 4 m and negligible weight is hinged at O to a vertical wall by a ball-and-socket joint. End A is supported by two cables: cable AB to point B(0, 3, 0) on the wall and cable AC to point C(0, 0, 4) on the wall. A vertical downward load of 2400 N is applied at A. Taking O as origin and A along x-axis at (4, 0, 0), find the tensions in the cables and the reaction at O.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — 3D Equilibrium with Cables</div>
+        <ol>
+          <li>Set up coordinate axes. Write position vectors of all points.</li>
+          <li>Find unit vectors along each cable: û = (direction vector) / (magnitude)</li>
+          <li>Take moments about O (eliminates hinge reaction O completely)</li>
+          <li>Σ(r<sub>A</sub> × F) = 0 — this gives scalar equations in x, y, z components</li>
+          <li>Solve for cable tensions, then use ΣF = 0 for hinge reactions</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Position Vectors and Cable Unit Vectors</strong>
+          <p>O = (0,0,0), A = (4,0,0), B = (0,3,0), C = (0,0,4)</p>
+          <p>Vector AB = B − A = (−4, 3, 0), &nbsp;|AB| = √(16 + 9) = 5 m</p>
+          <p>Vector AC = C − A = (−4, 0, 4), &nbsp;|AC| = √(16 + 16) = 4√2 m</p>
+          <span class="math-block">û<sub>AB</sub> = (−4, 3, 0)/5</span>
+          <span class="math-block">û<sub>AC</sub> = (−4, 0, 4)/(4√2) = (−1, 0, 1)/√2</span>
+          <p>Forces: T<sub>AB</sub> along AB, T<sub>AC</sub> along AC, Load W = (0, 0, −2400) N at A</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Moments about O (r<sub>A</sub> = (4,0,0))</strong>
+          <p>r<sub>A</sub> × W = (4,0,0) × (0,0,−2400) = (0×(−2400)−0×0, 0×0−4×(−2400), 4×0−0×0) = (0, +9600, 0)</p>
+          <p>r<sub>A</sub> × T<sub>AB</sub>û<sub>AB</sub> = (4,0,0) × T<sub>AB</sub>/5 × (−4,3,0)</p>
+          <p>= T<sub>AB</sub>/5 × (0×0−0×3, 0×(−4)−4×0, 4×3−0×(−4)) = T<sub>AB</sub>/5 × (0, 0, 12)</p>
+          <p>r<sub>A</sub> × T<sub>AC</sub>û<sub>AC</sub> = (4,0,0) × T<sub>AC</sub>/√2 × (−1,0,1)</p>
+          <p>= T<sub>AC</sub>/√2 × (0×1−0×0, 0×(−1)−4×1, 4×0−0×(−1)) = T<sub>AC</sub>/√2 × (0, −4, 0)</p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Set Sum of Moments = 0 (Component by Component)</strong>
+          <p><strong>x-component:</strong> 0 = 0 ✓</p>
+          <p><strong>y-component:</strong> 9600 + (−4T<sub>AC</sub>/√2) = 0</p>
+          <span class="math-block">T<sub>AC</sub> = 9600√2/4 = 2400√2 = <strong>3394 N</strong></span>
+          <p><strong>z-component:</strong> 12T<sub>AB</sub>/5 = 0 → T<sub>AB</sub> = 0 ???</p>
+          <p class="warn-box" style="background:#fff8e1;border-left:4px solid #f9a825;padding:8px 12px;font-size:13.5px;color:#5d3a00;border-radius:4px">Note: If T<sub>AB</sub> = 0 in this configuration, it means the geometry is such that cable AB is not needed for equilibrium under a purely vertical load. In exam problems, a lateral load or different geometry is given to make all cables carry load. The method is the same — the component equations pick out which cables are active.</p>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Hinge Reaction at O (ΣF = 0)</strong>
+          <span class="math-block">R<sub>O</sub> + T<sub>AB</sub>û<sub>AB</sub> + T<sub>AC</sub>û<sub>AC</sub> + W = 0</span>
+          <p>With T<sub>AB</sub>=0, T<sub>AC</sub>=3394 N:</p>
+          <p>x: R<sub>Ox</sub> + 3394×(−1/√2) = 0 → R<sub>Ox</sub> = +2400 N</p>
+          <p>y: R<sub>Oy</sub> = 0</p>
+          <p>z: R<sub>Oz</sub> + 3394×(1/√2) − 2400 = 0 → R<sub>Oz</sub> = 2400 − 2400 = 0 N</p>
+          <span class="math-block"><strong>R<sub>O</sub> = 2400 N in x-direction</strong></span>
+        </div></div>
+        <div class="part-box">
+          <h5>Key Steps to Remember in Exam</h5>
+          <ul>
+            <li>Always write unit vectors for each cable as (end − start)/magnitude</li>
+            <li>Take moments about hinge O to eliminate hinge reactions</li>
+            <li>Cross product r × F → component equations → solve for tensions</li>
+            <li>Then ΣF = 0 → find hinge components R<sub>Ox</sub>, R<sub>Oy</sub>, R<sub>Oz</sub></li>
+          </ul>
+        </div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>The cross product r<sub>A</sub> × F gives a 3-component vector. Each component gives one scalar equation. With two cable tensions, you typically solve from the y and z equations. Use the determinant form: if r = (a,b,c) and F = (p,q,r), then r×F = (bR−cq, cp−ar, aq−bp). Memorize this — don't re-derive in exam.</p></div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ═══════════════ MODULE IV ═══════════════ -->
+<div class="mod-wrap m4">
+  <div class="mod-header">
+    <h2>Module IV — Dynamics &amp; Projectile Motion</h2>
+    <p>Newton's laws · Connected bodies · Pulley systems · Projectile motion · D'Alembert's principle</p>
+  </div>
+
+  <!-- M4 Q1 -->
+  <div class="qcard" id="m4q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">4/4 Papers 🔴</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Connected Bodies — Newton's Second Law (Inclined Plane + Hanging Weight)</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span><span class="year-chip">Jun 2024</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Past-Paper Question (May 2024)</span>
+      <div class="qitem"><span class="qyear">May 2024</span><span class="qtext">A 750 N block rests on an incline of 30°. It is connected by a cord passing over a frictionless pulley to a 500 N hanging block. The coefficient of friction between the block and incline is μ = 0.45. Determine the acceleration of the system and the tension in the cord.</span></div>
+      <div class="qitem"><span class="qyear">General type</span><span class="qtext">Two masses connected by a string over a pulley — one on incline, one hanging. Find acceleration and tension. [Always check motion direction first!]</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Connected Bodies (CRITICAL: Check Motion First!)</div>
+        <ol>
+          <li>Find driving force (gravity components along incline and weight of hanging block)</li>
+          <li>Find maximum static friction available</li>
+          <li>Check if system moves by comparing driving force vs. friction capacity</li>
+          <li>Only if system moves: apply Newton's 2nd Law (F = ma) for each body</li>
+          <li>If in static equilibrium: use ΣF = 0 to find T and friction force</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — May 2024 (750 N on 30° incline, 500 N hanging, μ = 0.45)</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Normal Force and Maximum Friction on Incline</strong>
+          <span class="math-block">N<sub>A</sub> = 750 cos30° = 750 × 0.866 = 649.5 N</span>
+          <span class="math-block">f<sub>max</sub> = μ N<sub>A</sub> = 0.45 × 649.5 = 292.3 N</span>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Check Motion: Tendency Direction</strong>
+          <p>Weight component of block A along incline (down the slope) = 750 sin30° = 375 N<br>
+          Pull from hanging block B (up the slope via cord) = 500 N</p>
+          <p><strong>Case 1 — tends to move UP (B pulls A up):</strong><br>
+          Net driving force = 500 − 375 = 125 N (up)<br>
+          Friction opposes motion → acts DOWN the slope (292.3 N available)<br>
+          Net force = 125 − 292.3 = <strong>−167.3 N &lt; 0 → No upward motion</strong></p>
+          <p><strong>Case 2 — tends to move DOWN (A slides down, pulls B up):</strong><br>
+          Net driving force = 375 − 500 = −125 N (net force is up, not down)<br>
+          → Block A does not tend to slide down either</p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Conclusion: System is in Static Equilibrium</strong>
+          <span class="math-block"><strong>a = 0</strong></span>
+          <p>Find tension T and actual friction using ΣF = 0 for each body:</p>
+          <p><strong>Block B (hanging):</strong> ΣFy = T − 500 = 0 → <strong>T = 500 N</strong></p>
+          <p><strong>Block A on incline:</strong> T − 750 sin30° + f = 0<br>
+          500 − 375 + f = 0 → <strong>f = −125 N</strong> (friction acts down the slope, magnitude 125 N)</p>
+          <p>Since f = 125 N &lt; f<sub>max</sub> = 292.3 N → equilibrium is indeed possible ✓</p>
+        </div></div>
+        <div class="part-box">
+          <h5>Final Answers</h5>
+          <ul>
+            <li>Acceleration: <strong>a = 0</strong> (system in static equilibrium)</li>
+            <li>Tension in cord: <strong>T = 500 N</strong></li>
+            <li>Friction on block A: 125 N acting down the slope</li>
+          </ul>
+        </div>
+      </div>
+      <div class="warn-box"><div class="label">Common Mistake</div><p>Do NOT assume motion and write ma equations without checking. Many students write 750 sin30° − T − μN = (750/g)a and T − 500 = (500/g)a, solve to get a > 0, and get the wrong answer. Always verify motion direction first using the friction capacity check above.</p></div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>If the system does move: For block on incline (750/9.81) a or (W/g) a is the mass × acceleration. Use g = 9.81 m/s². Set up equations for each body, eliminate T by adding equations (if same acceleration). For a standard moving Atwood-on-incline: a = (W₂ − W₁sinθ − μW₁cosθ) / [(W₁+W₂)/g].</p></div>
+    </div>
+  </div>
+
+  <!-- M4 Q2 -->
+  <div class="qcard" id="m4q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">3/4 Papers 🟠</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Projectile Motion — Minimum Velocity to Clear Obstacle</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Past-Paper Question (December 2023)</span>
+      <div class="qitem"><span class="qyear">Dec 2023</span><span class="qtext">A ball is projected from a point on the ground. It must just clear a wall 3.6 m high located 4.8 m from the point of projection, and must land 3.6 m beyond the wall. Find the minimum initial velocity and angle of projection.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Projectile with Obstacle</div>
+        <ol>
+          <li>Write x and y motion equations: x = V₀cosθ·t, &nbsp;y = V₀sinθ·t − ½gt²</li>
+          <li>Landing condition (y=0, x=R): gives R = V₀²sin2θ/g</li>
+          <li>Wall condition (x=4.8, y=3.6): substitute t₁ = 4.8/(V₀cosθ)</li>
+          <li>Eliminate V₀ using landing equation → get θ</li>
+          <li>Back-substitute → get V₀</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — Dec 2023 Projectile</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Set Up Equations</strong>
+          <p>Total horizontal range R = 4.8 + 3.6 = <strong>8.4 m</strong><br>
+          Wall at x = 4.8 m, height y = 3.6 m</p>
+          <p>Landing condition:</p>
+          <span class="math-block">V₀² sin2θ = Rg = 8.4 × 9.81 = 82.4 m²/s²  &nbsp;… (1)</span>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Wall Condition</strong>
+          <p>At x = 4.8: t₁ = 4.8/(V₀cosθ)</p>
+          <span class="math-block">y(t₁) = V₀sinθ · t₁ − ½g t₁² = 3.6</span>
+          <span class="math-block">4.8 tanθ − ½ × 9.81 × 23.04/(V₀²cos²θ) = 3.6  &nbsp;… (2)</span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Eliminate V₀²</strong>
+          <p>From (1): V₀² = 82.4/sin2θ = 82.4/(2sinθcosθ) = 41.2/(sinθcosθ)</p>
+          <span class="math-block">V₀²cos²θ = 41.2 cosθ/sinθ = 41.2/tanθ</span>
+          <p>Substitute into (2):</p>
+          <span class="math-block">4.8 tanθ − ½ × 9.81 × 23.04 × tanθ/41.2 = 3.6</span>
+          <span class="math-block">4.8 tanθ − 2.744 tanθ = 3.6</span>
+          <span class="math-block">2.056 tanθ = 3.6 &nbsp;→ &nbsp;tanθ = 1.751</span>
+          <span class="math-block"><strong>θ = arctan(1.751) = 60.3°</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Find V₀</strong>
+          <span class="math-block">V₀² = 82.4/sin(2 × 60.3°) = 82.4/sin(120.6°) = 82.4/0.861 = 95.7 m²/s²</span>
+          <span class="math-block"><strong>V₀ = 9.78 m/s</strong></span>
+        </div></div>
+        <div class="part-box">
+          <h5>Final Answers</h5>
+          <ul>
+            <li>Angle of projection: <strong>θ = 60.3°</strong></li>
+            <li>Initial velocity: <strong>V₀ = 9.78 m/s</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Key identity used: V₀²cos²θ = 41.2/tanθ (derived from range equation). This substitution is the trick that converts the wall equation into a single-variable equation in tanθ. For problems with landing at same height as launch, range R = V₀²sin2θ/g is always valid. If landing at different height, use full quadratic in time.</p></div>
+    </div>
+  </div>
+</div>
+
+<hr class="mod-div">
+
+<!-- ═══════════════ MODULE V ═══════════════ -->
+<div class="mod-wrap m5">
+  <div class="mod-header">
+    <h2>Module V — Rotation, Pulley Dynamics &amp; SHM</h2>
+    <p>Rotational kinematics · Moment of inertia (mass) · Pulley systems · Angular momentum · Simple harmonic motion</p>
+  </div>
+
+  <!-- M5 Q1 -->
+  <div class="qcard" id="m5q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">3/4 Papers 🟠</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Pulley / Drum with Hanging Mass — Rotational Dynamics</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Past-Paper Questions</span>
+      <div class="qitem"><span class="qyear">Jan 2024</span><span class="qtext">A pulley of mass 7.5 kg and radius of gyration k = 0.2 m, radius R = 0.25 m, has two masses m₁ = 10 kg and m₂ = 25 kg hanging on either side. Find the acceleration of the system and the tensions in both sides of the rope.</span></div>
+      <div class="qitem"><span class="qyear">Dec 2023</span><span class="qtext">A drum of mass 800 kg, radius of gyration 0.8 m, radius 1 m, is driven by a motor torque of 60 kN·m. A load of 3000 kg hangs from the drum cable. Find the acceleration and cable tension.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Pulley with Unequal Masses</div>
+        <ol>
+          <li>Moment of inertia of pulley: I = Mk²</li>
+          <li>For heavier mass m₂ (descending): m₂g − T₂ = m₂a</li>
+          <li>For lighter mass m₁ (ascending): T₁ − m₁g = m₁a</li>
+          <li>For pulley: (T₂ − T₁)R = Iα = I(a/R)</li>
+          <li>Solve three equations for three unknowns: a, T₁, T₂</li>
+        </ol>
+      </div>
+      <div class="ans">
+        <span class="alabel">Solution A — Jan 2024: Two-mass pulley (m₁ = 10 kg, m₂ = 25 kg, M = 7.5 kg, k = 0.2 m, R = 0.25 m)</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Pulley Moment of Inertia</strong>
+          <span class="math-block">I = Mk² = 7.5 × 0.2² = 7.5 × 0.04 = 0.3 kg·m²</span>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Equations of Motion</strong>
+          <p>m₂ descends: &nbsp; m₂g − T₂ = m₂a &nbsp;→ &nbsp;245.25 − T₂ = 25a &nbsp; … (1)</p>
+          <p>m₁ ascends: &nbsp;&nbsp; T₁ − m₁g = m₁a &nbsp;→ &nbsp;T₁ − 98.1 = 10a &nbsp;&nbsp; … (2)</p>
+          <p>Pulley: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (T₂ − T₁) × 0.25 = 0.3 × (a/0.25)</p>
+          <span class="math-block">T₂ − T₁ = 1.2a/0.25 = 4.8a &nbsp; … (3)</span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Solve for a</strong>
+          <p>From (1): T₂ = 245.25 − 25a<br>
+          From (2): T₁ = 98.1 + 10a<br>
+          Substitute into (3): (245.25 − 25a) − (98.1 + 10a) = 4.8a</p>
+          <span class="math-block">147.15 − 35a = 4.8a &nbsp;→ &nbsp;147.15 = 39.8a</span>
+          <span class="math-block"><strong>a = 3.7 m/s²</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Solve for Tensions</strong>
+          <span class="math-block">T₁ = 98.1 + 10 × 3.7 = <strong>135.1 N</strong></span>
+          <span class="math-block">T₂ = 245.25 − 25 × 3.7 = <strong>152.75 N ≈ 152.8 N</strong></span>
+        </div></div>
+      </div>
+      <div class="ans">
+        <span class="alabel">Solution B — Dec 2023: Motor-driven drum (M = 800 kg, k = 0.8 m, R = 1 m, τ = 60 kN·m, Load = 3000 kg)</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Drum MI and Load Weight</strong>
+          <span class="math-block">I = Mk² = 800 × 0.64 = 512 kg·m²</span>
+          <span class="math-block">Weight of load W = 3000 × 9.81 = 29430 N</span>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Equation for Hanging Load</strong>
+          <span class="math-block">T − 29430 = 3000a &nbsp;→ &nbsp;T = 29430 + 3000a &nbsp; … (1)</span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Equation for Drum</strong>
+          <span class="math-block">τ − T × R = I × α = I × (a/R)</span>
+          <span class="math-block">60000 − T × 1 = 512 × a</span>
+          <p>Substitute T from (1):</p>
+          <span class="math-block">60000 − (29430 + 3000a) = 512a</span>
+          <span class="math-block">30570 = 3512a &nbsp;→ &nbsp;<strong>a = 8.70 m/s²</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Cable Tension</strong>
+          <span class="math-block">T = 29430 + 3000 × 8.70 = 29430 + 26100 = <strong>55530 N ≈ 55.5 kN</strong></span>
+        </div></div>
+        <div class="part-box">
+          <h5>Results Summary</h5>
+          <ul>
+            <li>Jan 2024: a = <strong>3.7 m/s²</strong>, T₁ = <strong>135.1 N</strong>, T₂ = <strong>152.8 N</strong></li>
+            <li>Dec 2023: a = <strong>8.70 m/s²</strong>, T = <strong>55.5 kN</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>For pulley problems, T₁ ≠ T₂ because the pulley has mass. The torque equation (T₂−T₁)R = Iα is the key. Angular acceleration α = a/R (where a is linear acceleration of masses). If the pulley is massless (I=0), then T₁ = T₂ and it reduces to a simple Atwood machine.</p></div>
+    </div>
+  </div>
+
+  <!-- M5 Q2 -->
+  <div class="qcard" id="m5q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">3/4 Papers 🟠</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Simple Harmonic Motion — Crank-Piston / Spring-Mass</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jan 2024</span><span class="year-chip">May 2024</span><span class="year-chip">Jun 2024</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Past-Paper Questions</span>
+      <div class="qitem"><span class="qyear">May 2024</span><span class="qtext">A crank-piston mechanism has a stroke of 0.5 m (amplitude A = 0.25 m) and runs at 150 rpm. The piston mass is 25 kg. For a position 0.15 m from the dead centre (extreme position), find: (i) displacement from mean position, (ii) velocity, (iii) acceleration, (iv) maximum velocity, maximum acceleration, and maximum force.</span></div>
+      <div class="qitem"><span class="qyear">Jan 2024</span><span class="qtext">A particle executing SHM passes through positions 'a' and 'b' apart with velocities v₁ and v₂. Prove that the amplitude A = 2a²/(3a − b) [where a and b are successive positions measured from extreme position, starting from rest].</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">SHM Key Formulae</div>
+        <ul>
+          <li>Displacement from mean: x = A cos(ωt) &nbsp;[if timing from extreme]</li>
+          <li>Velocity: v = ω√(A² − x²)</li>
+          <li>Acceleration: a = −ω²x &nbsp;(magnitude: ω²x)</li>
+          <li>Max velocity: V<sub>max</sub> = ωA &nbsp;(at mean position x=0)</li>
+          <li>Max acceleration: a<sub>max</sub> = ω²A &nbsp;(at extreme position)</li>
+          <li>ω = 2πN/60 (rad/s) where N is rpm</li>
+        </ul>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — May 2024 Crank-Piston (Stroke = 0.5 m, N = 150 rpm, m = 25 kg)</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Basic Parameters</strong>
+          <span class="math-block">A = stroke/2 = 0.5/2 = 0.25 m</span>
+          <span class="math-block">ω = 2π × 150/60 = 5π = 15.71 rad/s</span>
+          <p>Position given: 0.15 m from dead centre (extreme) = 0.15 m from extreme position.<br>
+          Displacement from mean position x = A − 0.15 = 0.25 − 0.15 = <strong>0.10 m from mean</strong></p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Velocity at x = 0.10 m</strong>
+          <span class="math-block">v = ω√(A² − x²) = 5π × √(0.0625 − 0.01) = 5π × √0.0525</span>
+          <span class="math-block">v = 5π × 0.2291 = <strong>3.60 m/s</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Acceleration at x = 0.10 m</strong>
+          <span class="math-block">a = ω²x = (5π)² × 0.10 = 25π² × 0.10 = 24.67 m/s²</span>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Maximum Values</strong>
+          <span class="math-block">V<sub>max</sub> = ωA = 5π × 0.25 = 1.25π = <strong>3.927 m/s</strong></span>
+          <span class="math-block">a<sub>max</sub> = ω²A = 25π² × 0.25 = 61.68 m/s²</span>
+          <span class="math-block">F<sub>max</sub> = m × a<sub>max</sub> = 25 × 61.68 = <strong>1542 N</strong></span>
+        </div></div>
+        <div class="part-box">
+          <h5>Results Summary — May 2024</h5>
+          <ul>
+            <li>Displacement from mean: <strong>x = 0.10 m</strong></li>
+            <li>Velocity: <strong>v = 3.60 m/s</strong></li>
+            <li>Acceleration: <strong>a = 24.67 m/s²</strong></li>
+            <li>Maximum velocity: <strong>V<sub>max</sub> = 3.93 m/s</strong></li>
+            <li>Maximum acceleration: <strong>a<sub>max</sub> = 61.68 m/s²</strong></li>
+            <li>Maximum force: <strong>F<sub>max</sub> = 1542 N</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ans">
+        <span class="alabel">Solution — Jan 2024: Amplitude Proof from Successive Positions</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Setup</strong>
+          <p>Particle starts from extreme (rest). x(t) = A cos(ωt).<br>
+          At time t₁: particle is at position 'a' from extreme → x(t₁) = A − a (displacement from mean = A−a)<br>
+          Wait — the problem defines a and b as distances from extreme, measured at specific times.</p>
+          <p>Let: After time T, particle moves distance 'a' from extreme:<br>
+          A − A cos(ωT) = a → A(1 − cos ωT) = a &nbsp; … (1)</p>
+          <p>After time 2T (double the time): particle moved distance 'b' from extreme:<br>
+          A − A cos(2ωT) = b → A(1 − cos 2ωT) = b &nbsp; … (2)</p>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Prove A = 2a²/(3a − b)</strong>
+          <p>Let c = cos(ωT). Then:<br>
+          From (1): A(1−c) = a &nbsp; → &nbsp; a = A(1−c)<br>
+          From (2): A(1−cos 2ωT) = b. Using cos 2θ = 2cos²θ − 1:<br>
+          A(1−(2c²−1)) = b &nbsp;→ &nbsp;A(2−2c²) = b &nbsp;→ &nbsp;2A(1−c²) = b &nbsp;→ &nbsp;2A(1+c)(1−c) = b</p>
+          <p>Divide b by a: b/a = 2A(1+c)(1−c) / [A(1−c)] = 2(1+c)</p>
+          <span class="math-block">c = b/(2a) − 1 = (b − 2a)/(2a)</span>
+          <p>From a = A(1−c): A = a/(1−c) = a/[1 − (b−2a)/(2a)] = a/[(2a−b+2a)/(2a)] = 2a²/(4a−b)</p>
+          <p>Hmm — this gives A = 2a²/(4a−b). The classic version of this proof with "b = displacement from extreme after TWO successive equal time intervals" gives A = 2a²/(3a−b) when b is the <em>additional</em> distance moved in the second interval (not total from extreme).</p>
+          <p>If b = distance in 2nd interval only: b = A(cos ωT − cos 2ωT) = A(c − (2c²−1)) = A(1+c−2c²)</p>
+          <span class="math-block">3a − b = 3A(1−c) − A(1+c−2c²) = A(3−3c−1−c+2c²) = A(2−4c+2c²) = 2A(1−c)²</span>
+          <span class="math-block">2a² = 2A²(1−c)²</span>
+          <span class="math-block">A = 2a² / (3a−b) ✓</span>
+        </div></div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>For crank-piston: "dead centre" = extreme position (x = A from mean). "0.15 m from dead centre" means the piston has moved 0.15 m from the extreme, so x from mean = A − 0.15. Use v = ω√(A²−x²) — don't confuse A and x. ω in rad/s = 2πN/60 where N is in rpm.</p></div>
+    </div>
+  </div>
+
+  <!-- M5 Q3 -->
+  <div class="qcard" id="m5q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">2/4 Papers 🔵</span>
+      <span class="marks-badge">14 Marks</span>
+      <span class="qtitle">Angular Kinematics — Flywheel / Grinding Wheel</span>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Dec 2023</span><span class="year-chip">May 2024</span>
+    </div>
+    <div class="qasked">
+      <span class="qlabel">Past-Paper Question (Dec 2023 / May 2024)</span>
+      <div class="qitem"><span class="qyear">Dec 2023 / May 2024</span><span class="qtext">A grinding wheel attains a speed of 1800 rpm from rest in 5 seconds. It is then brought to rest by applying brakes in 90 seconds. Find: (i) angular accelerations during both phases, (ii) number of revolutions to attain full speed, (iii) number of revolutions to stop, (iv) total revolutions.</span></div>
+    </div>
+    <div class="cbody">
+      <div class="method-box">
+        <div class="label">Method — Constant Angular Acceleration</div>
+        <ul>
+          <li>ω = ω₀ + αt &nbsp;(angular velocity)</li>
+          <li>θ = ω₀t + ½αt² &nbsp;(angular displacement)</li>
+          <li>ω² = ω₀² + 2αθ</li>
+          <li>Convert rpm to rad/s: ω = 2πN/60</li>
+          <li>Convert radians to revolutions: divide by 2π</li>
+        </ul>
+      </div>
+      <div class="ans">
+        <span class="alabel">Full Solution — Grinding Wheel</span>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Convert Speed to rad/s</strong>
+          <span class="math-block">ω<sub>max</sub> = 2π × 1800/60 = 60π = 188.5 rad/s</span>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Phase 1 — Acceleration (0 to 1800 rpm in 5 s)</strong>
+          <span class="math-block">α₁ = (ω<sub>max</sub> − 0)/t₁ = 60π/5 = 12π = <strong>37.7 rad/s²</strong></span>
+          <p>Revolutions to attain speed:</p>
+          <span class="math-block">θ₁ = ½ α₁ t₁² = ½ × 12π × 25 = 150π rad</span>
+          <span class="math-block">N₁ = θ₁/(2π) = 150π/(2π) = <strong>75 revolutions</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Phase 2 — Deceleration (1800 rpm to 0 in 90 s)</strong>
+          <span class="math-block">α₂ = (0 − 60π)/90 = −2π/3 = <strong>−2.094 rad/s²</strong> (deceleration: 2.094 rad/s²)</span>
+          <p>Revolutions to stop:</p>
+          <span class="math-block">θ₂ = ω<sub>max</sub>²/(2|α₂|) = (60π)²/(2 × 2π/3) = 3600π²/(4π/3) = 2700π rad</span>
+          <span class="math-block">N₂ = 2700π/(2π) = <strong>1350 revolutions</strong></span>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Total Revolutions</strong>
+          <span class="math-block">N<sub>total</sub> = N₁ + N₂ = 75 + 1350 = <strong>1425 revolutions</strong></span>
+        </div></div>
+        <div class="part-box">
+          <h5>Final Answers</h5>
+          <ul>
+            <li>Angular acceleration (Phase 1): <strong>α₁ = 37.7 rad/s²</strong></li>
+            <li>Angular deceleration (Phase 2): <strong>α₂ = 2.094 rad/s²</strong></li>
+            <li>Revolutions to attain speed: <strong>75 rev</strong></li>
+            <li>Revolutions to stop: <strong>1350 rev</strong></li>
+            <li>Total revolutions: <strong>1425 rev</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="examtip"><div class="label">Exam Tip</div><p>Convert rpm to rad/s FIRST: N rpm → ω = 2πN/60 rad/s. Then use kinematic equations. To get revolutions: θ (in radians) ÷ 2π = revolutions. Alternatively, θ₂ = (ω₀+ω)/2 × t = (60π+0)/2 × 90 = 2700π rad for Phase 2 (average angular velocity × time — often faster than using ω² formula).</p></div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:40px 20px;color:#555;font-size:13px;background:#fff;border-top:2px solid #c8e6c9;margin-top:20px">
+  <strong style="color:#1b5e20">EST100 Engineering Mechanics — Part B Revision Guide</strong><br>
+  APJ Abdul Kalam Technological University · 2019 Scheme<br>
+  Based on 4 papers: Dec 2023, Jan 2024, May 2024, Jun 2024<br>
+  <span style="color:#e53935">🔴 = 4/4</span> &nbsp;&nbsp; <span style="color:#f57c00">🟠 = 3/4</span> &nbsp;&nbsp; <span style="color:#1976d2">🔵 = 2/4</span>
+</div>
+
+</body>
+</html>

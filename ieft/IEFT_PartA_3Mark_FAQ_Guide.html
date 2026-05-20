@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEFT Part A (3-Mark) FAQ Guide - Aman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0d9488;
+            --primary-dark: #0f766e;
+            --secondary: #1f2937;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #64748b;
+            --accent: #14b8a6;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #111827 100%);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #5eead4, #14b8a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .module-section {
+            margin-bottom: 60px;
+        }
+
+        .module-header {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            padding: 15px 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(13, 148, 136, 0.2);
+            margin-bottom: 25px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-header h2 {
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qcard {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary);
+        }
+
+        .qcard:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .qhead {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .frequency {
+            background: #ccfbf1;
+            color: var(--primary-dark);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .marks {
+            background: #f1f5f9;
+            color: var(--text-muted);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .qtitle {
+            width: 100%;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-top: 10px;
+        }
+
+        .qbody {
+            padding-top: 15px;
+        }
+
+        .variants {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-left: 3px solid #e2e8f0;
+        }
+
+        .variants b {
+            color: var(--secondary);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .variants ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .variants li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+        }
+
+        .explanation {
+            margin-bottom: 20px;
+        }
+
+        .explanation b {
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .explanation ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .eli5 {
+            background: linear-gradient(to right, #f0fdfa, #fdf2f8);
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            border-left: 4px solid #f472b6;
+        }
+
+        .eli5 b {
+            color: #db2777;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .qcard { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>IEFT Part A Guide</h1>
+        <p>Short Questions (3 Marks) • Frequency-Ordered • Professional Teacher Edition</p>
+    </div>
+
+    <!-- MODULE I -->
+    <div class="module-section" id="module1">
+        <div class="module-header">
+            <h2>Module I: Introduction & Microeconomic Basics</h2>
+        </div>
+
+        <!-- Wealth Definition -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 8 Times</span>
+                <span class="marks">3 Marks</span>
+                <div class="qtitle">Wealth Definition of Economics (Adam Smith)</div>
+            </div>
+            <div class="qbody">
+                <div class="variants">
+                    <b>Question variants asked:</b>
+                    <ul>
+                        <li>Define Economics according to Adam Smith. (Jan 2024, June 2022)</li>
+                        <li>Explain the "Science of Wealth" definition. (Dec 2021)</li>
+                    </ul>
+                </div>
+                <div class="explanation">
+                    <b>Answer:</b>
+                    <ul>
+                        <li>Proposed by **Adam Smith** (Father of Economics) in 1776.</li>
+                        <li>Defined Economics as "an inquiry into the nature and causes of the wealth of nations."</li>
+                        <li><b>Focus:</b> Study of how nations acquire wealth and the production/consumption of wealth.</li>
+                    </ul>
+                </div>
+                <div class="eli5">
+                    <b>ELI5: The Money-Maker</b>
+                    Imagine you want to know exactly how the richest kid in school got so much candy and how he uses it. Adam Smith says Economics is basically just a guidebook on how to get more candy!
+                </div>
+            </div>
+        </div>
+
+        <!-- Welfare Definition -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 7 Times</span>
+                <span class="marks">3 Marks</span>
+                <div class="qtitle">Welfare Definition of Economics (Alfred Marshall)</div>
+            </div>
+            <div class="qbody">
+                <div class="variants">
+                    <b>Question variants asked:</b>
+                    <ul>
+                        <li>What is the Welfare definition given by Alfred Marshall? (May 2024)</li>
+                        <li>How does Marshall define Economics? (Dec 2022)</li>
+                    </ul>
+                </div>
+                <div class="explanation">
+                    <b>Answer:</b>
+                    <ul>
+                        <li>Proposed by **Alfred Marshall** in 1890.</li>
+                        <li>Economics is a "study of mankind in the ordinary business of life."</li>
+                        <li><b>Focus:</b> It examines the part of individual and social action which is most closely connected with the attainment of **material well-being**.</li>
+                    </ul>
+                </div>
+                <div class="eli5">
+                    <b>ELI5: The Happy-Meter</b>
+                    Instead of just looking at the candy, Marshall says we should look at how the candy makes the kid *feel* and how it helps him live a better life. It's about money helping people be happy.
+                </div>
+            </div>
+        </div>
+
+        <!-- Marginal Utility -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 6 Times</span>
+                <span class="marks">3 Marks</span>
+                <div class="qtitle">Concept of Marginal Utility (MU)</div>
+            </div>
+            <div class="qbody">
+                <div class="explanation">
+                    <b>Answer:</b>
+                    <ul>
+                        <li><b>Definition:</b> The additional satisfaction a consumer gains from consuming **one more unit** of a good or service.</li>
+                        <li><b>Formula:</b> <code>MU = Change in Total Utility / Change in Quantity</code>.</li>
+                        <li><b>Principle:</b> Diminishing MU states that as we consume more, the satisfaction from each extra unit decreases.</li>
+                    </ul>
+                </div>
+                <div class="eli5">
+                    <b>ELI5: The First Slice of Pizza</b>
+                    The first slice of pizza tastes amazing. The second is good. By the 10th slice, you're full and don't even want it. That *extra* bit of happiness you get from the *next* slice is what we call Marginal Utility.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE II -->
+    <div class="module-section" id="module2">
+        <div class="module-header">
+            <h2>Module II: Production, Cost & Supply</h2>
+        </div>
+
+        <!-- Opportunity Cost -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 9 Times</span>
+                <span class="marks">3 Marks</span>
+                <div class="qtitle">Opportunity Cost</div>
+            </div>
+            <div class="qbody">
+                <div class="variants">
+                    <b>Question variants asked:</b>
+                    <ul>
+                        <li>Define Opportunity Cost with an example. (Multiple Papers)</li>
+                        <li>What is the "real cost" of an alternative? (Synthesis)</li>
+                    </ul>
+                </div>
+                <div class="explanation">
+                    <b>Answer:</b>
+                    <ul>
+                        <li><b>Definition:</b> The cost of the **next best alternative** that is given up when making a choice.</li>
+                        <li>It represents the benefits you *could* have received by taking an alternative action.</li>
+                        <li><b>Example:</b> If you spend time studying for Economics, the opportunity cost is the sleep or movie time you sacrificed.</li>
+                    </ul>
+                </div>
+                <div class="eli5">
+                    <b>ELI5: The Trade-Off</b>
+                    If you have $1 and you can buy either an apple or an orange, but you choose the apple, the orange is your Opportunity Cost. It’s the "thing you missed out on."
+                </div>
+            </div>
+        </div>
+
+        <!-- Implicit vs Explicit Cost -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 6 Times</span>
+                <span class="marks">3 Marks</span>
+                <div class="qtitle">Explicit vs. Implicit Costs</div>
+            </div>
+            <div class="qbody">
+                <div class="explanation">
+                    <ul>
+                        <li><b>Explicit Cost:</b> Out-of-pocket expenses. Actual cash payments for wages, rent, or materials.</li>
+                        <li><b>Implicit Cost:</b> The opportunity cost of using resources the owner already owns (e.g., using your own building instead of renting it out).</li>
+                        <li><b>Economic Cost:</b> Explicit + Implicit Costs.</li>
+                    </ul>
+                </div>
+                <div class="eli5">
+                    <b>ELI5: Cash vs. Hidden Cost</b>
+                    - **Explicit:** Paying $10 for a movie ticket. (Money leaves your wallet).
+                    - **Implicit:** The $100 you *could* have earned if you worked during those 2 hours instead of watching the movie. (Money you *didn't* get).
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE III -->
+    <div class="module-section" id="module3">
+        <div class="module-header">
+            <h2>Module III: Market Structures & Pricing</h2>
+        </div>
+
+        <!-- Monopoly -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 7 Times</span>
+                <span class="marks">3 Marks</span>
+                <div class="qtitle">Features of Monopoly Market</div>
+            </div>
+            <div class="qbody">
+                <div class="explanation">
+                    <b>Answer:</b>
+                    <ul>
+                        <li><b>Single Seller:</b> One firm controls the entire market.</li>
+                        <li><b>No Close Substitutes:</b> Consumers have no other choice for the product.</li>
+                        <li><b>Strong Barriers:</b> High entry barriers (legal, technical, or financial) prevent competitors.</li>
+                        <li><b>Price Maker:</b> The firm has full control over the price.</li>
+                    </ul>
+                </div>
+                <div class="eli5">
+                    <b>ELI5: The Only Water Well</b>
+                    Imagine you are in a desert and there is only *one* person who owns a water well. You can't go anywhere else, and he can charge whatever he wants. That's a Monopoly.
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Differentiation -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 5 Times</span>
+                <span class="marks">3 Marks</span>
+                <div class="qtitle">Product Differentiation</div>
+            </div>
+            <div class="qbody">
+                <div class="explanation">
+                    <ul>
+                        <li><b>Concept:</b> A strategy used in **Monopolistic Competition** where firms make their products different from competitors.</li>
+                        <li><b>How:</b> Through branding, packaging, design, or quality.</li>
+                        <li><b>Result:</b> It gives the firm some "monopoly power" over its specific brand.</li>
+                    </ul>
+                </div>
+                <div class="eli5">
+                    <b>ELI5: Toothpaste Brands</b>
+                    Colgate and Pepsodent are both toothpaste. But they use different colors, tastes, and ads to make you think *theirs* is special. That's product differentiation.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE IV -->
+    <div class="module-section" id="module4">
+        <div class="module-header">
+            <h2>Module IV: National Income & Money Market</h2>
+        </div>
+
+        <!-- GDP -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 8 Times</span>
+                <span class="marks">3 Marks</span>
+                <div class="qtitle">Gross Domestic Product (GDP)</div>
+            </div>
+            <div class="qbody">
+                <div class="explanation">
+                    <b>Definition:</b> The total market value of all final goods and services produced **within a country's borders** during a specific time period (usually a year).
+                </div>
+                <div class="eli5">
+                    <b>ELI5: The Backyard Score</b>
+                    GDP only counts what was made *inside* your house. It doesn't matter if it was made by you or a guest; if it happened in your backyard, it counts!
+                </div>
+            </div>
+        </div>
+
+        <!-- Repo Rate -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 6 Times</span>
+                <span class="marks">3 Marks</span>
+                <div class="qtitle">Repo Rate</div>
+            </div>
+            <div class="qbody">
+                <div class="explanation">
+                    <b>Definition:</b> The rate at which the **Central Bank (RBI)** lends money to commercial banks in the event of any shortfall of funds.
+                    <ul>
+                        <li>Raising Repo Rate makes loans expensive (to control inflation).</li>
+                        <li>Lowering it makes loans cheaper (to boost growth).</li>
+                    </ul>
+                </div>
+                <div class="eli5">
+                    <b>ELI5: The Bank's Bank</b>
+                    When a small bank runs out of money, they borrow from the "Big Boss Bank" (RBI). The interest the Big Boss charges them is the Repo Rate.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE V -->
+    <div class="module-section" id="module5">
+        <div class="module-header">
+            <h2>Module V: International Trade</h2>
+        </div>
+
+        <!-- BOP vs BOT -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 9 Times</span>
+                <span class="marks">3 Marks</span>
+                <div class="qtitle">Balance of Payments (BOP) vs. Balance of Trade (BOT)</div>
+            </div>
+            <div class="qbody">
+                <div class="explanation">
+                    <ul>
+                        <li><b>BOT (Narrow):</b> Only includes the difference between Export and Import of **Visible Goods**.</li>
+                        <li><b>BOP (Broad):</b> A complete record of *all* financial transactions (Goods + Services + Capital) between a country and the world.</li>
+                        <li><b>Note:</b> BOP always balances in an accounting sense.</li>
+                    </ul>
+                </div>
+                <div class="eli5">
+                    <b>ELI5: Receipt vs. Bank Statement</b>
+                    - **BOT** is like a single receipt for the toys you bought.
+                    - **BOP** is like your entire bank statement for the whole year, showing every single dollar that came in or went out.
+                </div>
+            </div>
+        </div>
+
+        <!-- Tariffs -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 6 Times</span>
+                <span class="marks">3 Marks</span>
+                <div class="qtitle">Tariffs</div>
+            </div>
+            <div class="qbody">
+                <div class="explanation">
+                    <b>Definition:</b> Taxes or duties imposed by a government on **imported goods**.
+                    <ul>
+                        <li><b>Purpose:</b> To protect local industries from foreign competition and to earn revenue.</li>
+                        <li>It makes foreign goods more expensive for local buyers.</li>
+                    </ul>
+                </div>
+                <div class="eli5">
+                    <b>ELI5: The Entry Fee</b>
+                    If a foreign toy company wants to sell toys in your town, the Mayor makes them pay a "Tariff" tax. This makes the foreign toy cost more, so people might buy the local toy instead.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        IEFT Part A FAQ Guide - Generated for Aman (2026)<br>
+        <i>Source: HUT300 Question Bank & Official Notes</i>
+    </div>
+
+</div>
+
+</body>
+</html>

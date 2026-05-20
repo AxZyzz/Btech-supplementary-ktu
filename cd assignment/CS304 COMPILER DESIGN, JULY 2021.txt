@@ -1,0 +1,102 @@
+B
+Reg No.:
+Max. Marks: 100
+5a)
+03000cs304052002
+APJ ABDUL KALAM TECHNOLOGICAL T]N
+Sixth Semester B.Tech Degree Regular and Supplementary
+Course Code: CS304
+Course Name: COMPILER DESIGN
+x,oLl
+Duration: 3 Hours
+\
+PART A
+Answer all questions, each carries 3 matks.
+Write a regular expression to denote the language of all strings of a's and
+with an even number of a's followed by an odd number of b's.
+Distinguish between front end and back end of a compiler.
+Show that the following grammar is ambiguous :
+^s+ icf ^t
+,Sr iCtSeS
+S+ a
+c+ b
+Explain backtracking with an example.
+Marks
+b's (3)
+(3)
+(3)
+'rl
+(3)
+PART B
+Answer any two full questions, each caties 9 marks.
+Eliminate left recursion from the following grammar:
+S+ Aalb
+A+ Aclsdlh
+Construct a recursive descent parser for the following grammar
+E+ TE'
+E'+ +TE'le
+T. FT'
+T' 1 *FT'l e
+p+(E)lid . ;
+Explain in detail the various phases of a compiler with a neat diagram. Illustrate (9)
+(4)
+(s)b)
+##qfi ^Iil \?
+Page 1 of 3
+03000cs304052002
+the output.of each phase for the input x : 2 * a * b,where a andb are float
+variables.
+7 a) Check if following grammar is LL(l) by constructing a parse table: (5)
+sa (L)la
+Ll SL'
+L,'- , SI',le
+Note that ',' is a terminal and e is the empty string.
+' \ Ul Explain bootstrapping. (4)
+: PART C
+(. Answer dl questions, each caties 3 marks.
+8 Determine the FIRST and FOLLOW sets for the non-terminals in the following (3)
+t'l grammar:
+s1h4
+A + aAlb
+' 9 Define an operator grammar. Give an example (3)
+l0 Distinguish between S-attributed definitions and L-attributed definitions. (3)
+I I What is type checking? Whar are its two types? (3)
+PART D
+Answer any two full questions, each carries 9 marks.
+l2 Construct the SLR(I) parsing table for the following grammar: (9)
+E. T+ EITt ,- ro
+,, l3 a) Write a syntax directed translation scheme for a simple desk calculator. (3)
+t b) What sequence of moves are made by a bottom up parser on the input 23*5+4 (6)
+| ' using the translations in part (a)?
+l4 a) Consider the following grammar: (6)
+S+ al(T)
+r+ r,,sls
+For the string (a, (a, a)), indicate how a parse tree is constructed by a shift
+reduce parser using a rightmost derivation.
+b) Explain the boftom- up evaluation of S-.attributed definitions. (3)
+Page 2 of 3
+03{m0cs304052002
+PART E
+Aaswer anyfoarfutt quations, each csrrics I0 marks.
+15 a) What is heap allocation stnrtegy? (3)
+' b) What is an activation record? Explain its structure with a figu.e. {j)16 Write quadruples, triples and indirect tuples for the expression (10)
+(a+b)*(b+c)+(a+b+c)
+17- a) Write a syntax directed translation scheme that generates three address code for {7)
+{ foolean expressions.
+(3)b)' Distinguish between static and dynarnic storage allocation.
+; lS .1) Writ'e the algorithm for identi$ing the basic blocks from a sequence of three (5)q
+address code statements.
+'l b) construct the DAG for the foirowing basic brock (5)
+D::B*C
+E:=A*B
+:, B:=B *C
+A::E_D
+19 For the following C statement, write the three-address code. (10)
+X::A-B+C-D+E-F
+Convert tlre three-address code into machine code.
+20 a) How do algebraic raws ierp in optimizing basic brocks? {4)
+b) Write the code generation algorithm. (6)
+' ****
+d
+,,tl
+Page 3 of 3

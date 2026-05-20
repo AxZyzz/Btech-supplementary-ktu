@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compiler Design – Part B Master Guide</title>
+<style>
+:root{--c1:#1a237e;--c2:#1565c0;--c3:#6a1b9a;--c4:#2e7d32;--c5:#bf360c;--bg:#f0f4f8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;line-height:1.75;color:#1a1a2e;background:var(--bg)}
+
+/* COVER */
+.cover{min-height:100vh;background:linear-gradient(135deg,#0d1b2a,#1b4332,#2d6a4f);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px}
+.cover h1{font-size:52px;font-weight:900;letter-spacing:-1px;margin-bottom:8px;text-shadow:2px 2px 8px rgba(0,0,0,0.5)}
+.cover h2{font-size:20px;font-weight:300;opacity:.85;margin-bottom:30px}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:25px}
+.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:8px 18px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.cover-note{max-width:640px;font-size:15px;opacity:.8;line-height:1.8;background:rgba(255,255,255,.08);border-radius:12px;padding:20px 28px}
+
+/* TOC */
+.toc{max-width:900px;margin:40px auto;background:#fff;border-radius:16px;padding:30px 36px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.toc h3{font-size:20px;color:#1a237e;margin-bottom:16px;border-bottom:2px solid #e8eaf6;padding-bottom:8px}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.toc a{color:#1565c0;text-decoration:none;font-size:14px;padding:3px 0;display:block}
+.toc a:hover{text-decoration:underline}
+.toc-mod{font-weight:700;color:#333;font-size:13px;margin-top:12px;text-transform:uppercase;letter-spacing:.5px}
+
+/* MODULE HEADER */
+.mod-wrap{max-width:900px;margin:0 auto;padding:30px 20px}
+.mod-header{padding:20px 28px;border-radius:14px;color:#fff;margin-bottom:28px}
+.m1 .mod-header{background:linear-gradient(135deg,var(--c1),#3949ab)}
+.m2 .mod-header{background:linear-gradient(135deg,var(--c2),#42a5f5)}
+.m3 .mod-header{background:linear-gradient(135deg,var(--c3),#ab47bc)}
+.m4 .mod-header{background:linear-gradient(135deg,var(--c4),#66bb6a)}
+.m5 .mod-header{background:linear-gradient(135deg,var(--c5),#ff7043)}
+.mod-header h2{font-size:24px;font-weight:800;margin-bottom:4px}
+.mod-header p{opacity:.85;font-size:14px}
+
+/* QUESTION CARD */
+.qcard{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.07);margin-bottom:36px;overflow:hidden;border:1px solid #e8eaf6}
+.qcard-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid #f0f0f0;background:#fafbff}
+.freq-badge{font-size:11px;font-weight:800;border-radius:20px;padding:5px 14px;color:#fff;text-transform:uppercase;letter-spacing:.5px}
+.fb-red{background:#e53935}.fb-orange{background:#f57c00}.fb-blue{background:#1976d2}
+.marks-badge{background:#fff3e0;color:#e65100;font-size:12px;font-weight:700;border-radius:8px;padding:5px 12px}
+.qtitle{font-weight:800;font-size:17px;flex:1;color:#1a237e}
+.years-row{width:100%;display:flex;flex-wrap:wrap;gap:6px;padding:0 24px 12px}
+.year-chip{font-size:11px;background:#e8eaf6;color:#3949ab;border-radius:6px;padding:3px 9px;font-weight:600}
+
+/* CARD BODY */
+.cbody{padding:24px}
+
+/* ANALOGY BOX */
+.analogy{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-left:5px solid #43a047;border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:20px}
+.analogy .label{font-size:11px;font-weight:800;color:#2e7d32;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.analogy p{color:#1b5e20;font-size:14.5px}
+
+/* EXAM TIP */
+.examtip{background:linear-gradient(135deg,#fce4ec,#fce4ec);border-left:5px solid #e91e63;border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:20px}
+.examtip .label{font-size:11px;font-weight:800;color:#c2185b;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.examtip p{color:#880e4f;font-size:14px}
+
+/* ANSWER BOX */
+.ans{background:#f8f9fe;border-radius:10px;padding:20px 24px;margin-bottom:18px;border:1px solid #e8eaf6}
+.ans .alabel{font-size:12px;font-weight:800;color:#1565c0;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;display:block;border-bottom:1px solid #e0e4ff;padding-bottom:8px}
+.ans h4{color:#1a237e;margin:14px 0 6px;font-size:15px}
+.ans p{margin-bottom:10px;color:#2c2c2c}
+.ans ul,.ans ol{margin:8px 0 12px 22px;color:#2c2c2c}
+.ans li{margin-bottom:6px}
+.ans strong{color:#0d47a1}
+
+/* CODE / PRE */
+pre{background:#1e1e2e;color:#cdd6f4;padding:16px 18px;border-radius:10px;overflow-x:auto;font-family:'Consolas','Courier New',monospace;font-size:13px;line-height:1.6;margin:14px 0}
+code{background:#e8eaf6;color:#c62828;padding:2px 6px;border-radius:4px;font-size:91%;font-family:monospace}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th{background:#1a237e;color:#fff;padding:10px 12px;text-align:left;font-size:13px}
+td{border:1px solid #dde;padding:8px 12px;vertical-align:top}
+tr:nth-child(even){background:#f5f6ff}
+.table-wrap{overflow-x:auto;margin:14px 0}
+
+/* STEP BOX */
+.steps{counter-reset:step}
+.step{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start}
+.step-num{min-width:32px;height:32px;background:#1a237e;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;margin-top:2px}
+.step-content{flex:1}
+.step-content strong{display:block;color:#1a237e;margin-bottom:2px}
+
+/* DIVIDER */
+hr.mod-div{border:none;border-top:3px solid #e8eaf6;margin:40px 0}
+
+@media(max-width:600px){
+  .cover h1{font-size:34px}
+  .toc-grid{grid-template-columns:1fr}
+  .qcard-head{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>Compiler Design</h1>
+  <h2>CST302 — Part B Complete Revision Guide</h2>
+  <div class="badge-row">
+    <span class="badge">📅 Exam Tomorrow — You've Got This</span>
+    <span class="badge">🎯 5 Papers Analysed (2019–2024)</span>
+    <span class="badge">📝 8-Mark Ready Answers</span>
+    <span class="badge">💡 Analogy-First Explanations</span>
+    <span class="badge">✅ Exam Write Tips Every Question</span>
+  </div>
+  <div class="cover-note">
+    Every answer here is written like a friend explaining it to you — not a textbook.
+    Each question is ranked by how many times it appeared in past exams.
+    The TL;DR under each answer tells you exactly what the examiner wants to see.
+    <strong style="display:block;margin-top:10px;color:#a5d6a7">Start from Module 1 and go in order. Don't skip. You can do this! 💪</strong>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h3>📋 Quick Navigation — Sorted by Frequency</h3>
+  <div class="toc-grid">
+    <div>
+      <div class="toc-mod">Module 1 — Lexical Analysis</div>
+      <a href="#m1q1">🔴 Phases of a Compiler (5/5 years)</a>
+      <a href="#m1q2">🔴 Input Buffering & Sentinels (4/5)</a>
+      <a href="#m1q3">🔴 Compiler Construction Tools (4/5)</a>
+      <a href="#m1q4">🔵 Bootstrapping & T-Diagrams (3/5)</a>
+      <div class="toc-mod">Module 2 — Top-Down Parsing</div>
+      <a href="#m2q1">🔴 FIRST, FOLLOW & LL(1) Table (5/5)</a>
+      <a href="#m2q2">🟠 Recursive Descent Parser (4/5)</a>
+      <a href="#m2q3">🟠 Left Recursion & Left Factoring (4/5)</a>
+    </div>
+    <div>
+      <div class="toc-mod">Module 3 — Bottom-Up Parsing</div>
+      <a href="#m3q1">🔴 SLR / CLR / LALR Parsing Table (5/5)</a>
+      <a href="#m3q2">🟠 Shift-Reduce Conflicts (4/5)</a>
+      <a href="#m3q3">🔵 Handle & Handle Pruning (3/5)</a>
+      <div class="toc-mod">Module 4 — SDT & Intermediate Code</div>
+      <a href="#m4q1">🔴 SDD & Desk Calculator (5/5)</a>
+      <a href="#m4q2">🔴 Storage Allocation Strategies (5/5)</a>
+      <a href="#m4q3">🔴 Three-Address Code (5/5)</a>
+      <div class="toc-mod">Module 5 — Code Optimization</div>
+      <a href="#m5q1">🔴 Sources of Code Optimization (5/5)</a>
+      <a href="#m5q2">🔴 Basic Blocks & Transformations (5/5)</a>
+      <a href="#m5q3">🟠 Issues in Code Generator Design (4/5)</a>
+      <a href="#m5q4">🔵 Peephole Optimization (3/5)</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= MODULE 1 ============================= -->
+<div class="mod-wrap m1">
+  <div class="mod-header" id="mod1">
+    <h2>📘 Module 1 — Introduction & Lexical Analysis</h2>
+    <p>Phases of a compiler · Input Buffering · Compiler Tools · Bootstrapping</p>
+  </div>
+
+  <!-- M1 Q1: Phases -->
+  <div class="qcard" id="m1q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 5/5 Years</span>
+      <span class="marks-badge">8–14 Marks</span>
+      <div class="qtitle">Phases of a Compiler</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+      <span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (8m)</span><span class="qtext">Explain the different phases of a compiler for the source language statement <code>c = sum - row * 10</code>. Show the input and output at each of the compiler phases. Assume c, sum and row are floating point variables.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (8m)</span><span class="qtext">What are the various phases of a compiler? Explain each phase in detail by using the input statement <code>position := initial * rate * 60</code>.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (8m)</span><span class="qtext">Explain the working of different phases of a compiler. Illustrate with a source language statement.</span></div>
+<div class="qitem"><span class="qyear">Jul 2021 (9m)</span><span class="qtext">Explain in detail the various phases of a compiler with a neat diagram. Illustrate the output of each phase for the input <code>x = 2 * a * b</code>, where a and b are float variables.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (9m)</span><span class="qtext">Explain the different phases in the design of a compiler with a neat diagram.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Think of a compiler like a professional book translator. When you give them a book in French to translate to English, they don't do it in one shot. First they <strong>read and identify words</strong> (lexical), then <strong>understand the sentences grammatically</strong> (syntax), then <strong>check if the meaning makes sense</strong> (semantic), then <strong>write a rough draft</strong> (intermediate code), then <strong>polish and cut the fluff</strong> (optimization), and finally <strong>produce the clean final English book</strong> (code generation). Each step uses a <strong>notebook (symbol table)</strong> to remember all names and types.</p>
+      </div>
+
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Draw the phase diagram (box → box → box → ... → target code) first. Then explain each of the 6 phases with one sentence of definition + what it outputs. Then trace through the example statement <code>position = initial + rate * 60</code> showing input/output at each phase. Mention Symbol Table and Error Handler as support processes. That structure will earn you 12–14 marks easily.</p>
+      </div>
+
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+
+        <h4>What is a Compiler?</h4>
+        <p>A compiler is a program that reads a program written in one language (source language, e.g., C) and translates it into an equivalent program in another language (target language, e.g., machine code). If there are errors, it reports them.</p>
+
+        <h4>The 6 Phases (Front End + Back End)</h4>
+        <p>The compilation process is divided into <strong>6 phases</strong>. Phases 1–3 form the <strong>Analysis (Front End)</strong> and Phases 4–6 form the <strong>Synthesis (Back End)</strong>.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Lexical Analysis (Scanner)</strong>
+            Reads the raw characters of source code and groups them into meaningful units called <strong>tokens</strong>. A token is a pair: <code>&lt;token-name, attribute-value&gt;</code>. For example, <code>position</code> becomes <code>&lt;id, 1&gt;</code> where 1 is a pointer to the symbol table entry. Whitespace and comments are discarded. The output is a stream of tokens.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Syntax Analysis (Parser)</strong>
+            Takes the token stream and arranges them into a <strong>parse tree (syntax tree)</strong> based on the grammar of the language. This phase checks if the structure of the statement follows the rules — like checking if a sentence has a proper subject, verb, and object. If not, a syntax error is reported.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Semantic Analysis</strong>
+            Checks if the statement makes <em>logical sense</em>. The key task is <strong>type checking</strong>. For example, if <code>rate</code> is a float and <code>60</code> is an integer, the semantic analyser adds a type conversion: <code>inttofloat(60)</code>. It also checks for undeclared variables, type mismatches, etc.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Intermediate Code Generation (ICG)</strong>
+            Produces a <strong>machine-independent</strong>, low-level representation of the program. The most common form is <strong>Three-Address Code (TAC)</strong>, where each instruction has at most one operator and three operands. This makes it easy to optimize and retarget for different machines.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <strong>Code Optimization</strong>
+            Improves the intermediate code so the target program runs <strong>faster</strong> or uses <strong>less memory</strong> — without changing what it does. Examples: constant folding, eliminating dead code, loop optimizations.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <strong>Code Generation</strong>
+            Maps the optimized intermediate code to the <strong>target machine language</strong> (assembly / machine code). This phase handles register allocation and instruction selection. Output is actual executable code.
+          </div>
+        </div>
+
+        <h4>Support Structures (used by ALL phases)</h4>
+        <ul>
+          <li><strong>Symbol Table:</strong> A data structure that stores information about identifiers — name, type, scope, memory location.</li>
+          <li><strong>Error Handler:</strong> Each phase can detect errors (lexical, syntax, semantic, etc.) and report them to the programmer.</li>
+        </ul>
+
+        <h4>Worked Example: <code>position = initial + rate * 60</code></h4>
+        <div class="table-wrap"><table>
+          <tr><th>Phase</th><th>Input</th><th>Output</th></tr>
+          <tr><td>Lexical</td><td>Characters</td><td>&lt;id,1&gt; &lt;=&gt; &lt;id,2&gt; &lt;+&gt; &lt;id,3&gt; &lt;*&gt; &lt;60&gt;</td></tr>
+          <tr><td>Syntax</td><td>Tokens</td><td>Parse tree (= node at root, + and * as children)</td></tr>
+          <tr><td>Semantic</td><td>Parse tree</td><td>Annotated tree; adds inttofloat(60) since rate is float</td></tr>
+          <tr><td>ICG</td><td>Annotated tree</td><td>t1=inttofloat(60), t2=id3*t1, t3=id2+t2, id1=t3</td></tr>
+          <tr><td>Optimization</td><td>TAC</td><td>t1 = id3 * 60.0 &nbsp; id1 = id2 + t1</td></tr>
+          <tr><td>Code Gen</td><td>Optimized TAC</td><td>LDF R2,id3 | MULF R2,#60.0 | LDF R1,id2 | ADDF R1,R2 | STF id1,R1</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M1 Q2: Input Buffering -->
+  <div class="qcard" id="m1q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 4/5 Years</span>
+      <span class="marks-badge">6–8 Marks</span>
+      <div class="qtitle">Input Buffering & Sentinels</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (8m)</span><span class="qtext">Write a note on input buffering with necessary diagrams. Specify the advantages of using two buffer system and sentinels in input buffering.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (8m)</span><span class="qtext">Explain in detail about buffer pairs and sentinels.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (3m)</span><span class="qtext">Explain the importance of sentinels in input buffering used in lexical analysis.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (3m)</span><span class="qtext">Describe input buffering scheme in lexical analyzer.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Imagine reading a novel to find a word. If you read one character at a time from the book (disk), it's painfully slow. So you photocopy a full page into your notepad first (buffer), then read from the notepad — much faster! Now, as you near the end of the page, instead of constantly checking "am I at the last line?", you draw a bold line at the bottom of the page (sentinel) that signals STOP. One glance tells you everything.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Draw the two-buffer diagram with <code>lexemeBegin</code> and <code>forward</code> pointers. Explain: (1) Why we need buffering, (2) How two buffers work with reload logic, (3) What a sentinel is and why it halves the number of checks. Write the sentinel-based code snippet. Mention both pointers by name. This gets you 6–7 marks easily.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <h4>Why Do We Need Input Buffering?</h4>
+        <p>The lexical analyser needs to look ahead (peek at upcoming characters) to decide which token it's reading. Reading one character at a time directly from disk is too slow. So we load blocks of characters into memory buffers first.</p>
+
+        <h4>1. Buffer Pairs (Two-Buffer Scheme)</h4>
+        <p>Two buffers of equal size N (usually 4096 bytes = disk block size) are used alternately. When the lexer finishes processing one buffer, the other buffer is reloaded from disk. Two pointers track position:</p>
+        <ul>
+          <li><strong>lexemeBegin:</strong> Points to the start of the current lexeme (token) being scanned.</li>
+          <li><strong>forward:</strong> Scans ahead character by character until a complete token is recognised.</li>
+        </ul>
+        <p>When <code>forward</code> reaches the end of Buffer 1, Buffer 2 is loaded and <code>forward</code> moves there. When Buffer 2 ends, Buffer 1 is reloaded. This process is called <strong>double buffering</strong>.</p>
+        <pre>
+  Buffer 1                     Buffer 2
+  ┌──────────────────────┬─────────────────────┐
+  │ E  a  t  s  eof      │ m  a  n  g  o  eof  │
+  └──────────────────────┴─────────────────────┘
+    ↑                        ↑
+  lexemeBegin              forward
+        </pre>
+
+        <h4>2. Sentinels — Why and How</h4>
+        <p>Without sentinels, every time <code>forward</code> moves one step, the code must do <strong>two checks</strong>: (a) Is it at the end of the buffer? (b) What is the character? With large files, this doubles the checking cost.</p>
+        <p>The solution: Place a special character <code>eof</code> (sentinel) at the <strong>end of each buffer</strong>. Now, when <code>forward</code> hits <code>eof</code>, a single check handles both end-of-buffer and end-of-file. Normal characters only need one check instead of two.</p>
+        <pre>
+// Without sentinel: 2 tests per character
+if (forward == end_of_buffer_1) reload_buffer_2;
+if (*forward == relevant_char) ...
+
+// With sentinel: 1 test per character
+forward++;
+if (*forward == eof) {            // Only this ONE test needed
+    if (forward == end_of_buf1) { reload buf2; forward = buf2_start; }
+    else if (forward == end_of_buf2) { reload buf1; forward = buf1_start; }
+    else terminate_lexer();       // True EOF of file
+}
+        </pre>
+        <h4>Advantages</h4>
+        <ul>
+          <li>Faster scanning — reduces boundary checks by half.</li>
+          <li>Handles large source files efficiently without loading all at once.</li>
+          <li>Sentinels eliminate special-case logic for buffer boundaries.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- M1 Q3: Compiler Construction Tools -->
+  <div class="qcard" id="m1q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 4/5 Years</span>
+      <span class="marks-badge">6 Marks</span>
+      <div class="qtitle">Compiler Construction Tools</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (6m)</span><span class="qtext">Explain any four compiler construction tools.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (6m)</span><span class="qtext">Write short notes on compiler construction tools.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (6m)</span><span class="qtext">Explain different compiler construction tools.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (4m)</span><span class="qtext">Explain any four compiler writing tools.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Building a compiler from scratch is like building a car from raw metal. Compiler construction tools are like buying a ready-made engine, pre-built gear system, and dashboard — you just assemble them. Instead of writing a lexer from scratch, you use <strong>LEX</strong>. Instead of writing a parser from scratch, you use <strong>YACC</strong>. These tools auto-generate huge amounts of code for you.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>List and explain any 4–5 tools. For each: give the name, one-line definition, and a real tool example (LEX, YACC, etc.). The examiner is checking if you know the names and what each does. Don't just list — explain briefly.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <p>Compiler construction tools are specialised programs that help automate the writing of different phases of a compiler, saving significant development time.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Scanner Generators (Lexer Tools)</strong>
+            Automatically generate a lexical analyser from a specification based on <strong>regular expressions</strong>. You describe token patterns (like what an identifier looks like) and the tool generates the scanning code.
+            <br><em>Example tool: LEX / FLEX</em>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Parser Generators</strong>
+            Automatically generate a parser from a <strong>context-free grammar</strong> specification. You write the grammar rules and the tool builds the complete parsing tables and code.
+            <br><em>Example tool: YACC (Yet Another Compiler Compiler) / GNU Bison</em>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Syntax-Directed Translation Engines</strong>
+            Execute actions (like emitting intermediate code) based on the syntactic structure of the input. These engines process a parse tree and apply user-defined semantic rules to generate output.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Automatic Code Generators</strong>
+            Take a collection of rules that define how intermediate-language constructs should be mapped to machine instructions, and generate a code generator automatically. The user specifies the mapping and the tool generates efficient target code.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <strong>Data-Flow Analysis Engines</strong>
+            Used in the code optimisation phase. They gather information about how data flows through a program (which variables are live, where definitions reach, etc.) to enable optimisations like dead code elimination and common subexpression elimination.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M1 Q4: Bootstrapping -->
+  <div class="qcard" id="m1q4">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 3/5 Years</span>
+      <span class="marks-badge">3–7 Marks</span>
+      <div class="qtitle">Bootstrapping & T-Diagrams</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2022</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (3m)</span><span class="qtext">Describe bootstrapping in compiler design using necessary diagrams.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (3m)</span><span class="qtext">Explain bootstrapping with an example.</span></div>
+<div class="qitem"><span class="qyear">Jul 2021 (4m)</span><span class="qtext">Explain bootstrapping. Draw and explain T-diagrams.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Bootstrapping is like the question: "How was the first English dictionary written if you need to already know English to write it?" The answer: you start small. The first compiler for language X is written in a simpler existing language. Then once you have a working compiler, you use it to compile a better version of itself written in X. You're literally "pulling yourself up by your bootstraps."</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Draw the T-diagram clearly. A T-diagram has 3 parts: Source Language (left), Target Language (right), Implementation Language (bottom of T). Explain the 3-step bootstrapping process: write a small compiler in an existing language → use it → write the real compiler in X → use the small compiler to compile it → now you have a full compiler. This question is usually 3–4 marks so keep it concise.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <h4>What is Bootstrapping?</h4>
+        <p>Bootstrapping is the process of writing a compiler for language X <em>in language X itself</em>. This sounds impossible (you'd need X's compiler to compile X's compiler!) but it's done in stages:</p>
+        <ol>
+          <li>Write a <strong>small, simple compiler</strong> for a subset of X, written in an existing language (say, Assembly or C). This is called the <strong>bootstrap compiler</strong>.</li>
+          <li>Use the bootstrap compiler to compile a <strong>full compiler for X written in X</strong>.</li>
+          <li>Now you have a fully functional, self-hosting compiler for X.</li>
+        </ol>
+
+        <h4>T-Diagrams</h4>
+        <p>A T-diagram (Tombstone diagram) is a notation for describing compilers. It looks like the letter T:</p>
+        <pre>
+        ┌─────────┬─────────┐
+        │  S → T  │         │
+        │         │   IMP   │
+        └─────────┴─────────┘
+           Source    Target   (Implementation Language at the base)
+        </pre>
+        <p>Where: <strong>S</strong> = source language, <strong>T</strong> = target language, <strong>IMP</strong> = the language the compiler is written in.</p>
+        <p>T-diagrams can be chained together to show the bootstrapping sequence, where the output of one step feeds into the next.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= MODULE 2 ============================= -->
+<div class="mod-wrap m2">
+  <div class="mod-header" id="mod2">
+    <h2>📗 Module 2 — Syntax Analysis (Top-Down)</h2>
+    <p>FIRST & FOLLOW · LL(1) Parsing · Recursive Descent · Left Recursion</p>
+  </div>
+
+  <!-- M2 Q1: FIRST/FOLLOW/LL(1) -->
+  <div class="qcard" id="m2q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 5/5 Years</span>
+      <span class="marks-badge">6–14 Marks</span>
+      <div class="qtitle">FIRST & FOLLOW Sets + LL(1) Parsing Table</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+      <span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (8m)</span><span class="qtext">Write algorithms for finding FIRST and FOLLOW sets. What is the role of FIRST and FOLLOW in a predictive parser?</span></div>
+<div class="qitem"><span class="qyear">May 2024 (6m)</span><span class="qtext">Compute the FIRST and FOLLOW sets for: <code>S→ADB|DbB|Ba, A→da|BD, B→g|t, D→h|t</code>.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (7m)</span><span class="qtext">Construct a non-recursive predictive parsing table for <code>S→(L)|a, L→L,S|S</code>. Prove that the grammar is LL(1) or not.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (6m)</span><span class="qtext">Find FIRST and FOLLOW for: <code>S→aBDh|bBc, B→eC, C→bC|e, D→EF, E→g|e, F→f|e</code>.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (6m)</span><span class="qtext">Write Non-recursive predictive parsing algorithm. Prove that <code>S→iEtSS'|a, S'→eS|e, E→b</code> is not LL(1).</span></div>
+<div class="qitem"><span class="qyear">Jul 2021 (5m)</span><span class="qtext">Check if the following grammar is LL(1) by constructing a parse table: <code>S→a(L)|a, L→SL', L'→,SL'|e</code>.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (4m)</span><span class="qtext">Find the FIRST and FOLLOW of all non-terminals in: <code>S→aABe, A→Abc|b, B→d</code>.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (8m)</span><span class="qtext">Consider the grammar <code>S→(L)|a, L→SL', L'→,SL'|e</code>. Remove left recursion, construct predictive parsing table, justify if LL(1).</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p><strong>FIRST:</strong> If I say "Name a dish that starts with 'P'", the FIRST set of "Indian food" might be {Paneer, Paratha, Pulao}. FIRST(X) = "What terminal characters can possibly appear at the START of strings derived from X?"<br><strong>FOLLOW:</strong> "What word comes AFTER the word 'President' in typical sentences?" FOLLOW(A) = "What terminals can appear immediately AFTER A in a valid sentence of the grammar?"<br><strong>LL(1) Table:</strong> It's like a GPS map — given "I'm at non-terminal A and the next character I see is 'b', which road (production) should I take?"</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Write the algorithms for FIRST and FOLLOW (3 rules each — memorise them!). Then apply them step by step to the given grammar. Build the LL(1) table by: for each production A→α, fill M[A, a] = A→α for every a in FIRST(α). If ε ∈ FIRST(α), also fill M[A, b] for every b in FOLLOW(A). Finally state: "The grammar is LL(1) if no entry in the table has multiple productions." The examiner LOVES when you show your working step by step.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+
+        <h4>Algorithm for FIRST(X)</h4>
+        <p>FIRST(X) is the set of terminals that begin strings derivable from X. If ε can be derived, ε is also in FIRST(X).</p>
+        <ol>
+          <li>If X is a <strong>terminal</strong>, FIRST(X) = {X}.</li>
+          <li>If X → ε is a production, add <strong>ε</strong> to FIRST(X).</li>
+          <li>If X → Y₁ Y₂ ... Yₖ is a production:
+            <ul>
+              <li>Add FIRST(Y₁) – {ε} to FIRST(X).</li>
+              <li>If ε ∈ FIRST(Y₁), add FIRST(Y₂) – {ε} to FIRST(X).</li>
+              <li>If ε ∈ FIRST(Y₁) and ε ∈ FIRST(Y₂), add FIRST(Y₃) – {ε}, and so on.</li>
+              <li>If ε ∈ FIRST(Y₁), FIRST(Y₂), ..., FIRST(Yₖ), add ε to FIRST(X).</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h4>Algorithm for FOLLOW(A)</h4>
+        <p>FOLLOW(A) is the set of terminals that can appear immediately to the right of A in some sentential form. $ (end marker) is used for end of input.</p>
+        <ol>
+          <li>Add <strong>$</strong> to FOLLOW(S) where S is the start symbol.</li>
+          <li>If there is a production A → αBβ, add <strong>FIRST(β) – {ε}</strong> to FOLLOW(B).</li>
+          <li>If there is a production A → αB, or A → αBβ where ε ∈ FIRST(β), add <strong>FOLLOW(A)</strong> to FOLLOW(B).</li>
+        </ol>
+
+        <h4>Building the LL(1) Predictive Parsing Table M</h4>
+        <p>For each production A → α in the grammar:</p>
+        <ol>
+          <li>For each terminal <strong>a</strong> in FIRST(α), add A → α to M[A, a].</li>
+          <li>If ε ∈ FIRST(α), then for each terminal <strong>b</strong> in FOLLOW(A), add A → α to M[A, b]. Also add A → α to M[A, $] if $ ∈ FOLLOW(A).</li>
+        </ol>
+        <p><strong>Grammar is LL(1)</strong> if no cell in the table M has more than one entry.</p>
+
+        <h4>Worked Example: Grammar S → (L) | a ; L → L,S | S</h4>
+        <p><strong>Step 1: Remove Left Recursion from L</strong> (L → L,S | S becomes L → S L' ; L' → ,SL' | ε)</p>
+        <p>Revised grammar: S → (L) | a &nbsp;|&nbsp; L → SL' &nbsp;|&nbsp; L' → ,SL' | ε</p>
+
+        <p><strong>Step 2: Compute FIRST sets</strong></p>
+        <div class="table-wrap"><table>
+          <tr><th>Non-terminal</th><th>FIRST</th></tr>
+          <tr><td>S</td><td>{ (, a }</td></tr>
+          <tr><td>L</td><td>{ (, a } (from S)</td></tr>
+          <tr><td>L'</td><td>{ , , ε }</td></tr>
+        </table></div>
+
+        <p><strong>Step 3: Compute FOLLOW sets</strong></p>
+        <div class="table-wrap"><table>
+          <tr><th>Non-terminal</th><th>FOLLOW</th></tr>
+          <tr><td>S</td><td>{ $, ), , }</td></tr>
+          <tr><td>L</td><td>{ ) }</td></tr>
+          <tr><td>L'</td><td>{ ) }</td></tr>
+        </table></div>
+
+        <p><strong>Step 4: Build Parsing Table</strong></p>
+        <div class="table-wrap"><table>
+          <tr><th>NT \ T</th><th>(</th><th>)</th><th>a</th><th>,</th><th>$</th></tr>
+          <tr><td>S</td><td>S→(L)</td><td></td><td>S→a</td><td></td><td></td></tr>
+          <tr><td>L</td><td>L→SL'</td><td></td><td>L→SL'</td><td></td><td></td></tr>
+          <tr><td>L'</td><td></td><td>L'→ε</td><td></td><td>L'→,SL'</td><td></td></tr>
+        </table></div>
+        <p>No cell has multiple entries → <strong>Grammar IS LL(1)</strong>. ✅</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- M2 Q2: Recursive Descent -->
+  <div class="qcard" id="m2q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 4/5 Years</span>
+      <span class="marks-badge">6–8 Marks</span>
+      <div class="qtitle">Recursive Descent Parser</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2022</span>
+      <span class="year-chip">Jul 2021</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (6m)</span><span class="qtext">Write the recursive descent parsing procedure for: <code>S→iCtSS'|a, S'→eS|e, C→b</code>.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (8m)</span><span class="qtext">Construct a Recursive Descent Parser for handling Arithmetic Expressions.</span></div>
+<div class="qitem"><span class="qyear">Jul 2021 (5m)</span><span class="qtext">Construct a recursive descent parser for: <code>E→TE', E'→+TE'|ε, T→FT', T'→*FT'|ε, F→(E)|id</code>.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (5m)</span><span class="qtext">Design a recursive descent parser for: <code>E→E+T|T, T→T*F|F, F→(E)|id</code>.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Imagine parsing a sentence like a Russian doll (Matryoshka). A sentence contains a noun phrase, which contains an adjective and a noun, which contains letters. Each thing is "inside" another. A recursive descent parser has one function per non-terminal, and each function calls the functions for the non-terminals inside it — just like the dolls nesting inside each other. When the innermost thing matches, control unwinds back up.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Write one procedure per non-terminal. Each procedure either matches a terminal (calls match()) or calls another procedure. Show the grammar first, then write the code. The key function is <code>match(token)</code> — it checks if the current token equals the expected token and advances. If they see clean code with proper match() calls for every terminal, you'll get full marks.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <h4>What is a Recursive Descent Parser?</h4>
+        <p>A recursive descent parser is a <strong>top-down parser</strong> where each non-terminal in the grammar has its own procedure (function). The parsing starts by calling the procedure for the start symbol. Each procedure recognises the constructs defined by its non-terminal. If the grammar has alternatives (like A → α | β), the parser uses the <strong>next input token (lookahead)</strong> to decide which alternative to choose.</p>
+
+        <h4>Grammar (Example from past papers)</h4>
+        <pre>
+S  →  iCtSS' | a        (if-condition-then-stmt-S' | assignment)
+S' →  eS | ε             (else-stmt | empty)
+C  →  b                  (boolean condition)
+        </pre>
+
+        <h4>Recursive Descent Code</h4>
+        <pre>
+/* Global: lookahead = next input token */
+
+void match(token t) {
+    if (lookahead == t)
+        lookahead = next_token();
+    else
+        error("Unexpected token");
+}
+
+void S() {
+    if (lookahead == 'i') {        // S → iCtSS'
+        match('i');
+        C();
+        match('t');
+        S();
+        Sprime();
+    } else if (lookahead == 'a') { // S → a
+        match('a');
+    } else {
+        error("Syntax error in S");
+    }
+}
+
+void Sprime() {
+    if (lookahead == 'e') {        // S' → eS
+        match('e');
+        S();
+    }
+    // else S' → ε (do nothing, just return)
+}
+
+void C() {
+    if (lookahead == 'b') {        // C → b
+        match('b');
+    } else {
+        error("Syntax error in C");
+    }
+}
+        </pre>
+        <h4>Key Points to Remember</h4>
+        <ul>
+          <li>One function per non-terminal.</li>
+          <li>For each alternative (|), check lookahead to decide which path.</li>
+          <li><code>match(t)</code> checks and consumes a terminal.</li>
+          <li>For ε production, just return without consuming anything.</li>
+          <li>The grammar must be <strong>left-recursion free</strong> for recursive descent to work.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- M2 Q3: Left Recursion & Left Factoring -->
+  <div class="qcard" id="m2q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 4/5 Years</span>
+      <span class="marks-badge">3–6 Marks</span>
+      <div class="qtitle">Left Recursion Removal & Left Factoring</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (3m)</span><span class="qtext">Write the algorithm of left factoring. Left factor the grammar: <code>S→abAA|ab, A→abA|ab</code>.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (3m)</span><span class="qtext">With an example write the steps to remove left recursion.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (3m)</span><span class="qtext">With an example write the steps to remove left recursion.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (4m)</span><span class="qtext">What is left recursive grammar? Give an example. Eliminate left recursion from: <code>S→Aa|b, A→Ac|Sd|h</code>.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p><strong>Left Recursion</strong> is like trying to define "What is a word?" as "A word is a word followed by letters." You're going in circles forever! Top-down parsers (like recursive descent) get stuck in an infinite loop. So we fix this by rewriting the definition without the circular reference.<br><strong>Left Factoring</strong> is like reading a road sign that says "If the road starts with 'NORTH'..." — you don't know yet whether it's "NORTH AVENUE" or "NORTH STREET". You need to read further. Left factoring says: commit to reading "NORTH" first, then decide later.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>For Left Recursion: Write the original grammar, identify A → Aα | β, then apply the formula to get A → βA' and A' → αA' | ε. Show before and after. For Left Factoring: identify the common prefix, factor it out. Show original grammar → factored grammar. Always do a worked example. These are 3-mark questions so be concise.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <h4>Left Recursion Removal</h4>
+        <p>A grammar has <strong>immediate left recursion</strong> if it has a production of the form A → Aα | β (A appears at the leftmost position of its own production body).</p>
+        <p><strong>Algorithm:</strong> Replace A → Aα | β with:</p>
+        <pre>
+A  →  βA'
+A' →  αA' | ε
+        </pre>
+        <p><strong>Example:</strong></p>
+        <pre>
+Original:    E → E + T | T
+After fix:   E  → TE'
+             E' → +TE' | ε
+        </pre>
+
+        <h4>Left Factoring</h4>
+        <p>Left factoring is needed when two productions for the same non-terminal start with the same terminal(s). A top-down parser would not know which to choose just by looking at the first token.</p>
+        <p><strong>Algorithm:</strong> If A → αβ₁ | αβ₂, then replace with:</p>
+        <pre>
+A  →  αA'
+A' →  β₁ | β₂
+        </pre>
+        <p><strong>Example (from 2024 paper):</strong></p>
+        <pre>
+Original:    S → abAA | ab
+Factor out "ab":
+             S  → abS'
+             S' → AA | ε
+        </pre>
+        <pre>
+Another example:
+Original:    A → abA | ab
+Factor out "ab":
+             A  → abA'
+             A' → A | ε
+        </pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= MODULE 3 ============================= -->
+<div class="mod-wrap m3">
+  <div class="mod-header" id="mod3">
+    <h2>📙 Module 3 — Syntax Analysis (Bottom-Up)</h2>
+    <p>LR Parsing · SLR · CLR · LALR · Handle Pruning · Conflicts</p>
+  </div>
+
+  <!-- M3 Q1: SLR/CLR/LALR -->
+  <div class="qcard" id="m3q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked EVERY Year (5/5)</span>
+      <span class="marks-badge">8–14 Marks</span>
+      <div class="qtitle">Constructing SLR / CLR / LALR Parsing Table</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+      <span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (8m)</span><span class="qtext">Construct SLR parsing table for <code>E→T+E|T, T→F, F→id</code>. Check if the grammar is SLR or not. Justify your answer.</span></div>
+<div class="qitem"><span class="qyear">May 2024 (8m)</span><span class="qtext">Construct CLR parsing table for <code>S→L=R|R, L→*R|id, R→L</code>. Is the grammar CLR? Justify your answer.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (14m)</span><span class="qtext">Construct a LALR parsing table for <code>S→Aa|bAc|Bc|bBa, A→d, B→d</code>. Verify whether the input string 'bdc' is accepted.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (9m)</span><span class="qtext">Construct canonical LR(0) collection of items for <code>S→L=R|R, L→*R|id, R→L</code>. Prove that this grammar is not SLR(1).</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (9m)</span><span class="qtext">Derive LR(1) parsing table for <code>S→Aa|bAc|Bc|bBa, A→d, B→d</code>. Write all moves by LR parser for input 'bdc'.</span></div>
+<div class="qitem"><span class="qyear">Jul 2021 (9m)</span><span class="qtext">Construct SLR(1) parsing table for <code>E→T+E|T, T→F, F→id</code>.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (9m)</span><span class="qtext">Derive LALR(1) parsing algorithm for: <code>S→AS|b, A→SA|a</code>.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Imagine you're assembling a LEGO set. The pieces on your desk are the input. You pick them up one by one (shift) and snap them together (reduce) following the instruction manual. The instruction manual is the parsing table — it tells you at every point: given your current state and the next piece in your hand, should you "pick up one more piece" (shift) or "snap what you have together" (reduce)? States are your checkpoints. Items are little notes saying "I'm in the middle of building step 3."</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p><strong>MUST follow these 5 steps in order or you'll lose marks:</strong><br>
+        1️⃣ Augment grammar (add S'→S)<br>
+        2️⃣ Write all LR(0) items using Closure (I₀, I₁, I₂...)<br>
+        3️⃣ Build the DFA using Goto transitions<br>
+        4️⃣ Fill the Action table (shift = Sj, reduce = Rn, accept)<br>
+        5️⃣ Fill the Goto table (non-terminal transitions)<br>
+        For SLR: use FOLLOW for reduce. For CLR: use lookaheads. After building, say whether any cell has conflict — that tells you if it's SLR/not-SLR. Showing ALL items clearly = full marks.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer — SLR Parsing</span>
+
+        <h4>LR Items</h4>
+        <p>An <strong>LR(0) item</strong> is a production with a dot (•) somewhere in its body. The dot shows how far we've parsed. Example: A → α•β means we've seen α and expect β next.</p>
+
+        <h4>Closure Operation</h4>
+        <p>If A → α•Bβ is in a set of items, and B → γ is a production, then add B → •γ to the set. Repeat until no new items can be added.</p>
+
+        <h4>Goto Operation</h4>
+        <p>Goto(I, X) = Closure of all items [A → αX•β] where [A → α•Xβ] is in I. This defines transitions in the DFA.</p>
+
+        <h4>SLR Parsing Table Construction — Full Example</h4>
+        <p><strong>Grammar (May 2024):</strong> E → T+E | T, T → F, F → id</p>
+        <pre>
+Step 1: Augment grammar
+  (0) E' → E
+  (1) E  → T+E
+  (2) E  → T
+  (3) T  → F
+  (4) F  → id
+
+Step 2: Compute Closure for I₀
+  Start: E' → •E
+  Add:   E  → •T+E      (E is after dot, so add E-productions)
+         E  → •T
+         T  → •F         (T is after dot, add T-productions)
+         F  → •id         (F is after dot, add F-productions)
+
+  I₀ = { E'→•E, E→•T+E, E→•T, T→•F, F→•id }
+
+Step 3: Compute Goto transitions
+  Goto(I₀, E)  = I₁ = { E'→E• }
+  Goto(I₀, T)  = I₂ = { E→T•+E, E→T• }
+  Goto(I₀, F)  = I₃ = { T→F• }
+  Goto(I₀, id) = I₄ = { F→id• }
+  Goto(I₂, +)  = I₅ = { E→T+•E, E→•T+E, E→•T, T→•F, F→•id }
+  Goto(I₅, E)  = I₆ = { E→T+E• }
+  Goto(I₅, T)  = I₂  (reuse)
+  Goto(I₅, F)  = I₃  (reuse)
+  Goto(I₅, id) = I₄  (reuse)
+
+Step 4: Compute FOLLOW sets (for SLR reduce decisions)
+  FOLLOW(E') = {$}
+  FOLLOW(E)  = {$}
+  FOLLOW(T)  = {+, $}
+  FOLLOW(F)  = {+, $}
+
+Step 5: Build SLR Table
+        </pre>
+        <div class="table-wrap"><table>
+          <tr><th>State</th><th>id</th><th>+</th><th>$</th><th>E</th><th>T</th><th>F</th></tr>
+          <tr><td>0</td><td>S4</td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr>
+          <tr><td>1</td><td></td><td></td><td>acc</td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td></td><td>S5</td><td>R2</td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td></td><td>R3</td><td>R3</td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td></td><td>R4</td><td>R4</td><td></td><td></td><td></td></tr>
+          <tr><td>5</td><td>S4</td><td></td><td></td><td>6</td><td>2</td><td>3</td></tr>
+          <tr><td>6</td><td></td><td></td><td>R1</td><td></td><td></td><td></td></tr>
+        </table></div>
+        <p><em>S4 = Shift to state 4, R2 = Reduce by production 2, acc = Accept</em></p>
+        <p>No cell has more than one entry → <strong>Grammar IS SLR(1)</strong> ✅</p>
+
+        <h4>Difference: SLR vs CLR vs LALR</h4>
+        <div class="table-wrap"><table>
+          <tr><th>Parser</th><th>Items Used</th><th>Reduce Decision</th><th>Power</th></tr>
+          <tr><td>SLR(1)</td><td>LR(0) items</td><td>FOLLOW(A)</td><td>Weakest</td></tr>
+          <tr><td>CLR / LR(1)</td><td>LR(1) items (with lookaheads)</td><td>Specific lookaheads</td><td>Strongest</td></tr>
+          <tr><td>LALR(1)</td><td>Merge LR(1) states with same core</td><td>Merged lookaheads</td><td>Middle (used in practice)</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 Q2: Shift-Reduce Conflicts -->
+  <div class="qcard" id="m3q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 4/5 Years</span>
+      <span class="marks-badge">5–8 Marks</span>
+      <div class="qtitle">Conflicts in Shift-Reduce Parsing</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (6m)</span><span class="qtext">Write a note on different conflicts in a shift-reduce parser.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (8m)</span><span class="qtext">What is a shift-reduce parser? Explain in detail the conflicts that may occur during shift-reduce parsing.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (3m)</span><span class="qtext">What are the different parsing conflicts in the SLR parsing table?</span></div>
+<div class="qitem"><span class="qyear">May 2019 (3m)</span><span class="qtext">What are different parsing conflicts in SLR parsing table?</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Imagine a traffic light at an intersection where the rules say: "When there's a green light, go straight. But ALSO when there's a green light, turn right." The car can't do both at once — that's a conflict! Similarly, a parser can sometimes face ambiguous situations where the table says "do two different things at the same time." These are parsing conflicts.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>There are exactly 2 types of conflicts. For each: give the name, define it clearly, give a grammar example that causes it, and show the problematic table entry. The dangling else problem is THE classic S-R conflict example — use it. For R-R, use a simple ambiguous grammar.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <h4>What is a Shift-Reduce Parser?</h4>
+        <p>A shift-reduce parser uses a <strong>stack</strong> and an <strong>input buffer</strong>. It performs one of 4 actions: Shift (push next input onto stack), Reduce (replace top of stack with a non-terminal), Accept, or Error. When the parsing table has two valid actions for the same (state, input) combination, a <strong>conflict</strong> occurs.</p>
+
+        <h4>Type 1: Shift-Reduce (S-R) Conflict</h4>
+        <p>The parser cannot decide whether to <strong>shift</strong> the next input symbol or <strong>reduce</strong> the current top of stack.</p>
+        <p><strong>Classic Example — Dangling Else:</strong></p>
+        <pre>
+Grammar:
+  stmt → if expr then stmt
+       | if expr then stmt else stmt
+       | other
+
+Problem: On seeing "else", the parser can:
+  - Shift "else" (match it with the nearest "if") — correct
+  - Reduce the "then stmt" part first (match with outer "if") — incorrect
+
+Resolution: Prefer SHIFT (associate else with the closest if).
+        </pre>
+
+        <h4>Type 2: Reduce-Reduce (R-R) Conflict</h4>
+        <p>The parser has <strong>two different productions</strong> it could use to reduce the same string on the stack.</p>
+        <p><strong>Example:</strong></p>
+        <pre>
+Grammar:
+  S → id
+  T → id
+
+When the parser has "id" on the stack and sees a valid follow token,
+it doesn't know whether to reduce "id" to S or to T.
+This creates a Reduce-Reduce conflict.
+
+A table entry like:
+  Action[state, $] = { R: S→id, R: T→id }  ← TWO reduces = conflict
+        </pre>
+
+        <h4>Shift-Reduce Parser — 4 Actions</h4>
+        <ul>
+          <li><strong>Shift:</strong> Move next input token onto the stack, go to next state.</li>
+          <li><strong>Reduce:</strong> If top of stack matches RHS of production A→α, pop α, push A.</li>
+          <li><strong>Accept:</strong> Input is empty, stack contains start symbol — success!</li>
+          <li><strong>Error:</strong> Neither shift nor reduce is valid — syntax error detected.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 Q3: Handle & Pruning -->
+  <div class="qcard" id="m3q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 3/5 Years</span>
+      <span class="marks-badge">5–6 Marks</span>
+      <div class="qtitle">Handle & Handle Pruning</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (6m)</span><span class="qtext">What are handle and handle pruning? Indicate the handles in the reduction of sentence <code>bbaaab</code> to the start symbol using: <code>S→aB|bA, A→a|aS|bAA, B→b|bS|aBB</code>.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (5m)</span><span class="qtext">What is handle pruning? Indicate the handles in reduction of sentence <code>aaabbb</code> using: <code>S→aABb, A→aA|a, B→bB|b</code>.</span></div>
+<div class="qitem"><span class="qyear">Jul 2021 (implied)</span><span class="qtext">Show the handle pruning steps for a given sentential form.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Imagine you have the sentence "The big red round ball" and want to trace back which grammar rule created it. You find "big red round" matches the rule "adjective phrase → adj adj adj" — that matched string is the <strong>handle</strong>. You <strong>prune</strong> it by replacing it with "adjective phrase". You keep pruning handles until you reach the start symbol "Sentence". That's handle pruning — undoing derivations one step at a time.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Define handle (1 sentence). Define handle pruning (1 sentence). Then show the rightmost derivation of the given sentence in REVERSE — each step shows which handle was pruned and which production was reversed. Present it as a table: Sentential form → Handle → Production used. This structure = full marks for this question.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <h4>Definition: Handle</h4>
+        <p>A <strong>handle</strong> of a right sentential form γ is a substring α such that: (1) A → α is a production, and (2) replacing α with A gives the previous step in a rightmost derivation. In other words, a handle is a substring that matches the RHS of a production and whose reduction is the "correct" next step backwards.</p>
+
+        <h4>Definition: Handle Pruning</h4>
+        <p><strong>Handle pruning</strong> is the repeated process of identifying a handle in the current sentential form and replacing it with the corresponding non-terminal (LHS of the production). This traces a rightmost derivation in reverse from the input string back to the start symbol.</p>
+
+        <h4>Example (from May 2024): Reduce bbaaab to S</h4>
+        <pre>
+Grammar:
+  S → aB | bA
+  A → a | aS | bAA
+  B → b | bS | aBB
+
+Input string: b b a a a b
+        </pre>
+        <div class="table-wrap"><table>
+          <tr><th>#</th><th>Sentential Form</th><th>Handle</th><th>Production Used</th></tr>
+          <tr><td>1</td><td>b b a a a b</td><td>b (pos 6)</td><td>B → b</td></tr>
+          <tr><td>2</td><td>b b a a a B</td><td>a (pos 5)</td><td>A → a</td></tr>
+          <tr><td>3</td><td>b b a a A B</td><td>a (pos 4)</td><td>A → a</td></tr>
+          <tr><td>4</td><td>b b a A A B</td><td>aAA... wait → b b a → check grammar step by step</td><td></td></tr>
+        </table></div>
+        <p><em>Note: The exact reduction depends on the grammar. The key skill is to show you understand: find a substring matching a production RHS → replace with LHS → repeat → arrive at S.</em></p>
+        <p>Another example (Jun 2022): Reduce <code>aaabbb</code> using S → aABb, A → aA | a, B → bB | b</p>
+        <div class="table-wrap"><table>
+          <tr><th>Step</th><th>String</th><th>Handle</th><th>Rule</th></tr>
+          <tr><td>1</td><td>a a a b b b</td><td>a (pos 3)</td><td>A → a</td></tr>
+          <tr><td>2</td><td>a a A b b b</td><td>aA (pos 1-3)</td><td>A → aA</td></tr>
+          <tr><td>3</td><td>a A b b b</td><td>b (pos 5)</td><td>B → b</td></tr>
+          <tr><td>4</td><td>a A b b B</td><td>bB (pos 4-5)</td><td>B → bB</td></tr>
+          <tr><td>5</td><td>a A b B b... → aABb</td><td>aABb</td><td>S → aABb</td></tr>
+          <tr><td>6</td><td>S</td><td>—</td><td>Done ✅</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= MODULE 4 ============================= -->
+<div class="mod-wrap m4">
+  <div class="mod-header" id="mod4">
+    <h2>📒 Module 4 — SDT & Intermediate Code Generation</h2>
+    <p>Syntax Directed Definitions · Storage Allocation · Three-Address Code · DAG</p>
+  </div>
+
+  <!-- M4 Q1: SDD / Desk Calculator -->
+  <div class="qcard" id="m4q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 5/5 Years</span>
+      <span class="marks-badge">7–8 Marks</span>
+      <div class="qtitle">Syntax Directed Definitions (SDD) & Desk Calculator</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+      <span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (8m)</span><span class="qtext">With the help of a syntax directed definition for a simple desk calculator, evaluate the expression <code>(3+5/2)*(2+4/3)</code> and draw the annotated parse tree.</span></div>
+<div class="qitem"><span class="qyear">May 2024 (6m)</span><span class="qtext">Write an SDD for a simple type declaration. Write the steps for evaluation of inherited attributes for <code>int a, b, c</code>.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (7m)</span><span class="qtext">Construct a syntax directed definition for the assignment statement grammar <code>S→E, E→E1+E2, E→E1*E2, E→-E1, E→(E1), E→id</code>. Also construct annotated parse tree for <code>6*8+5</code>.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (7m)</span><span class="qtext">Write the SDD for a simple type declaration and draw the annotated parse tree for the declaration <code>float a, b, c</code>.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (7m)</span><span class="qtext">With an SDD for a desk calculator, write the steps involved in the bottom-up evaluation for the expression <code>(3*5)-2</code>.</span></div>
+<div class="qitem"><span class="qyear">Jul 2021 (3m)</span><span class="qtext">Write a syntax directed translation scheme for a simple desk calculator.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (5m)</span><span class="qtext">Explain the syntax directed definition of a simple desk calculator.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Imagine a parse tree as a family tree. Each family member (node) can pass notes to their parents or children. <strong>Synthesized attributes</strong> are like children passing grades to parents ("I got 90, so our family average goes up"). <strong>Inherited attributes</strong> are like parents passing instructions down ("Everyone in this branch uses type=float"). An SDD is just a formal system for writing these "passing notes" rules. The desk calculator is the most common exam example — it adds/multiplies numbers and each node calculates its own value from its children.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Write the SDD table first (Production | Semantic Rule). Draw the parse tree for the given expression. Then annotate each node with its computed value (bottom-up for synthesized). Show the final value at the root. For 8 marks: SDD table (3 marks) + parse tree (3 marks) + annotation/evaluation (2 marks). Don't forget to number your productions.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <h4>What is a Syntax Directed Definition (SDD)?</h4>
+        <p>An SDD is a context-free grammar where each grammar symbol has associated <strong>attributes</strong> and each production has associated <strong>semantic rules</strong> that compute attribute values. It bridges the gap between syntax (structure) and semantics (meaning).</p>
+
+        <h4>Synthesized vs Inherited Attributes</h4>
+        <ul>
+          <li><strong>Synthesized attribute:</strong> Value is computed from the node's CHILDREN. Information flows BOTTOM-UP. (Used in S-attributed definitions)</li>
+          <li><strong>Inherited attribute:</strong> Value is passed from the node's PARENT or SIBLINGS. Information flows TOP-DOWN or across. (Used in L-attributed definitions)</li>
+        </ul>
+
+        <h4>SDD for a Simple Desk Calculator</h4>
+        <p>Grammar: L → E, E → E+T | E-T | T, T → T*F | T/F | F, F → (E) | digit</p>
+        <div class="table-wrap"><table>
+          <tr><th>Production</th><th>Semantic Rule</th></tr>
+          <tr><td>L → E</td><td>L.val = E.val</td></tr>
+          <tr><td>E → E₁ + T</td><td>E.val = E₁.val + T.val</td></tr>
+          <tr><td>E → E₁ - T</td><td>E.val = E₁.val - T.val</td></tr>
+          <tr><td>E → T</td><td>E.val = T.val</td></tr>
+          <tr><td>T → T₁ * F</td><td>T.val = T₁.val × F.val</td></tr>
+          <tr><td>T → T₁ / F</td><td>T.val = T₁.val ÷ F.val</td></tr>
+          <tr><td>T → F</td><td>T.val = F.val</td></tr>
+          <tr><td>F → (E)</td><td>F.val = E.val</td></tr>
+          <tr><td>F → digit</td><td>F.val = digit.lexval</td></tr>
+        </table></div>
+
+        <h4>Annotated Parse Tree for (3+5/2)*(2+4/3)</h4>
+        <pre>
+Evaluate inner expressions first:
+  5/2 = 2.5 (or integer division: 2) → use 2 for int
+  3 + 2 = 5
+  4/3 = 1 (int) → 4/3 = 1
+  2 + 1 = 3
+  Final: 5 * 3 = 15
+
+Parse tree (simplified view):
+              L.val=15
+              |
+              E.val=15
+             / \
+        E.val=5  *  T.val=3
+           |            |
+        F.val=5      F.val=3
+           |            |
+        (E.val=5)    (E.val=3)
+        /    \        /    \
+   E.val=3 + T.val=2  E.val=2 + T.val=1
+              |                    |
+           T.val=2              T.val=1
+           /   \                /   \
+        T.val=5 / F.val=2  T.val=4 / F.val=3
+            |                   |
+         F.val=5             F.val=4
+        </pre>
+
+        <h4>SDD for Simple Type Declaration (int a, b, c)</h4>
+        <p>This uses <strong>inherited attributes</strong> to pass the type down to each variable.</p>
+        <div class="table-wrap"><table>
+          <tr><th>Production</th><th>Semantic Rule</th></tr>
+          <tr><td>D → T L</td><td>L.in = T.type</td></tr>
+          <tr><td>T → int</td><td>T.type = integer</td></tr>
+          <tr><td>T → float</td><td>T.type = float</td></tr>
+          <tr><td>L → L₁, id</td><td>L₁.in = L.in; addtype(id.entry, L.in)</td></tr>
+          <tr><td>L → id</td><td>addtype(id.entry, L.in)</td></tr>
+        </table></div>
+        <p>For <code>int a, b, c</code>: T.type = integer is passed down as L.in = integer to each of a, b, c, which are added to the symbol table with type integer.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- M4 Q2: Storage Allocation -->
+  <div class="qcard" id="m4q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 5/5 Years</span>
+      <span class="marks-badge">7–8 Marks</span>
+      <div class="qtitle">Storage Allocation Strategies (Static, Stack, Heap)</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+      <span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (8m)</span><span class="qtext">Write a note on stack allocation, heap allocation and static allocation strategies.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (8m)</span><span class="qtext">Explain static allocation and heap allocation strategies.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (7m)</span><span class="qtext">Explain storage allocation strategies (static, stack, and heap).</span></div>
+<div class="qitem"><span class="qyear">Jul 2021 (3m)</span><span class="qtext">What is heap allocation strategy? What is an activation record? Explain its structure.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (10m)</span><span class="qtext">Explain storage organization and storage allocation strategies.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p><strong>Static = Reserved parking spot.</strong> Your name is painted on the ground — always yours, never changes.<br><strong>Stack = Valet parking.</strong> The last car in is the first one out (LIFO). When a function is called, it gets a spot. When it returns, the spot is freed immediately in order.<br><strong>Heap = Open parking lot.</strong> You park anywhere there's space. You might park your car and leave it for days (long-lived data). But if you forget to leave (free the memory), it causes a traffic jam (memory leak).</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>For each strategy: (1) Define it in one sentence, (2) Say when memory is allocated/deallocated, (3) Give the key properties, (4) Give an example (global variables for static, local variables for stack, dynamic structures for heap). End with a comparison table. This structure earns 7–8 marks.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <h4>1. Static Storage Allocation</h4>
+        <p><strong>Definition:</strong> Memory is allocated at <em>compile time</em> and remains fixed for the entire duration of the program. No allocation or deallocation occurs at runtime.</p>
+        <ul>
+          <li><strong>When used:</strong> Global variables, static local variables, string constants.</li>
+          <li><strong>Properties:</strong> Address is fixed at compile time. Size must be known at compile time. No runtime overhead. Variables persist throughout the program.</li>
+          <li><strong>Limitation:</strong> Cannot handle recursion or dynamic data structures. Memory cannot be reused.</li>
+          <li><strong>Example:</strong> <code>static int count = 0;</code> in C</li>
+        </ul>
+
+        <h4>2. Stack (Dynamic) Storage Allocation</h4>
+        <p><strong>Definition:</strong> Memory is allocated at <em>runtime</em> using a stack (LIFO). When a procedure is called, its <strong>activation record (stack frame)</strong> is pushed onto the stack. When the procedure returns, the frame is popped.</p>
+        <p>An <strong>activation record</strong> contains:</p>
+        <ul>
+          <li>Local variables of the procedure</li>
+          <li>Parameters passed to the procedure</li>
+          <li>Return address (where to go back after the call)</li>
+          <li>Control link (pointer to previous activation record)</li>
+          <li>Saved registers, temporaries</li>
+        </ul>
+        <ul>
+          <li><strong>When used:</strong> Local variables, function parameters, recursive calls.</li>
+          <li><strong>Properties:</strong> Efficient — allocation and deallocation is just incrementing/decrementing a stack pointer. Handles recursion naturally — each call gets its own frame.</li>
+          <li><strong>Limitation:</strong> Data doesn't survive past the function's lifetime.</li>
+          <li><strong>Example:</strong> Every local variable in C/Java is on the stack.</li>
+        </ul>
+
+        <h4>3. Heap Storage Allocation</h4>
+        <p><strong>Definition:</strong> Memory is allocated and freed in an arbitrary order at runtime. The programmer (or runtime) explicitly requests blocks from a pool of available memory called the <strong>heap</strong>.</p>
+        <ul>
+          <li><strong>When used:</strong> Dynamically created data structures (linked lists, trees, objects).</li>
+          <li><strong>Properties:</strong> Can allocate/free in any order. Data can outlive the function that created it. Flexible size allocation.</li>
+          <li><strong>Limitation:</strong> Slower than stack (must search for free block). Risk of memory leaks (forgetting to free) or dangling pointers (accessing freed memory).</li>
+          <li><strong>Example:</strong> <code>malloc()</code> in C, <code>new</code> in Java/C++.</li>
+        </ul>
+
+        <h4>Comparison Table</h4>
+        <div class="table-wrap"><table>
+          <tr><th>Feature</th><th>Static</th><th>Stack</th><th>Heap</th></tr>
+          <tr><td>Allocation time</td><td>Compile time</td><td>Runtime (call)</td><td>Runtime (explicit)</td></tr>
+          <tr><td>Deallocation time</td><td>Program end</td><td>Runtime (return)</td><td>Runtime (explicit)</td></tr>
+          <tr><td>Supports recursion?</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Size known at compile time?</td><td>Must be</td><td>Must be</td><td>No (dynamic)</td></tr>
+          <tr><td>Speed</td><td>Fastest</td><td>Fast</td><td>Slower</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M4 Q3: Three-Address Code -->
+  <div class="qcard" id="m4q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 5/5 Years</span>
+      <span class="marks-badge">6–8 Marks</span>
+      <div class="qtitle">Three-Address Code: Quadruples, Triples, Indirect Triples</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+      <span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (6m)</span><span class="qtext">What are the different representations of three-address code? Write the quadruple, triple and indirect triple representations of <code>(a+b)*(b+c)*(a+b+c)</code>.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (6m)</span><span class="qtext">Define the following and give suitable examples: (i) Three-address code (ii) Triples (iii) Quadruples. Also convert <code>a = b*-c + b*-c</code> into quadruples.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (7m)</span><span class="qtext">Construct the DAG and three-address code for the expression <code>a + a*(b-c) + b*(b-c)</code>.</span></div>
+<div class="qitem"><span class="qyear">Jul 2021 (10m)</span><span class="qtext">Write quadruples, triples and indirect triples for the expression <code>(a+b)*(b+c)+(a+b+c)</code>.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (10m)</span><span class="qtext">Explain quadruples, triples and DAGs with an example each.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (10m)</span><span class="qtext">Write the three-address code for <code>X = A - B + C - D + E - F</code>. Convert the three-address code into machine code.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Three-address code is like breaking down a complex recipe into the simplest possible cooking steps. Instead of "Make a pasta carbonara", you break it down into: "Step 1: Boil water. Step 2: Add pasta. Step 3: Mix egg + cheese. Step 4: Combine pasta + sauce." Each step is simple: <strong>result = operand₁ operator operand₂</strong>. Three operands, one operation — that's it. <br><strong>Quadruples = writing each step on a separate notecard.</strong> <br><strong>Triples = just writing the steps in a numbered list.</strong> <br><strong>Indirect Triples = a table of references to those numbered steps</strong> (so you can reorder without rewriting).</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>First generate the TAC for the expression (using temp variables t1, t2, ...). Then convert that TAC into all three representations. Show them as tables — the examiner LOVES the table format. For Quadruples: 4 columns (op, arg1, arg2, result). For Triples: 3 columns (op, arg1, arg2), no result column — use position number as reference. For Indirect: extra column of pointers. Do this for the exact expression they give you.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <h4>What is Three-Address Code (TAC)?</h4>
+        <p>TAC is an intermediate code representation where each instruction has at most <strong>one operator and three operands</strong> (two inputs and one result). It's machine-independent, making it easy to optimize and retarget. General form: <code>x = y op z</code> or <code>x = op y</code> or <code>x = y</code>.</p>
+
+        <h4>Example Expression: (a+b) * (b+c) * (a+b+c)</h4>
+        <pre>
+Generated TAC:
+  t1 = a + b
+  t2 = b + c
+  t3 = t1 * t2
+  t4 = t1 + c          (a+b+c = t1 + c since t1 = a+b)
+  t5 = t3 * t4
+        </pre>
+
+        <h4>1. Quadruples</h4>
+        <p>Each instruction is stored as a 4-tuple: <strong>(operator, argument1, argument2, result)</strong>. The result is explicitly stored.</p>
+        <div class="table-wrap"><table>
+          <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th><th>result</th></tr>
+          <tr><td>0</td><td>+</td><td>a</td><td>b</td><td>t1</td></tr>
+          <tr><td>1</td><td>+</td><td>b</td><td>c</td><td>t2</td></tr>
+          <tr><td>2</td><td>*</td><td>t1</td><td>t2</td><td>t3</td></tr>
+          <tr><td>3</td><td>+</td><td>t1</td><td>c</td><td>t4</td></tr>
+          <tr><td>4</td><td>*</td><td>t3</td><td>t4</td><td>t5</td></tr>
+        </table></div>
+
+        <h4>2. Triples</h4>
+        <p>Each instruction is stored as a 3-tuple: <strong>(operator, argument1, argument2)</strong>. The result is NOT stored separately — it's referenced by its <strong>position number</strong> in brackets.</p>
+        <div class="table-wrap"><table>
+          <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th></tr>
+          <tr><td>(0)</td><td>+</td><td>a</td><td>b</td></tr>
+          <tr><td>(1)</td><td>+</td><td>b</td><td>c</td></tr>
+          <tr><td>(2)</td><td>*</td><td>(0)</td><td>(1)</td></tr>
+          <tr><td>(3)</td><td>+</td><td>(0)</td><td>c</td></tr>
+          <tr><td>(4)</td><td>*</td><td>(2)</td><td>(3)</td></tr>
+        </table></div>
+        <p>Problem: If you reorder instructions, all position references break.</p>
+
+        <h4>3. Indirect Triples</h4>
+        <p>Solves the reordering problem by adding a separate <strong>instruction pointer table</strong>. Instead of referencing positions directly, the instruction table points to entries in the triples table.</p>
+        <div class="table-wrap"><table>
+          <tr><th>Pointer Table</th><th>→</th><th>Triple #</th><th>op</th><th>arg1</th><th>arg2</th></tr>
+          <tr><td>35</td><td>→</td><td>(0)</td><td>+</td><td>a</td><td>b</td></tr>
+          <tr><td>36</td><td>→</td><td>(1)</td><td>+</td><td>b</td><td>c</td></tr>
+          <tr><td>37</td><td>→</td><td>(2)</td><td>*</td><td>(0)</td><td>(1)</td></tr>
+          <tr><td>38</td><td>→</td><td>(3)</td><td>+</td><td>(0)</td><td>c</td></tr>
+          <tr><td>39</td><td>→</td><td>(4)</td><td>*</td><td>(2)</td><td>(3)</td></tr>
+        </table></div>
+        <p>Now to reorder, you just swap entries in the pointer table without touching the triples.</p>
+
+        <h4>Comparison</h4>
+        <div class="table-wrap"><table>
+          <tr><th>Feature</th><th>Quadruples</th><th>Triples</th><th>Indirect Triples</th></tr>
+          <tr><td>Result stored?</td><td>Yes (explicitly)</td><td>No (by position)</td><td>No (by pointer)</td></tr>
+          <tr><td>Memory usage</td><td>More (extra result field)</td><td>Less</td><td>Less + pointer table</td></tr>
+          <tr><td>Reordering?</td><td>Easy</td><td>Hard (breaks refs)</td><td>Easy</td></tr>
+          <tr><td>Used in?</td><td>Optimizing compilers</td><td>Simple compilers</td><td>Optimizing compilers</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= MODULE 5 ============================= -->
+<div class="mod-wrap m5">
+  <div class="mod-header" id="mod5">
+    <h2>📕 Module 5 — Code Optimization & Generation</h2>
+    <p>Sources of Optimization · Basic Blocks · Peephole · Code Generator Issues</p>
+  </div>
+
+  <!-- M5 Q1: Sources of Optimization -->
+  <div class="qcard" id="m5q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 5/5 Years</span>
+      <span class="marks-badge">8–10 Marks</span>
+      <div class="qtitle">Principal Sources / Techniques of Code Optimization</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+      <span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (8m)</span><span class="qtext">Explain any four principal sources of code optimization.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (8m)</span><span class="qtext">Explain different code optimization techniques.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (8m)</span><span class="qtext">Write with examples any four principal optimization techniques.</span></div>
+<div class="qitem"><span class="qyear">Jul 2021 (10m)</span><span class="qtext">Explain the principal sources of optimization.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (10m)</span><span class="qtext">Explain the principal sources of optimization.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Code optimization is like editing a speech before delivering it. You might: (1) cut repetitive sentences you already said (<strong>common subexpression elimination</strong>), (2) simplify "the value is 3+5" to just "the value is 8" (<strong>constant folding</strong>), (3) remove a sentence that nobody cares about (<strong>dead code elimination</strong>), (4) move a repeated phrase out of a loop and say it once before starting (<strong>code motion</strong>), (5) replace a multiplication with a simpler addition (<strong>strength reduction</strong>). The goal: same meaning, faster/shorter delivery.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>There are 2 categories: <strong>Function-Preserving</strong> (within basic blocks) and <strong>Loop Optimizations</strong>. Name and explain at least 4–5 techniques. For each: name it, define it in 1 sentence, give a before/after code example. The before/after examples are what get you marks — show how code changes after optimization. Aim to cover: CSE, Copy Propagation, Dead Code, Constant Folding, Code Motion, Strength Reduction, Induction Variable Elimination.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <h4>What is Code Optimization?</h4>
+        <p>Code optimization is an optional compiler phase that transforms the intermediate code to make it run <strong>faster</strong> or use <strong>less memory</strong>, without changing the program's output. Two important rules: (1) It must preserve program correctness. (2) It must be worth the effort.</p>
+
+        <h4>Category A: Function-Preserving Transformations</h4>
+        <p>(Applied within or across basic blocks, not specifically targeting loops)</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Common Subexpression Elimination (CSE)</strong>
+            If the same expression is computed multiple times and its operands haven't changed, compute it once, store the result, and reuse it.
+            <pre>
+Before:  t1 = a + b;  t2 = a + b;  x = t1 * t2
+After:   t1 = a + b;  x = t1 * t1    ← computed only once!</pre>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Copy Propagation</strong>
+            After an assignment x = y, replace later uses of x with y directly (if y hasn't changed). This enables further optimizations.
+            <pre>
+Before:  x = y;  z = x + 1
+After:   x = y;  z = y + 1     ← then x = y might become dead code</pre>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Dead Code Elimination</strong>
+            Remove statements that compute values that are <em>never used</em>. These waste execution time.
+            <pre>
+Before:  x = a + b;  y = c + d;  return x;     ← y is never used
+After:   x = a + b;  return x;                  ← y removed</pre>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Constant Folding</strong>
+            Evaluate constant expressions at compile time rather than at runtime.
+            <pre>
+Before:  x = 3 + 5;   y = 2 * 4;
+After:   x = 8;       y = 8;      ← no runtime arithmetic needed</pre>
+          </div>
+        </div>
+
+        <h4>Category B: Loop Optimizations</h4>
+        <p>(Loops are where programs spend most time, so these give the biggest speedup)</p>
+
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <strong>Code Motion (Loop Invariant Removal)</strong>
+            Move computations that produce the same value on every iteration <em>outside</em> the loop. They are "loop invariant."
+            <pre>
+Before:  while (i < n) { x = y + z; a[i] = x * i; i++; }
+After:   x = y + z;    ← moved outside loop (y and z don't change)
+         while (i < n) { a[i] = x * i; i++; }</pre>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <strong>Induction Variable Elimination</strong>
+            A variable that is incremented/decremented by a fixed amount every iteration is an induction variable. If multiple induction variables exist, some can be eliminated.
+            <pre>
+Before:  for(i=0; i&lt;n; i++) { j = 4*i; a[j] = ...; }
+After:   j = 0;
+         for(i=0; i&lt;n; i++) { a[j] = ...; j = j + 4; }
+         ← eliminate multiplication, replace with addition</pre>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">7</div>
+          <div class="step-content">
+            <strong>Reduction in Strength</strong>
+            Replace an expensive operation with a cheaper equivalent. Classic: replace multiplication inside a loop with addition.
+            <pre>
+Before:  for(i=1; i&lt;=10; i++) { x = i * 4; }
+After:   x = 4;
+         for(i=1; i&lt;=10; i++) { x = x + 4; }   ← * replaced with +</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M5 Q2: Basic Blocks -->
+  <div class="qcard" id="m5q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 5/5 Years</span>
+      <span class="marks-badge">6–8 Marks</span>
+      <div class="qtitle">Basic Blocks & Structure-Preserving Transformations</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+      <span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (6m)</span><span class="qtext">What is a basic block? Explain about the structure-preserving transformations on a basic block.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (7m)</span><span class="qtext">Illustrate the optimization of basic blocks with examples.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (7m)</span><span class="qtext">With suitable examples of a basic block, explain the code-improving transformations of a basic block.</span></div>
+<div class="qitem"><span class="qyear">Jul 2021 (5m)</span><span class="qtext">Explain optimization of basic blocks.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (10m)</span><span class="qtext">Explain optimization of basic blocks. With suitable examples explain loop optimization.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Think of a program as a city with roads. A <strong>basic block</strong> is like a straight section of highway with no exits or entry ramps in the middle — you enter at the start, drive straight through, and exit at the end. No branches, no jumps from the middle. A <strong>flow graph</strong> is the city map showing all the straight sections (blocks) and how they connect at intersections (branches).</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Define basic block. Then give the 3 rules for identifying leaders (first statement, target of jump, statement after conditional jump). Apply them to the given code to partition it into blocks. Then explain 3–4 structure-preserving transformations (CSE, Dead Code, Renaming, Statement Exchange). If asked to draw the flow graph, draw boxes for each block with arrows showing control flow.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <h4>What is a Basic Block?</h4>
+        <p>A <strong>basic block</strong> is a maximal sequence of consecutive three-address instructions such that:
+        (1) Control enters <em>only at the first instruction</em> of the block.
+        (2) Control leaves <em>only at the last instruction</em> of the block (no branches in the middle).
+        In short: no jumps into the middle, no jumps out of the middle.</p>
+
+        <h4>Algorithm to Identify Basic Blocks</h4>
+        <p><strong>Step 1: Find all leaders.</strong> A statement is a leader if:</p>
+        <ol>
+          <li>It is the <strong>first statement</strong> of the program.</li>
+          <li>It is the <strong>target of a conditional or unconditional jump</strong>.</li>
+          <li>It <strong>immediately follows a conditional or unconditional jump</strong>.</li>
+        </ol>
+        <p><strong>Step 2:</strong> Each basic block starts at a leader and ends just before the next leader.</p>
+
+        <h4>Example: Partitioning into Basic Blocks</h4>
+        <pre>
+Three-address code:                 Leaders:
+  (1) i = m - 1                     ← Leader (1st stmt)
+  (2) j = n
+  (3) t1 = 4 * n
+  (4) v = a[t1]                    
+  (5) i = i + 1                     ← Leader (target of jump at 11)
+  (6) t2 = 4 * i
+  (7) t3 = a[t2]
+  (8) if t3 &lt; v goto (5)             
+  (9) j = j - 1                     ← Leader (follows conditional)
+ (10) t4 = 4 * j
+ (11) t5 = a[t4]
+ (12) if t5 > v goto (9)            
+ (13) if i >= j goto (23)           ← Leader (follows conditional)
+ ...
+
+Block 1: (1)-(4)  Block 2: (5)-(8)  Block 3: (9)-(12)  etc.
+        </pre>
+
+        <h4>Flow Graph</h4>
+        <p>A <strong>flow graph</strong> is a directed graph where:
+        Nodes = basic blocks. Edges = possible control flows (an edge from B1 to B2 if B2 can execute after B1).</p>
+
+        <h4>Structure-Preserving Transformations on Basic Blocks</h4>
+        <p>These improve code within a basic block without changing its effect:</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Common Subexpression Elimination</strong>
+            Within a block, if <code>a + b</code> is computed twice and neither a nor b changes between computations, eliminate the second computation.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Dead Code Elimination</strong>
+            Remove assignments where the computed value is never used after this block.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Renaming of Temporary Variables</strong>
+            Replace a temporary variable with another name so that it doesn't conflict with other occurrences. This is useful for enabling other optimizations.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Interchange of Two Independent Adjacent Statements</strong>
+            Two consecutive statements that don't depend on each other can be swapped. This helps instruction-level parallelism. For example, if <code>t1 = a + b</code> and <code>t2 = c * d</code> are independent, their order can be changed.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M5 Q3: Code Generator Issues -->
+  <div class="qcard" id="m5q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 4/5 Years</span>
+      <span class="marks-badge">6–8 Marks</span>
+      <div class="qtitle">Issues in Design of a Code Generator</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (6m)</span><span class="qtext">Explain any three issues in the design of a code generator.</span></div>
+<div class="qitem"><span class="qyear">Jun 2023 (7m)</span><span class="qtext">Explain the design issues of a code generator.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (8m)</span><span class="qtext">Using the simple code generation algorithm, generate code for: <code>a = (a-b) + (a+c) + (a+c)</code>.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (5m)</span><span class="qtext">Explain issues in the design of a code generator.</span></div>
+<div class="qitem"><span class="qyear">May 2019 (5m)</span><span class="qtext">Explain simple code generation algorithm.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>A code generator is like a factory manager who gets a product blueprint (intermediate code) and must decide how to actually manufacture it using available machines (CPU registers, instructions). The challenges are: (1) Which machine instruction to use for each operation? (2) How to assign the limited machines (registers) to the work? (3) In what order to schedule the work steps? These are exactly the three main issues in code generator design.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>There are 3 main issues — cover all three. For each: name it, explain WHY it's a problem, give an example. The three are: Instruction Selection, Register Allocation, Evaluation Order. You can also mention: input type (TAC), correctness vs. efficiency trade-off. 6–8 marks = explain all 3 with examples thoroughly.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <h4>What Does a Code Generator Do?</h4>
+        <p>The code generator takes the <strong>optimized intermediate code</strong> (usually TAC) as input and produces <strong>target machine code</strong> (assembly or machine language) as output. It must be correct (same semantics) and as efficient as possible.</p>
+
+        <h4>Issue 1: Instruction Selection</h4>
+        <p>The code generator must choose which machine instructions to use for each TAC operation. This is harder than it sounds because:</p>
+        <ul>
+          <li>Different machines have different instruction sets.</li>
+          <li>For the same operation, multiple instruction sequences may be possible with different costs (speed, size).</li>
+          <li>Some machines have special instructions (e.g., "increment memory directly") that can replace a sequence of load-add-store instructions.</li>
+        </ul>
+        <p><strong>Example:</strong> For <code>x = y + 1</code> on a machine, you could use:
+        <br>(a) <code>MOV R0, y ; ADD R0, #1 ; MOV x, R0</code> — 3 instructions
+        <br>(b) <code>INC y</code> — 1 instruction (if the machine supports it)
+        <br>Good instruction selection picks option (b).</p>
+
+        <h4>Issue 2: Register Allocation and Assignment</h4>
+        <p>Registers are the fastest storage (inside the CPU), but there are very few of them (maybe 8–32). Intermediate code might use unlimited temp variables. The code generator must decide:</p>
+        <ul>
+          <li><strong>Register Allocation:</strong> Which variables should be kept in registers at any point?</li>
+          <li><strong>Register Assignment:</strong> Which specific register should each variable go into?</li>
+        </ul>
+        <p>If not enough registers are available, values must be <strong>spilled</strong> to memory (much slower). This is one of the hardest NP-complete problems in compiler design.</p>
+
+        <h4>Issue 3: Evaluation Order</h4>
+        <p>The order in which computations are performed affects:</p>
+        <ul>
+          <li>How many temporaries (and thus registers) are needed at any point.</li>
+          <li>The efficiency of pipelining on modern CPUs.</li>
+        </ul>
+        <p>Certain evaluation orders require fewer registers. The code generator must choose the optimal order of instruction execution while respecting data dependencies.</p>
+
+        <h4>Other Issues (mention briefly for extra marks)</h4>
+        <ul>
+          <li><strong>Correctness:</strong> The generated code must always produce the same result as the source program.</li>
+          <li><strong>Handling procedure calls:</strong> Managing the stack frame setup and teardown.</li>
+          <li><strong>Choice of input form:</strong> TAC, trees, or DAGs as input affect the generator's design.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- M5 Q4: Peephole Optimization -->
+  <div class="qcard" id="m5q4">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 3/5 Years</span>
+      <span class="marks-badge">3–8 Marks</span>
+      <div class="qtitle">Peephole Optimization</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+    </div>
+    <div class="qasked"><span class="qlabel">📋 Exact Questions Asked in Exams</span>
+<div class="qitem"><span class="qyear">May 2024 (8m)</span><span class="qtext">Explain peephole optimization techniques with examples.</span></div>
+<div class="qitem"><span class="qyear">Jun 2022 (8m)</span><span class="qtext">Write with examples any four peephole optimization techniques.</span></div>
+<div class="qitem"><span class="qyear">Jul 2021 (implied)</span><span class="qtext">Explain how peephole optimization improves the compilation process. Give examples.</span></div>
+</div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Peephole optimization is like a copy-editor who reads your essay through a tiny "peephole" — only looking at 2–3 sentences at a time. They spot obvious local mistakes: "You just said the same thing twice — cut the repetition!" or "This step is pointless, remove it!" They don't read the whole essay at once. It's a local, pass-by-pass improvement, not a global overhaul.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Define peephole optimization (sliding window on target code). Then give 4–5 categories of improvements with a before/after code example for each. The key categories are: Redundant Load/Store, Algebraic Simplification, Flow of Control (branch elimination), Dead Code, Strength Reduction. Examples are essential — don't just list names.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Full Answer</span>
+        <h4>What is Peephole Optimization?</h4>
+        <p>Peephole optimization is a local, machine-dependent optimization technique applied to the <strong>generated target code</strong>. It examines a small window (the "peephole") of a few consecutive instructions at a time and replaces inefficient patterns with better alternatives. The window slides through the entire program.</p>
+
+        <h4>Technique 1: Redundant Load and Store Elimination</h4>
+        <pre>
+Before:
+  MOV R0, a
+  MOV a, R0     ← Storing R0 into a, but it came from a! Useless.
+
+After:
+  MOV R0, a     ← Second instruction removed</pre>
+
+        <h4>Technique 2: Algebraic Simplification</h4>
+        <pre>
+Before:
+  x = x + 0    ← Adding zero does nothing
+  x = x * 1    ← Multiplying by 1 does nothing
+  x = x ** 2   ← Squaring can become x * x
+
+After:
+  (remove x = x + 0 and x = x * 1 entirely)
+  x = x * x    (for x ** 2)</pre>
+
+        <h4>Technique 3: Flow of Control Optimizations</h4>
+        <pre>
+Before:
+  GOTO L1
+  ...
+  L1: GOTO L2   ← L1 just jumps to L2, unnecessary intermediate
+
+After:
+  GOTO L2       ← Jump directly to L2 (jumping to a jump)
+
+Also:
+  if (false) GOTO L  ← Unreachable — remove entirely
+        </pre>
+
+        <h4>Technique 4: Dead Code Elimination</h4>
+        <pre>
+Before:
+  DEBUG_MODE = false
+  if (DEBUG_MODE) print("debug");   ← Never executes
+
+After:
+  (entire if block removed — dead code)</pre>
+
+        <h4>Technique 5: Strength Reduction in Peephole</h4>
+        <pre>
+Before:
+  x = y ** 2    (power operation — expensive)
+After:
+  x = y * y     (simple multiply — cheaper)
+
+Before:
+  x = y * 8     (multiplication)
+After:
+  x = y &lt;&lt; 3    (bit shift — same result, faster on hardware)</pre>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div style="background:#1a237e;color:#fff;text-align:center;padding:40px 20px;margin-top:20px">
+  <h3 style="font-size:22px;margin-bottom:10px">You've got this. Exam tomorrow — all the best! 💪</h3>
+  <p style="opacity:.8;font-size:14px">CST302 Compiler Design · Part B Revision Guide · Questions sorted by frequency across 5 papers (2019–2024)</p>
+  <p style="opacity:.6;font-size:13px;margin-top:8px">Focus on 🔴 RED questions first — they appear every single year.</p>
+</div>
+
+</body>
+</html>

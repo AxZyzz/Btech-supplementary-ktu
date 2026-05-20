@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADA Exam Guide — CST306 | Frequency-Ranked Part B Questions with Answers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; color: #1a1a1a; background: #fff; line-height: 1.55; }
+
+  .cover { page-break-after: always; text-align: center; padding: 80px 40px; background: #1b5e20; color: white; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  .cover h1 { font-size: 32px; margin-bottom: 10px; }
+  .cover h2 { font-size: 20px; font-weight: normal; margin-bottom: 40px; opacity: 0.85; }
+  .cover .badge { background: #e65100; color: white; display: inline-block; padding: 10px 24px; border-radius: 30px; font-size: 15px; font-weight: bold; margin: 8px; }
+  .cover .info { margin-top: 50px; opacity: 0.8; font-size: 13px; }
+
+  .module-header { page-break-before: always; background: linear-gradient(135deg, #2e7d32, #1b5e20); color: white; padding: 30px 40px; margin-bottom: 0; }
+  .module-header h2 { font-size: 24px; }
+  .module-header .subtitle { opacity: 0.85; margin-top: 6px; font-size: 13px; }
+
+  .content { padding: 20px 40px; max-width: 900px; margin: 0 auto; }
+
+  .question-block { border: 2px solid #e0e0e0; border-radius: 8px; margin-bottom: 24px; overflow: hidden; page-break-inside: avoid; }
+  .question-block.hot { border-color: #c62828; }
+  .question-block.warm { border-color: #e65100; }
+  .question-block.mild { border-color: #1565c0; }
+
+  .question-header { padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+  .question-block.hot .question-header { background: #ffebee; }
+  .question-block.warm .question-header { background: #fff3e0; }
+  .question-block.mild .question-header { background: #e3f2fd; }
+
+  .freq-badge { font-weight: bold; font-size: 12px; padding: 3px 10px; border-radius: 12px; white-space: nowrap; }
+  .hot .freq-badge { background: #c62828; color: white; }
+  .warm .freq-badge { background: #e65100; color: white; }
+  .mild .freq-badge { background: #1565c0; color: white; }
+
+  .question-title { font-weight: bold; font-size: 14px; flex: 1; }
+  .years { font-size: 11px; color: #555; margin-left: auto; white-space: nowrap; }
+
+  .answer-section { padding: 14px 16px; border-top: 1px solid #e0e0e0; background: white; }
+  .answer-label { font-weight: bold; color: #2e7d32; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+
+  pre { background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; padding: 10px 14px; font-family: 'Courier New', monospace; font-size: 12px; overflow-x: auto; margin: 8px 0; white-space: pre-wrap; }
+  code { font-family: 'Courier New', monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
+  th { background: #2e7d32; color: white; padding: 6px 10px; text-align: left; }
+  td { padding: 5px 10px; border: 1px solid #ddd; }
+  tr:nth-child(even) { background: #f9f9f9; }
+
+  .highlight-box { background: #fff9c4; border-left: 4px solid #f9a825; padding: 10px 14px; margin: 10px 0; border-radius: 0 4px 4px 0; }
+  .tip-box { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 10px 14px; margin: 10px 0; border-radius: 0 4px 4px 0; }
+  .formula-box { background: #e8f5e9; border: 2px solid #388e3c; padding: 12px 16px; margin: 10px 0; border-radius: 6px; font-size: 13px; }
+
+  p { margin: 6px 0; }
+  li { margin: 3px 0 3px 20px; }
+  ul, ol { margin: 6px 0; }
+
+  .section-divider { border: none; border-top: 2px dashed #ccc; margin: 20px 0; }
+
+  .important-topics { background: #1b5e20; color: white; padding: 30px 40px; page-break-before: always; }
+  .important-topics h2 { font-size: 24px; margin-bottom: 20px; }
+  .module-topics { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .module-topics h3 { font-size: 15px; color: #a5d6a7; margin-bottom: 10px; }
+  .topic-item { display: flex; align-items: flex-start; gap: 8px; margin: 5px 0; font-size: 13px; }
+  .must { color: #ff5252; font-weight: bold; min-width: 50px; }
+  .should { color: #ffd740; font-weight: bold; min-width: 50px; }
+
+  @media print {
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .module-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .important-topics { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .question-block.hot .question-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .question-block.warm .question-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .question-block.mild .question-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 12px; }
+    .content { padding: 15px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <h1>ADA Exam Crammer</h1>
+  <h2>CST306 — Algorithm Analysis and Design</h2>
+  <div>
+    <span class="badge">🔥 6/6 Papers — Every Single Paper</span>
+    <span class="badge">🔥 5/6 Papers — Almost Certain</span>
+    <span class="badge">⚠️ 4/6 Papers — Very Likely</span>
+    <span class="badge">📘 3/6 Papers — Worth Knowing</span>
+  </div>
+  <br>
+  <p style="font-size:16px; margin-top:20px;"><strong>Based on 6 Question Papers:</strong><br>
+  June 2022 · May 2023 · June 2023 · January 2024 · May 2024 · April 2025</p>
+  <div class="info">
+    <p><strong>PART B ONLY</strong> — Questions sorted by how many times they appeared.</p>
+    <p>Each question has: Years appeared → Key steps → Answer with examples.</p>
+    <p>Last section = priority topics for last-minute study.</p>
+  </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- MODULE I -->
+<!-- ================================================================== -->
+<div class="module-header">
+  <h2>MODULE I — Asymptotic Analysis &amp; Recurrences</h2>
+  <div class="subtitle">Part B: Q11 or Q12 (14 marks total)</div>
+</div>
+<div class="content">
+
+<!-- Q1: Asymptotic Notations -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 6/6 PAPERS</span>
+    <span class="question-title">Asymptotic Notations — Big-Oh, Big-Omega, Theta (+ little oh, little omega)</span>
+    <span class="years">(Jun'22, May'23, Jun'23, Jan'24, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <div class="formula-box">
+      <strong>Big-Oh O(g(n)):</strong> f(n) = O(g(n)) if ∃ c &gt; 0 and n₀ such that <strong>f(n) ≤ c·g(n)</strong> for all n ≥ n₀<br>
+      → <em>Upper bound (worst case)</em><br><br>
+      <strong>Big-Omega Ω(g(n)):</strong> f(n) = Ω(g(n)) if ∃ c &gt; 0 and n₀ such that <strong>f(n) ≥ c·g(n)</strong> for all n ≥ n₀<br>
+      → <em>Lower bound (best case)</em><br><br>
+      <strong>Theta Θ(g(n)):</strong> f(n) = Θ(g(n)) if ∃ c₁, c₂ &gt; 0 and n₀ such that <strong>c₁·g(n) ≤ f(n) ≤ c₂·g(n)</strong> for all n ≥ n₀<br>
+      → <em>Tight bound (exact order of growth)</em><br><br>
+      <strong>Little-oh o(g(n)):</strong> f(n) = o(g(n)) if for all c &gt; 0, ∃ n₀ such that <strong>f(n) &lt; c·g(n)</strong> for all n ≥ n₀<br>
+      → <em>Strict upper bound — f grows strictly slower than g</em><br><br>
+      <strong>Little-omega ω(g(n)):</strong> f(n) = ω(g(n)) if for all c &gt; 0, ∃ n₀ such that <strong>f(n) &gt; c·g(n)</strong> for all n ≥ n₀<br>
+      → <em>Strict lower bound — f grows strictly faster than g</em>
+    </div>
+    <div class="highlight-box">
+      <strong>Graphical illustration:</strong> Draw a graph with n on x-axis and T(n) on y-axis.<br>
+      — For O: f(n) stays below c·g(n) after n₀<br>
+      — For Ω: f(n) stays above c·g(n) after n₀<br>
+      — For Θ: f(n) is sandwiched between c₁·g(n) and c₂·g(n) after n₀
+    </div>
+    <p><strong>Example (Proof):</strong> Show f(n) = 3n² + 2n + 1 = O(n²)</p>
+    <p>Need: 3n² + 2n + 1 ≤ c·n² for all n ≥ n₀</p>
+    <p>3n² + 2n + 1 ≤ 3n² + 2n² + n² = 6n² for all n ≥ 1 → <strong>c = 6, n₀ = 1 ✓</strong></p>
+    <div class="tip-box">
+      <strong>Key relationships:</strong> Θ(g) ⊂ O(g) and Θ(g) ⊂ Ω(g). If f = Θ(g) then f = O(g) AND f = Ω(g).
+    </div>
+  </div>
+</div>
+
+<!-- Q2: Recursion Tree -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 6/6 PAPERS</span>
+    <span class="question-title">Recursion Tree Method for Solving Recurrences</span>
+    <span class="years">(Jun'22, May'23, Jun'23, Jan'24, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>Method:</strong> Draw the recursion tree, find cost at each level, sum all levels.</p>
+    <hr class="section-divider">
+    <p><strong>Example 1: T(n) = 2T(n/2) + n</strong> (appeared in May'24 Q11b)</p>
+    <pre>
+Level 0:         n                        → cost = n
+Level 1:     n/2   n/2                    → cost = n
+Level 2:   n/4 n/4 n/4 n/4               → cost = n
+...
+Level k:  2^k nodes each costing n/2^k   → cost = n
+Height of tree = log₂n (until n/2^k = 1)
+Total cost = n × (log₂n + 1) = O(n log n)</pre>
+    <hr class="section-divider">
+    <p><strong>Example 2: T(n) = T(n/3) + T(2n/3) + cn</strong> (appeared in Jun'23, Jan'24)</p>
+    <pre>
+Level 0:          cn                      → cost = cn
+Level 1:    cn/3      2cn/3               → cost = cn
+Level 2: cn/9 2cn/9 2cn/9 4cn/9          → cost = cn
+...
+Longest path: always take 2n/3 branch → depth = log_{3/2}(n) = O(log n)
+Each level costs cn → Total = O(n log n)</pre>
+    <hr class="section-divider">
+    <p><strong>Example 3: T(n) = 3T(n/3) + cn²</strong> (appeared in Apr'25 Q11b)</p>
+    <pre>
+Level 0: cn²
+Level 1: 3 nodes × c(n/3)² = cn²/3
+Level 2: 9 nodes × c(n/9)² = cn²/9
+Level k: 3^k × c(n/3^k)² = cn²/3^k
+Tree height = log₃n
+Total = cn² × Σ(1/3)^k ≈ cn² × 3/2 = O(n²)</pre>
+    <div class="tip-box">
+      <strong>Steps to write in exam:</strong> (1) Draw 2-3 levels of tree (2) Find cost per level (3) Find tree height (4) Sum = height × cost-per-level
+    </div>
+  </div>
+</div>
+
+<!-- Q3: Best/worst/avg case complexity -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 5/6 PAPERS</span>
+    <span class="question-title">Best / Worst / Average Case Complexity — Insertion Sort &amp; Linear Search</span>
+    <span class="years">(Jun'22, May'23, Jun'23, Jan'24, May'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>Insertion Sort:</strong></p>
+    <pre>
+INSERTION-SORT(A):
+  for j = 2 to n:
+    key = A[j]
+    i = j - 1
+    while i > 0 and A[i] > key:
+      A[i+1] = A[i]
+      i = i - 1
+    A[i+1] = key</pre>
+    <table>
+      <tr><th>Case</th><th>Input</th><th>Comparisons</th><th>Time</th></tr>
+      <tr><td><strong>Best</strong></td><td>Already sorted (1, 2, 3, ...)</td><td>n-1 (1 per element)</td><td><strong>O(n)</strong></td></tr>
+      <tr><td><strong>Worst</strong></td><td>Reverse sorted (n, n-1, ...)</td><td>1+2+...+(n-1) = n(n-1)/2</td><td><strong>O(n²)</strong></td></tr>
+      <tr><td><strong>Average</strong></td><td>Random order</td><td>~n²/4 comparisons</td><td><strong>O(n²)</strong></td></tr>
+    </table>
+    <hr class="section-divider">
+    <p><strong>Linear Search:</strong></p>
+    <pre>
+LINEAR-SEARCH(A, v):
+  for i = 1 to n:
+    if A[i] == v: return i
+  return NIL</pre>
+    <table>
+      <tr><th>Case</th><th>Input</th><th>Comparisons</th><th>Time</th></tr>
+      <tr><td><strong>Best</strong></td><td>Target at first position</td><td>1</td><td><strong>O(1)</strong></td></tr>
+      <tr><td><strong>Worst</strong></td><td>Target at last / not found</td><td>n</td><td><strong>O(n)</strong></td></tr>
+      <tr><td><strong>Average</strong></td><td>Target equally likely at any pos</td><td>(n+1)/2 ≈ n/2</td><td><strong>O(n)</strong></td></tr>
+    </table>
+    <div class="tip-box">
+      <strong>Average case for linear search:</strong> E[comparisons] = (1/n)×1 + (1/n)×2 + ... + (1/n)×n = (n+1)/2
+    </div>
+  </div>
+</div>
+
+<!-- Q4: Substitution Method -->
+<div class="question-block warm">
+  <div class="question-header">
+    <span class="freq-badge">⚠️ 3/6 PAPERS</span>
+    <span class="question-title">Substitution Method for Solving Recurrences</span>
+    <span class="years">(Jun'22, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>Steps:</strong> (1) Guess the form of solution (2) Use mathematical induction to find constants (3) Verify</p>
+    <hr class="section-divider">
+    <p><strong>Example: T(n) = 2T(n/2) + cn²</strong> (appeared May'24 Q12a)</p>
+    <p>Guess: T(n) = O(n²), i.e., T(n) ≤ d·n² for some d &gt; 0</p>
+    <p>Inductive step — assume T(n/2) ≤ d·(n/2)²:</p>
+    <pre>
+T(n) = 2T(n/2) + cn²
+     ≤ 2 × d(n/2)² + cn²
+     = 2d(n²/4) + cn²
+     = dn²/2 + cn²
+     = n²(d/2 + c)
+     ≤ dn²    (provided d/2 + c ≤ d, i.e., d ≥ 2c) ✓</pre>
+    <p>Therefore T(n) = <strong>O(n²)</strong></p>
+    <hr class="section-divider">
+    <p><strong>Example: T(n) = 2T(⌊n/2⌋) + n</strong></p>
+    <p>Guess: T(n) ≤ cn log n</p>
+    <pre>
+T(n) ≤ 2c(n/2)log(n/2) + n
+     = cn(log n - log 2) + n
+     = cn log n - cn + n
+     ≤ cn log n    (when c ≥ 1) ✓</pre>
+    <p>Therefore T(n) = <strong>O(n log n)</strong></p>
+  </div>
+</div>
+
+<!-- Q5: Master's Theorem -->
+<div class="question-block warm">
+  <div class="question-header">
+    <span class="freq-badge">⚠️ 4/6 PAPERS</span>
+    <span class="question-title">Master's Theorem — Three Cases</span>
+    <span class="years">(Jun'22, May'23, Jun'23, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p>For recurrence <strong>T(n) = aT(n/b) + f(n)</strong> where a ≥ 1, b &gt; 1, compare f(n) with n^(log_b a):</p>
+    <div class="formula-box">
+      <strong>Case 1:</strong> If f(n) = O(n^(log_b a − ε)) for some ε &gt; 0 → T(n) = <strong>Θ(n^log_b a)</strong><br><br>
+      <strong>Case 2:</strong> If f(n) = Θ(n^(log_b a)) → T(n) = <strong>Θ(n^log_b a × log n)</strong><br><br>
+      <strong>Case 3:</strong> If f(n) = Ω(n^(log_b a + ε)) for some ε &gt; 0, and af(n/b) ≤ cf(n) → T(n) = <strong>Θ(f(n))</strong>
+    </div>
+    <table>
+      <tr><th>Recurrence</th><th>a</th><th>b</th><th>log_b a</th><th>f(n)</th><th>Case</th><th>Result</th></tr>
+      <tr><td>T(n) = 4T(n/2) + n</td><td>4</td><td>2</td><td>2</td><td>n = O(n^(2-1))</td><td>Case 1</td><td><strong>Θ(n²)</strong></td></tr>
+      <tr><td>T(n) = 2T(n/2) + n</td><td>2</td><td>2</td><td>1</td><td>n = Θ(n¹)</td><td>Case 2</td><td><strong>Θ(n log n)</strong></td></tr>
+      <tr><td>T(n) = 2T(n/2) + n²</td><td>2</td><td>2</td><td>1</td><td>n² = Ω(n^(1+1))</td><td>Case 3</td><td><strong>Θ(n²)</strong></td></tr>
+      <tr><td>T(n) = 3T(n/2) + n²</td><td>3</td><td>2</td><td>1.585</td><td>n² = Ω(n^(1.585+ε))</td><td>Case 3</td><td><strong>Θ(n²)</strong></td></tr>
+      <tr><td>T(n) = 4T(n/2) + n³</td><td>4</td><td>2</td><td>2</td><td>n³ = Ω(n^(2+1))</td><td>Case 3</td><td><strong>Θ(n³)</strong></td></tr>
+    </table>
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<!-- ================================================================== -->
+<!-- MODULE II -->
+<!-- ================================================================== -->
+<div class="module-header">
+  <h2>MODULE II — Graph Traversal &amp; Data Structures</h2>
+  <div class="subtitle">Part B: Q13 or Q14 (14 marks total)</div>
+</div>
+<div class="content">
+
+<!-- Q6: DFS -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 5/6 PAPERS</span>
+    <span class="question-title">DFS Algorithm + Time Complexity + Edge Classification</span>
+    <span class="years">(Jun'22, Jun'23, Jan'24, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <pre>
+DFS(G):
+  for each vertex u in G:
+    u.color = WHITE
+    u.π = NIL
+  time = 0
+  for each vertex u in G:
+    if u.color == WHITE:
+      DFS-VISIT(G, u)
+
+DFS-VISIT(G, u):
+  time = time + 1
+  u.d = time          // discovery time
+  u.color = GRAY
+  for each v in Adj[u]:
+    if v.color == WHITE:
+      v.π = u
+      DFS-VISIT(G, v)
+  u.color = BLACK
+  time = time + 1
+  u.f = time          // finish time</pre>
+    <p><strong>Time Complexity: O(V + E)</strong></p>
+    <ul>
+      <li>Each vertex: colored GRAY then BLACK once → O(V)</li>
+      <li>Each edge: examined once from each endpoint → O(E)</li>
+    </ul>
+    <div class="formula-box">
+      <strong>Edge Classification</strong> (based on color of v when edge (u,v) explored):<br><br>
+      <strong>Tree Edge:</strong> v is WHITE → edge used in DFS forest (v = u's child)<br>
+      <strong>Back Edge:</strong> v is GRAY → v is ancestor of u → indicates a cycle in directed graph<br>
+      <strong>Forward Edge:</strong> v is BLACK and v.d &gt; u.d → descendant not via tree edge (directed only)<br>
+      <strong>Cross Edge:</strong> v is BLACK and v.d &lt; u.d → different DFS subtree (directed only)
+    </div>
+    <div class="tip-box">
+      <strong>Key fact:</strong> Undirected graph has only Tree and Back edges. Forward/Cross edges only in directed graphs.<br>
+      <strong>Cycle detection:</strong> Graph has a cycle ↔ DFS finds a Back edge.
+    </div>
+  </div>
+</div>
+
+<!-- Q7: BFS -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 4/6 PAPERS</span>
+    <span class="question-title">BFS Algorithm + Time Complexity</span>
+    <span class="years">(Jun'22, May'23, Jan'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <pre>
+BFS(G, s):
+  for each vertex u ≠ s:
+    u.color = WHITE
+    u.d = ∞
+    u.π = NIL
+  s.color = GRAY
+  s.d = 0
+  s.π = NIL
+  Q = empty queue
+  ENQUEUE(Q, s)
+  while Q is not empty:
+    u = DEQUEUE(Q)
+    for each v in Adj[u]:
+      if v.color == WHITE:
+        v.color = GRAY
+        v.d = u.d + 1
+        v.π = u
+        ENQUEUE(Q, v)
+    u.color = BLACK</pre>
+    <p><strong>Time Complexity: O(V + E)</strong></p>
+    <ul>
+      <li>Each vertex: enqueued and dequeued exactly once → O(V)</li>
+      <li>Adjacency list of each vertex scanned when dequeued → total O(E)</li>
+      <li>Queue operations: O(1) each</li>
+    </ul>
+    <div class="tip-box">
+      <strong>BFS vs DFS:</strong><br>
+      BFS → shortest path (in terms of number of edges), uses Queue (FIFO).<br>
+      DFS → topological sort, cycle detection, SCCs, uses Stack (LIFO / recursion).
+    </div>
+  </div>
+</div>
+
+<!-- Q8: AVL Tree -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 5/6 PAPERS</span>
+    <span class="question-title">AVL Tree — Construction &amp; Rotations</span>
+    <span class="years">(Jun'22, May'23, Jun'23, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>AVL Tree:</strong> A height-balanced BST where for every node, |height(left) − height(right)| ≤ 1.</p>
+    <p><strong>Balance Factor (BF)</strong> = height(left subtree) − height(right subtree). Must be −1, 0, or +1.</p>
+    <div class="formula-box">
+      <strong>4 Rotation Types:</strong><br><br>
+      <strong>LL (Left-Left) → Right Rotation:</strong> New node inserted in left subtree of left child<br>
+      — Rotate right at unbalanced node<br><br>
+      <strong>RR (Right-Right) → Left Rotation:</strong> New node inserted in right subtree of right child<br>
+      — Rotate left at unbalanced node<br><br>
+      <strong>LR (Left-Right) → Left-Right Double Rotation:</strong> New node inserted in right subtree of left child<br>
+      — First: rotate left at left child; Then: rotate right at unbalanced node<br><br>
+      <strong>RL (Right-Left) → Right-Left Double Rotation:</strong> New node inserted in left subtree of right child<br>
+      — First: rotate right at right child; Then: rotate left at unbalanced node
+    </div>
+    <p><strong>Example insertion: 44, 17, 32, 78, 50, 88, 48, 62, 54</strong></p>
+    <pre>
+Insert 44: root = 44
+Insert 17: left of 44 (BF of 44 = 1, balanced)
+Insert 32: right of 17 — BF of 44 = 2 → UNBALANCED (LR case: 44's left is 17, 32 is right of 17)
+  → LR rotation at 44: left-rotate 17→32→44, then right-rotate
+  → Result: 32 is root, 17 is left child, 44 is right child
+
+Insert 78: right of 44 (balanced)
+Insert 50: left of 78 (balanced)
+Insert 88: right of 78 → BF of 44 = -2 → RR case → Left rotate at 44
+  → 78 becomes right subtree root
+
+Insert 48: left of 50 → BF of 50 = 1 (balanced)
+Insert 62: right of 50 → BF of 78 = -2 → RL case at 78
+  → Right rotate 88, then left rotate 78... (continue step by step)</pre>
+    <div class="tip-box">
+      <strong>Exam tip:</strong> For each insertion, state the new node, compute BF of all ancestors, identify the imbalanced node and rotation type. Show before and after tree diagrams.
+    </div>
+  </div>
+</div>
+
+<!-- Q9: Disjoint Sets -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">⚠️ 4/6 PAPERS</span>
+    <span class="question-title">Disjoint Set Data Structure — Operations &amp; Connected Components</span>
+    <span class="years">(May'23, Jun'23, Jan'24, May'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>Three operations:</strong></p>
+    <table>
+      <tr><th>Operation</th><th>What it does</th></tr>
+      <tr><td>MAKE-SET(x)</td><td>Creates a new set containing only element x. x becomes its own representative.</td></tr>
+      <tr><td>UNION(x, y)</td><td>Merges the sets containing x and y into one set.</td></tr>
+      <tr><td>FIND-SET(x)</td><td>Returns the representative (root) of the set containing x.</td></tr>
+    </table>
+    <p><strong>Heuristics for efficiency:</strong></p>
+    <ul>
+      <li><strong>Union by Rank:</strong> Always attach smaller-rank tree to root of larger-rank tree. Keeps height O(log n).</li>
+      <li><strong>Path Compression:</strong> During FIND-SET, make every node on path point directly to root. Amortized O(α(n)) per op.</li>
+    </ul>
+    <hr class="section-divider">
+    <p><strong>Computing Connected Components:</strong></p>
+    <pre>
+CONNECTED-COMPONENTS(G):
+  for each vertex v in G.V:
+    MAKE-SET(v)
+  for each edge (u, v) in G.E:
+    if FIND-SET(u) ≠ FIND-SET(v):
+      UNION(u, v)
+
+SAME-COMPONENT(u, v):
+  return FIND-SET(u) == FIND-SET(v)</pre>
+    <p><strong>Example:</strong> For edges {(a,b), (c,d), (b,d), (e,f), (a,c)}:</p>
+    <pre>
+After all UNION ops:
+  FIND-SET(a) = FIND-SET(b) = FIND-SET(c) = FIND-SET(d) → same component
+  FIND-SET(e) = FIND-SET(f) → same component
+  Components: {a,b,c,d}, {e,f}</pre>
+  </div>
+</div>
+
+<!-- Q10: SCC -->
+<div class="question-block mild">
+  <div class="question-header">
+    <span class="freq-badge">📘 3/6 PAPERS</span>
+    <span class="question-title">Strongly Connected Components (Kosaraju's Algorithm)</span>
+    <span class="years">(Jun'23, Jan'24, May'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>SCC:</strong> A maximal set of vertices C ⊆ V such that every vertex in C is reachable from every other vertex in C.</p>
+    <pre>
+KOSARAJU-SCC(G):
+  Step 1: Run DFS on G. Record finish times for each vertex.
+  Step 2: Compute G^T (transpose: reverse all edges).
+  Step 3: Run DFS on G^T, processing vertices in decreasing finish time order.
+  Step 4: Each DFS tree in step 3 = one SCC.</pre>
+    <p><strong>Time Complexity: O(V + E)</strong> (two DFS passes)</p>
+    <div class="tip-box">
+      <strong>Key insight:</strong> SCCs of G and G^T are identical. The transpose just reverses direction, so the "leaders" in step 1 become roots of their own SCCs in step 3.
+    </div>
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<!-- ================================================================== -->
+<!-- MODULE III -->
+<!-- ================================================================== -->
+<div class="module-header">
+  <h2>MODULE III — Divide &amp; Conquer and Greedy Algorithms</h2>
+  <div class="subtitle">Part B: Q15 or Q16 (14 marks total)</div>
+</div>
+<div class="content">
+
+<!-- Q11: Dijkstra -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 6/6 PAPERS</span>
+    <span class="question-title">Dijkstra's Single Source Shortest Path Algorithm</span>
+    <span class="years">(Jun'22, May'23, Jun'23, Jan'24, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>Purpose:</strong> Find shortest paths from a single source vertex s to all other vertices. Works for non-negative edge weights only.</p>
+    <pre>
+DIJKSTRA(G, w, s):
+  for each vertex v in G.V:
+    v.d = ∞
+    v.π = NIL
+  s.d = 0
+  Q = all vertices (min-priority queue by .d)
+  while Q ≠ ∅:
+    u = EXTRACT-MIN(Q)
+    for each vertex v in Adj[u]:
+      RELAX(u, v, w)
+
+RELAX(u, v, w):
+  if v.d > u.d + w(u, v):
+    v.d = u.d + w(u, v)
+    v.π = u
+    UPDATE-KEY(Q, v, v.d)</pre>
+    <p><strong>Time Complexity:</strong></p>
+    <table>
+      <tr><th>Data Structure for Q</th><th>EXTRACT-MIN</th><th>DECREASE-KEY</th><th>Total</th></tr>
+      <tr><td>Array (simple)</td><td>O(V)</td><td>O(1)</td><td><strong>O(V²)</strong></td></tr>
+      <tr><td>Binary Min-Heap</td><td>O(log V)</td><td>O(log V)</td><td><strong>O((V+E) log V)</strong></td></tr>
+      <tr><td>Fibonacci Heap</td><td>O(log V)</td><td>O(1) amortized</td><td><strong>O(E + V log V)</strong></td></tr>
+    </table>
+    <div class="highlight-box">
+      <strong>Exam Numerical — Apply Dijkstra from source A:</strong><br>
+      Maintain a table: vertex | current shortest dist | previous node<br>
+      Each iteration: pick unvisited vertex with minimum distance, relax all neighbours.
+    </div>
+    <div class="tip-box">
+      <strong>Key property:</strong> Greedy — once a vertex is extracted from Q, its shortest path is finalized.<br>
+      <strong>Limitation:</strong> Fails with negative-weight edges. Use Bellman-Ford instead.
+    </div>
+  </div>
+</div>
+
+<!-- Q12: Fractional Knapsack -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 6/6 PAPERS</span>
+    <span class="question-title">Fractional Knapsack Problem — Greedy Algorithm</span>
+    <span class="years">(Jun'22, May'23, Jun'23, Jan'24, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>Problem:</strong> n items each with weight wᵢ and profit pᵢ. Knapsack capacity W. Maximize total profit. Fractions of items allowed.</p>
+    <div class="formula-box">
+      <strong>Greedy Strategy:</strong> Sort by profit-to-weight ratio pᵢ/wᵢ (descending). Take items greedily.
+    </div>
+    <pre>
+FRACTIONAL-KNAPSACK(W, items[1..n]):
+  for i = 1 to n: ratio[i] = p[i] / w[i]
+  Sort items by ratio descending
+  totalProfit = 0
+  remaining = W
+  for each item i (sorted order):
+    if w[i] ≤ remaining:
+      take all of item i
+      remaining -= w[i]
+      totalProfit += p[i]
+    else:
+      fraction = remaining / w[i]
+      totalProfit += fraction × p[i]
+      break
+  return totalProfit</pre>
+    <p><strong>Time Complexity: O(n log n)</strong> — dominated by sorting</p>
+    <div class="highlight-box">
+      <strong>Example (Jan'24 Q16a): n=5, W=10, profits=(30,20,100,90,160), weights=(5,10,20,30,40)</strong><br>
+      Ratios: 30/5=6, 20/10=2, 100/20=5, 90/30=3, 160/40=4<br>
+      Sorted order: item1(6), item3(5), item5(4), item4(3), item2(2)<br>
+      Take item1: w=5 ≤ 10, profit=30, remaining=5<br>
+      Take item3: w=20 &gt; 5, take fraction 5/20=0.25, profit=25<br>
+      Total profit = 30 + 25 = <strong>55</strong>
+    </div>
+    <hr class="section-divider">
+    <p><strong>Greedy Control Abstraction:</strong></p>
+    <pre>
+GREEDY(a, n):
+  solution = {}
+  for i = 1 to n:
+    x = SELECT(a)     // select best feasible candidate
+    if FEASIBLE(solution, x):
+      solution = UNION(solution, {x})
+  return solution</pre>
+  </div>
+</div>
+
+<!-- Q13: Merge Sort -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 5/6 PAPERS</span>
+    <span class="question-title">Merge Sort — Divide &amp; Conquer Algorithm + Complexity</span>
+    <span class="years">(Jun'22, May'23, Jun'23, Jan'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <pre>
+MERGE-SORT(A, p, r):
+  if p < r:
+    q = ⌊(p + r) / 2⌋
+    MERGE-SORT(A, p, q)
+    MERGE-SORT(A, q+1, r)
+    MERGE(A, p, q, r)
+
+MERGE(A, p, q, r):
+  n1 = q - p + 1;  n2 = r - q
+  Create L[1..n1+1] and R[1..n2+1]
+  for i = 1 to n1: L[i] = A[p+i-1]
+  for j = 1 to n2: R[j] = A[q+j]
+  L[n1+1] = ∞;  R[n2+1] = ∞
+  i = 1;  j = 1
+  for k = p to r:
+    if L[i] ≤ R[j]:
+      A[k] = L[i];  i++
+    else:
+      A[k] = R[j];  j++</pre>
+    <div class="formula-box">
+      <strong>Recurrence:</strong> T(n) = 2T(n/2) + Θ(n)<br>
+      <strong>Solution (Master Theorem Case 2):</strong> T(n) = <strong>Θ(n log n)</strong>
+    </div>
+    <div class="highlight-box">
+      <strong>Example: Sort [15, 12, 14, 17, 11, 13, 12, 16]</strong><br>
+      Split: [15,12,14,17] | [11,13,12,16]<br>
+      Split: [15,12] [14,17] | [11,13] [12,16]<br>
+      Split: [15][12] [14][17] | [11][13] [12][16]<br>
+      Merge up: [12,15] [14,17] | [11,13] [12,16]<br>
+      Merge: [12,14,15,17] | [11,12,13,16]<br>
+      Merge: [11,12,12,13,14,15,16,17]
+    </div>
+    <p><strong>Space Complexity: O(n)</strong> (auxiliary arrays for merge)</p>
+  </div>
+</div>
+
+<!-- Q14: Kruskal -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 5/6 PAPERS</span>
+    <span class="question-title">Kruskal's Minimum Spanning Tree Algorithm</span>
+    <span class="years">(Jun'22, May'23, Jun'23, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>MST:</strong> A spanning tree (connects all V vertices, no cycles) with minimum total edge weight.</p>
+    <pre>
+KRUSKAL(G, w):
+  A = {}                              // MST edge set
+  for each vertex v in G.V:
+    MAKE-SET(v)
+  Sort G.E by weight in non-decreasing order
+  for each edge (u, v) in sorted G.E:
+    if FIND-SET(u) ≠ FIND-SET(v):    // no cycle formed
+      A = A ∪ {(u, v)}
+      UNION(u, v)
+  return A</pre>
+    <p><strong>Time Complexity: O(E log E)</strong> or equivalently O(E log V)</p>
+    <ul>
+      <li>Sorting: O(E log E)</li>
+      <li>Union-Find (with union by rank + path compression): O(E α(V)) ≈ O(E)</li>
+      <li>Since |E| ≤ V², log E = O(log V) → total O(E log V)</li>
+    </ul>
+    <div class="tip-box">
+      <strong>Kruskal vs Prim:</strong><br>
+      Kruskal: sorts all edges, better for sparse graphs (small E).<br>
+      Prim: grows one tree from source, better for dense graphs.
+    </div>
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<!-- ================================================================== -->
+<!-- MODULE IV -->
+<!-- ================================================================== -->
+<div class="module-header">
+  <h2>MODULE IV — Dynamic Programming &amp; Backtracking / Branch &amp; Bound</h2>
+  <div class="subtitle">Part B: Q17 or Q18 (14 marks total)</div>
+</div>
+<div class="content">
+
+<!-- Q15: Floyd-Warshall -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 6/6 PAPERS</span>
+    <span class="question-title">Floyd-Warshall All-Pairs Shortest Path Algorithm</span>
+    <span class="years">(Jun'22, May'23, Jun'23, Jan'24, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>Purpose:</strong> Find shortest paths between ALL pairs of vertices. Works with negative-weight edges (but not negative cycles).</p>
+    <div class="formula-box">
+      <strong>Recurrence (Principle of Optimality):</strong><br>
+      d⁽ᵏ⁾ᵢⱼ = min(d⁽ᵏ⁻¹⁾ᵢⱼ , d⁽ᵏ⁻¹⁾ᵢₖ + d⁽ᵏ⁻¹⁾ₖⱼ)<br><br>
+      Interpretation: shortest path from i to j using only vertices {1,...,k} as intermediates =<br>
+      min(path not through k, path through k)
+    </div>
+    <pre>
+FLOYD-WARSHALL(W):
+  n = number of vertices
+  D⁽⁰⁾ = W                    // W[i][j] = edge weight, ∞ if no edge, 0 if i=j
+  for k = 1 to n:
+    for i = 1 to n:
+      for j = 1 to n:
+        d[i][j] = min(d[i][j], d[i][k] + d[k][j])
+  return D</pre>
+    <p><strong>Time Complexity: O(n³)</strong> — three nested loops over n vertices</p>
+    <p><strong>Space Complexity: O(n²)</strong></p>
+    <div class="highlight-box">
+      <strong>Exam tip — How to apply:</strong><br>
+      1. Write the weight matrix D⁽⁰⁾ (0 on diagonal, ∞ for no edge, weight otherwise)<br>
+      2. For each k=1,2,...,n: update D using the recurrence above<br>
+      3. Show D⁽¹⁾, D⁽²⁾, ..., D⁽ⁿ⁾ step by step<br>
+      4. Final D⁽ⁿ⁾ gives all-pairs shortest distances
+    </div>
+  </div>
+</div>
+
+<!-- Q16: 4-Queens Backtracking -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 6/6 PAPERS</span>
+    <span class="question-title">4-Queens Problem — Backtracking &amp; State Space Tree</span>
+    <span class="years">(Jun'22, May'23, Jun'23, Jan'24, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>N-Queens Problem:</strong> Place N queens on an N×N chessboard so no two queens attack each other (no same row, column, or diagonal).</p>
+    <div class="formula-box">
+      <strong>Backtracking Control Abstraction:</strong><br>
+      Try each column for the current row. If safe, place queen and recurse. If not safe or no column works, backtrack (remove last queen and try next column).
+    </div>
+    <pre>
+N-QUEENS(row):
+  if row > N: output solution; return
+  for col = 1 to N:
+    if SAFE(row, col):
+      place queen at (row, col)
+      N-QUEENS(row + 1)
+      remove queen from (row, col)    // backtrack
+
+SAFE(row, col):
+  for each queen already placed at (r, c):
+    if c == col: return false               // same column
+    if |r - row| == |c - col|: return false // same diagonal
+  return true</pre>
+    <div class="highlight-box">
+      <strong>4-Queens — Two Solutions:</strong><br>
+      Solution 1: Q₁=(1,2), Q₂=(2,4), Q₃=(3,1), Q₄=(4,3) → columns [2,4,1,3]<br>
+      Solution 2: Q₁=(1,3), Q₂=(2,1), Q₃=(3,4), Q₄=(4,2) → columns [3,1,4,2]
+    </div>
+    <p><strong>State Space Tree for 4-Queens:</strong></p>
+    <pre>
+Root: no queens placed
+  Col 1: Q1 at (1,1)
+    Col 1: (2,1) → UNSAFE (same col as Q1)
+    Col 2: (2,2) → UNSAFE (diagonal)
+    Col 3: (2,3) → safe, place Q2
+      Col 1: (3,1) → UNSAFE (diagonal with Q2)
+      ...all fail → BACKTRACK
+    Col 4: (2,4) → safe
+      Col 2: (3,2) → safe
+        → (4,...) all fail → backtrack
+      ... → BACKTRACK
+  BACKTRACK to Col 1 root — no solution with Q1 at col 1
+
+  Col 2: Q1 at (1,2)
+    Col 4: Q2 at (2,4)
+      Col 1: Q3 at (3,1)
+        Col 3: Q4 at (4,3) → SOLUTION! [2,4,1,3] ✓</pre>
+    <div class="tip-box">
+      <strong>Exam tip:</strong> Draw the state space tree showing at least 3 levels. Cross out ✗ on pruned nodes. Mark ✓ on solution nodes. Show both solutions.
+    </div>
+  </div>
+</div>
+
+<!-- Q17: Matrix Chain Multiplication -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 5/6 PAPERS</span>
+    <span class="question-title">Matrix Chain Multiplication — Dynamic Programming</span>
+    <span class="years">(May'23, Jun'23, Jan'24, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>Problem:</strong> Given matrices A₁, A₂, ..., Aₙ, find the optimal parenthesization to minimize scalar multiplications. Matrices with dimensions p₀×p₁, p₁×p₂, ..., pₙ₋₁×pₙ.</p>
+    <div class="formula-box">
+      <strong>Recurrence:</strong><br>
+      m[i,i] = 0<br>
+      m[i,j] = min over i ≤ k &lt; j { m[i,k] + m[k+1,j] + pᵢ₋₁ × pₖ × pⱼ }
+    </div>
+    <pre>
+MATRIX-CHAIN-ORDER(p):
+  n = p.length - 1
+  for i = 1 to n: m[i,i] = 0
+  for l = 2 to n:           // l = chain length
+    for i = 1 to n-l+1:
+      j = i + l - 1
+      m[i,j] = ∞
+      for k = i to j-1:
+        q = m[i,k] + m[k+1,j] + p[i-1]*p[k]*p[j]
+        if q < m[i,j]:
+          m[i,j] = q
+          s[i,j] = k        // store split point
+  return m, s</pre>
+    <div class="highlight-box">
+      <strong>Most repeated numerical: A(5×4), B(4×6), C(6×2), D(2×7)</strong><br>
+      p = [5, 4, 6, 2, 7]
+    </div>
+    <table>
+      <tr><th>m[i,j]</th><th>Calculation</th><th>Result</th></tr>
+      <tr><td>m[1,2]</td><td>5×4×6</td><td>120</td></tr>
+      <tr><td>m[2,3]</td><td>4×6×2</td><td>48</td></tr>
+      <tr><td>m[3,4]</td><td>6×2×7</td><td>84</td></tr>
+      <tr><td>m[1,3]</td><td>k=1: 0+48+5×4×2=88; k=2: 120+0+5×6×2=180</td><td><strong>88</strong> (k=1)</td></tr>
+      <tr><td>m[2,4]</td><td>k=2: 0+84+4×6×7=252; k=3: 48+0+4×2×7=104</td><td><strong>104</strong> (k=3)</td></tr>
+      <tr><td>m[1,4]</td><td>k=1: 0+104+5×4×7=244; k=2: 120+84+5×6×7=414; k=3: 88+0+5×2×7=158</td><td><strong>158</strong> (k=3)</td></tr>
+    </table>
+    <p><strong>Optimal cost: 158 scalar multiplications</strong></p>
+    <p><strong>Optimal parenthesization: ((A(BC))D)</strong></p>
+    <p><strong>Time Complexity: O(n³)</strong> | <strong>Space: O(n²)</strong></p>
+    <div class="tip-box">
+      <strong>Other common numericals:</strong><br>
+      5×6, 6×4, 4×8, 8×10 → p=[5,6,4,8,10] (Apr'25)<br>
+      5×4, 4×6, 6×2, 2×7 → p=[5,4,6,2,7] (Jun'23, May'24)<br>
+      4×10, 10×3, 3×12, 12×20, 20×7 → 5 matrices (Jan'24)
+    </div>
+  </div>
+</div>
+
+<!-- Q18: TSP Branch and Bound -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 5/6 PAPERS</span>
+    <span class="question-title">Travelling Salesman Problem — Branch and Bound</span>
+    <span class="years">(Jun'22, May'23, Jun'23, Jan'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>TSP Problem:</strong> Given n cities and distances between them, find the minimum cost Hamiltonian circuit (visits every city exactly once, returns to start).</p>
+    <div class="formula-box">
+      <strong>Branch and Bound for TSP:</strong><br>
+      1. Compute lower bound using row + column reduction of cost matrix<br>
+      2. Branch: at each node, choose next city to visit<br>
+      3. Prune: if lower bound ≥ current best solution, prune that branch<br>
+      4. Continue until leaf node (complete tour found) or all branches pruned
+    </div>
+    <p><strong>Computing Initial Lower Bound (Matrix Reduction):</strong></p>
+    <pre>
+Row Reduction:
+  For each row i: subtract min element of row i from all elements in row i
+  Record sum of all row minimums → row_reduction
+
+Column Reduction:
+  For each column j: subtract min element of column j from all elements in column j
+  Record sum of all column minimums → col_reduction
+
+Initial Lower Bound = row_reduction + col_reduction</pre>
+    <p><strong>Branching:</strong> When including edge (i,j):</p>
+    <pre>
+  Set row i and column j to ∞
+  Set cell (j, start_city) to ∞  (prevent premature return)
+  Reduce the new matrix
+  New lower bound = parent LB + cost(i,j) + reduction of new matrix</pre>
+    <div class="tip-box">
+      <strong>Exam tip:</strong> For a 4-city (A,B,C,D,E) matrix, write the cost matrix, perform reduction, show the state space tree with lower bounds at each node. Mark pruned nodes with ✗. The leaf with minimum cost = optimal TSP tour.
+    </div>
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<!-- ================================================================== -->
+<!-- MODULE V -->
+<!-- ================================================================== -->
+<div class="module-header">
+  <h2>MODULE V — NP-Completeness, Randomized &amp; Approximation Algorithms</h2>
+  <div class="subtitle">Part B: Q19 or Q20 (14 marks total)</div>
+</div>
+<div class="content">
+
+<!-- Q19: Randomized Quicksort -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 6/6 PAPERS</span>
+    <span class="question-title">Randomized Quicksort — Algorithm + Expected O(n log n) Analysis</span>
+    <span class="years">(Jun'22, May'23, Jun'23, Jan'24, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <pre>
+RANDOMIZED-QUICKSORT(A, p, r):
+  if p < r:
+    q = RANDOMIZED-PARTITION(A, p, r)
+    RANDOMIZED-QUICKSORT(A, p, q-1)
+    RANDOMIZED-QUICKSORT(A, q+1, r)
+
+RANDOMIZED-PARTITION(A, p, r):
+  i = RANDOM(p, r)          // pick random pivot
+  swap A[i] with A[r]
+  return PARTITION(A, p, r)
+
+PARTITION(A, p, r):
+  x = A[r]                  // pivot
+  i = p - 1
+  for j = p to r-1:
+    if A[j] ≤ x:
+      i = i + 1
+      swap A[i] with A[j]
+  swap A[i+1] with A[r]
+  return i + 1</pre>
+    <div class="formula-box">
+      <strong>Expected Running Time Analysis:</strong><br><br>
+      Let z₁ &lt; z₂ &lt; ... &lt; zₙ be sorted elements. Define indicator r.v.:<br>
+      Xᵢⱼ = 1 if zᵢ is compared to zⱼ during algorithm.<br><br>
+      Total comparisons X = Σᵢ₌₁ⁿ Σⱼ₌ᵢ₊₁ⁿ Xᵢⱼ<br><br>
+      E[Xᵢⱼ] = P(zᵢ compared with zⱼ) = 2/(j − i + 1)<br>
+      (zᵢ and zⱼ are compared iff one of them is chosen as pivot before any element strictly between them)<br><br>
+      E[X] = Σᵢ₌₁ⁿ Σⱼ₌ᵢ₊₁ⁿ 2/(j−i+1)<br>
+      Let k = j−i: = Σᵢ₌₁ⁿ Σₖ₌₁ⁿ⁻ⁱ 2/(k+1) ≤ Σᵢ₌₁ⁿ Σₖ₌₁ⁿ 2/k ≤ n × 2 ln n<br><br>
+      Therefore E[X] = <strong>O(n log n)</strong>
+    </div>
+    <div class="tip-box">
+      <strong>Why randomized?</strong> Deterministic quicksort is O(n²) in worst case (already sorted input). Random pivot selection makes worst case extremely unlikely — expected time is always O(n log n) regardless of input order.
+    </div>
+  </div>
+</div>
+
+<!-- Q20: Bin Packing -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">🔥 6/6 PAPERS</span>
+    <span class="question-title">Bin Packing Problem — First Fit Approximation + Ratio</span>
+    <span class="years">(Jun'22, May'23, Jun'23, Jan'24, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>Bin Packing Problem:</strong> Given n items of sizes s₁, s₂, ..., sₙ ∈ (0, 1], pack all items into minimum number of unit-capacity bins.</p>
+    <p>NP-Hard → use approximation algorithms.</p>
+    <div class="formula-box">
+      <strong>First Fit (FF) Algorithm:</strong><br>
+      For each item in order: place it in the first bin that has enough remaining space. If none, open a new bin.
+    </div>
+    <pre>
+FIRST-FIT(items[1..n]):
+  bins = []
+  for each item s in items:
+    placed = false
+    for each existing bin b:
+      if b.remaining_space ≥ s:
+        place item s in bin b
+        placed = true
+        break
+    if not placed:
+      open new bin; place item s in it
+  return number of bins used</pre>
+    <p><strong>Approximation Ratio: FF never uses more than ⌈17/10 × OPT⌉ bins</strong></p>
+    <hr class="section-divider">
+    <div class="formula-box">
+      <strong>First Fit Decreasing (FFD):</strong><br>
+      Sort items in non-increasing order of size, then apply First Fit.<br>
+      <strong>Approximation Ratio: FFD ≤ (11/9) × OPT + 6/9</strong>
+    </div>
+    <div class="tip-box">
+      <strong>Why approximate?</strong> Bin Packing is NP-Hard — no polynomial algorithm gives exact optimal solution (unless P=NP). An approximation algorithm runs in polynomial time and gives a solution within a guaranteed factor of OPT.
+    </div>
+    <div class="highlight-box">
+      <strong>Approximation Ratio definition:</strong> For minimization problem, algorithm A has ratio ρ(n) if for all inputs of size n:<br>
+      C(A) / C(OPT) ≤ ρ(n)<br>
+      where C(A) = algorithm's cost, C(OPT) = optimal cost.
+    </div>
+  </div>
+</div>
+
+<!-- Q21: CLIQUE NP-Complete -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">⚠️ 4/6 PAPERS</span>
+    <span class="question-title">Prove CLIQUE Problem is NP-Complete</span>
+    <span class="years">(Jun'22, Jun'23, May'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>CLIQUE Problem:</strong> Given graph G=(V,E) and integer k, does G contain a clique of size k? (A clique = subset of k vertices all pairwise connected.)</p>
+    <p>To prove NP-Complete, show: (1) CLIQUE ∈ NP, and (2) CLIQUE is NP-Hard (reduce known NP-Complete problem to CLIQUE).</p>
+    <hr class="section-divider">
+    <p><strong>Step 1: CLIQUE ∈ NP</strong></p>
+    <p>Certificate: a set S of k vertices.<br>
+    Verification: check all pairs (u,v) ∈ S are connected by an edge → O(k²) = polynomial. ✓</p>
+    <hr class="section-divider">
+    <p><strong>Step 2: CLIQUE is NP-Hard (Reduction from 3-CNF-SAT)</strong></p>
+    <p>Given: a 3-CNF formula φ with k clauses: C₁ ∧ C₂ ∧ ... ∧ Cₖ, each clause has exactly 3 literals.</p>
+    <p><strong>Construct graph G:</strong></p>
+    <ul>
+      <li>For each literal lᵢʳ in clause Cᵣ, create a vertex vᵢʳ → total 3k vertices</li>
+      <li>Add edge between vᵢʳ and vⱼˢ if and only if: (r ≠ s) AND (literals are not negations of each other)</li>
+    </ul>
+    <div class="formula-box">
+      <strong>Claim: φ is satisfiable ↔ G has a clique of size k</strong><br><br>
+      (⇒) If φ satisfiable, then each clause has at least one true literal. Pick one true literal from each clause. These k literals form a clique (no two are in same clause, no two are contradictory since all are true under same assignment).<br><br>
+      (⟸) If G has clique of size k, then each vertex in clique comes from a different clause. Assign each clique literal to true. No contradictions since clique edges exclude negating pairs → consistent assignment satisfies φ.
+    </div>
+    <p>Reduction is polynomial. Therefore CLIQUE is NP-Hard. Combined with NP membership → <strong>CLIQUE is NP-Complete. □</strong></p>
+  </div>
+</div>
+
+<!-- Q22: Las Vegas vs Monte Carlo -->
+<div class="question-block hot">
+  <div class="question-header">
+    <span class="freq-badge">⚠️ 4/6 PAPERS</span>
+    <span class="question-title">Las Vegas vs Monte Carlo Algorithms + Advantages of Randomized Algorithms</span>
+    <span class="years">(Jun'22, Jun'23, Jan'24, Apr'25)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <table>
+      <tr><th>Feature</th><th>Las Vegas</th><th>Monte Carlo</th></tr>
+      <tr><td>Output Correctness</td><td>Always correct</td><td>May be incorrect (with small probability)</td></tr>
+      <tr><td>Running Time</td><td>Random (expected polynomial)</td><td>Always bounded (deterministic)</td></tr>
+      <tr><td>On bad random choice</td><td>Reruns with new random bits</td><td>Returns possibly wrong answer</td></tr>
+      <tr><td>Error probability</td><td>0 (no errors)</td><td>ε (small but non-zero)</td></tr>
+      <tr><td>Example</td><td>Randomized Quicksort</td><td>Miller-Rabin Primality Test</td></tr>
+    </table>
+    <p style="margin-top: 10px;"><strong>Las Vegas:</strong> "I will always give you the right answer, but I can't tell you exactly when." (e.g., Randomized Quicksort — always sorts correctly, expected O(n log n))</p>
+    <p><strong>Monte Carlo:</strong> "I will give you an answer quickly, but it might occasionally be wrong." (e.g., Miller-Rabin — runs in O(k log²n), wrong with probability ≤ 4⁻ᵏ)</p>
+    <hr class="section-divider">
+    <p><strong>Advantages of Randomized over Deterministic Algorithms:</strong></p>
+    <ol>
+      <li><strong>No adversarial worst case:</strong> Random choices prevent any input from always being worst case.</li>
+      <li><strong>Simpler algorithms:</strong> Randomized algorithms often simpler to implement (e.g., randomized quicksort vs. deterministic O(n log n) algorithms).</li>
+      <li><strong>Better expected performance:</strong> Expected O(n log n) for quicksort vs O(n log n) for merge sort — but quicksort has better constants in practice.</li>
+      <li><strong>Breaking symmetry:</strong> Randomization helps in distributed systems to break symmetry without communication.</li>
+      <li><strong>Derandomization possible:</strong> Many randomized algorithms can later be derandomized.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- Q23: Vertex Cover -->
+<div class="question-block mild">
+  <div class="question-header">
+    <span class="freq-badge">📘 3/6 PAPERS</span>
+    <span class="question-title">Vertex Cover is NP-Complete / NP-Hard</span>
+    <span class="years">(May'23, Jan'24, May'24)</span>
+  </div>
+  <div class="answer-section">
+    <div class="answer-label">Answer</div>
+    <p><strong>Vertex Cover:</strong> A vertex cover of graph G=(V,E) is a subset S ⊆ V such that for every edge (u,v) ∈ E, at least one of u, v is in S. Decision problem: does G have a vertex cover of size ≤ k?</p>
+    <p><strong>Step 1: VERTEX-COVER ∈ NP</strong></p>
+    <p>Certificate: a set S of k vertices. Verification: check each edge has at least one endpoint in S → O(E). ✓</p>
+    <p><strong>Step 2: NP-Hard (Reduction from CLIQUE)</strong></p>
+    <div class="formula-box">
+      <strong>Key Lemma:</strong> S is a clique in G ↔ V − S is a vertex cover in complement graph G̅<br><br>
+      Complement graph G̅: edge (u,v) ∈ G̅ ↔ (u,v) ∉ G<br><br>
+      G has clique of size k ↔ G̅ has vertex cover of size |V| − k
+    </div>
+    <p>Reduction: Given (G, k) as CLIQUE instance, output (G̅, |V|−k) as VERTEX-COVER instance. This is polynomial (computing complement takes O(V²)). Correctness from the lemma. Therefore VERTEX-COVER is NP-Hard → NP-Complete. □</p>
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<!-- ================================================================== -->
+<!-- LAST-MINUTE PRIORITY CHEAT SHEET -->
+<!-- ================================================================== -->
+<div class="important-topics">
+  <h2>Last-Minute Priority Topics — What to Study First</h2>
+
+  <div class="module-topics">
+    <h3>MODULE I — Recurrences &amp; Complexity</h3>
+    <div class="topic-item"><span class="must">MUST</span> Asymptotic notations: Big-Oh/Omega/Theta definitions + graphs (appeared every paper)</div>
+    <div class="topic-item"><span class="must">MUST</span> Recursion tree method with 2-3 examples T(n)=2T(n/2)+n, T(n/3)+T(2n/3)+n</div>
+    <div class="topic-item"><span class="must">MUST</span> Insertion sort / linear search best-worst-avg case with recurrence</div>
+    <div class="topic-item"><span class="should">SHOULD</span> Master theorem — the 3 cases with examples</div>
+    <div class="topic-item"><span class="should">SHOULD</span> Substitution method — guess and prove by induction</div>
+  </div>
+
+  <div class="module-topics">
+    <h3>MODULE II — Graph &amp; Trees</h3>
+    <div class="topic-item"><span class="must">MUST</span> DFS: algorithm + O(V+E) proof + 4 types of edge classification</div>
+    <div class="topic-item"><span class="must">MUST</span> AVL Tree: 4 rotation types (LL/RR/LR/RL) + construction example</div>
+    <div class="topic-item"><span class="must">MUST</span> Disjoint Set: MAKE-SET, UNION, FIND-SET + connected components algorithm</div>
+    <div class="topic-item"><span class="should">SHOULD</span> BFS: algorithm + O(V+E) proof</div>
+    <div class="topic-item"><span class="should">SHOULD</span> Strongly Connected Components: Kosaraju's 2-DFS algorithm</div>
+  </div>
+
+  <div class="module-topics">
+    <h3>MODULE III — Greedy &amp; Divide-Conquer</h3>
+    <div class="topic-item"><span class="must">MUST</span> Dijkstra's SSSP: full algorithm + complexity table + apply to a graph</div>
+    <div class="topic-item"><span class="must">MUST</span> Fractional Knapsack: sort by p/w ratio + greedy selection + numerical</div>
+    <div class="topic-item"><span class="must">MUST</span> Merge Sort: algorithm + T(n)=2T(n/2)+n → O(n log n) + trace example</div>
+    <div class="topic-item"><span class="should">SHOULD</span> Kruskal's MST: algorithm + O(E log E) + apply to a graph</div>
+  </div>
+
+  <div class="module-topics">
+    <h3>MODULE IV — DP &amp; Backtracking</h3>
+    <div class="topic-item"><span class="must">MUST</span> Floyd-Warshall: recurrence + O(n³) + fill the D matrix step by step</div>
+    <div class="topic-item"><span class="must">MUST</span> 4-Queens: backtracking approach + draw state space tree + both solutions</div>
+    <div class="topic-item"><span class="must">MUST</span> Matrix Chain Multiplication: recurrence + fill m[i,j] table + optimal parenthesization</div>
+    <div class="topic-item"><span class="should">SHOULD</span> TSP Branch &amp; Bound: matrix reduction + lower bound + state space tree</div>
+  </div>
+
+  <div class="module-topics">
+    <h3>MODULE V — NP &amp; Randomized</h3>
+    <div class="topic-item"><span class="must">MUST</span> Randomized Quicksort: algorithm + expected O(n log n) using indicator r.v.</div>
+    <div class="topic-item"><span class="must">MUST</span> Bin Packing First Fit: algorithm + approximation ratio 17/10</div>
+    <div class="topic-item"><span class="must">MUST</span> CLIQUE NP-Complete: CLIQUE ∈ NP + reduction from 3-CNF-SAT</div>
+    <div class="topic-item"><span class="should">SHOULD</span> Las Vegas vs Monte Carlo: comparison table + advantages of randomized algorithms</div>
+    <div class="topic-item"><span class="should">SHOULD</span> Vertex Cover NP-Complete: reduction from CLIQUE using complement graph</div>
+  </div>
+
+  <div style="margin-top: 20px; padding: 16px; background: rgba(255,255,255,0.15); border-radius: 8px;">
+    <p style="font-size: 14px; font-weight: bold; color: #a5d6a7;">Questions that appeared in EVERY SINGLE PAPER (6/6):</p>
+    <p style="margin-top: 8px;">→ Asymptotic notations &amp; recursion tree &nbsp;|&nbsp; Dijkstra's algorithm &nbsp;|&nbsp; Fractional Knapsack</p>
+    <p>→ Floyd-Warshall &nbsp;|&nbsp; 4-Queens backtracking &nbsp;|&nbsp; Randomized Quicksort &nbsp;|&nbsp; Bin Packing First Fit</p>
+    <p style="margin-top: 8px; color: #ff8a65;">These 7 topics = guaranteed questions. Master them first.</p>
+  </div>
+</div>
+
+</body>
+</html>

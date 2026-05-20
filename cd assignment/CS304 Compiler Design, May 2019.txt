@@ -1,0 +1,109 @@
+B Fl031
+APJ ABDUL KALAM TECHNOLOGICAL
+SIXTH SEMESTER B.TECH DEGREE EXAMINATION(R&S), 2019
+Course Code: CS304
+Course Name: COMPILER DESIGN
+Marks
+(3)
+(3)
+1
+2
+Reg No.:
+Max. Marks: 100
+all strings of 0's and 1's that do not contain substring 01 1
+3 Consider the context free grammar S->aSbS lbSaS l€
+Check whether the grammar is ambiguous or not
+4 ". What is Recursive Descent parsing? List the problems faced
+6. a)
+Duration: 3 Hours
+PART A
+Answer all questions, each carries3 marks.
+Describe input buffering scheme in lexical analyzer.
+Construct a regular expression to denote a language L over I= {0,1} accepting
+(s)
+(4)
+5a)
+b)
+parser.
+PART B
+Answer any two full questions, each carries9 marks.
+Explain the different phases in the design of a compiler.
+Find the FIRST and FOLLOW of the non-terminals in the grammar
+S->aABe . '
+A->Abclb
+B->d
+Design a recursive descent parser for the gfttrnmar
+E->E+TlT
+T.>T*F IF 
+D]
+F->(E) lid
+Develop a lexical analyzer for the token identifier.
+What is left recursive grammar? Give an example. What are the steps. in
+removing left recursion?
+b) Explain any four compiler writing tools
+(3)
+in designing such a (3)
+(5)
+(4)
+(s)
+(4)
+b)
+a)
+Page 1 of 2
+B F1031
+. PART C
+Answer all questions, each carries3 marks.
+Pages: 2
+Explain the main actions in a shift reduce parser (3)
+What are different pa$ing conflicts in SLR parsing table? (3)
+What are annotated parse trees? Give examples. (3)
+What are L-attributed definitions and S-attributed definitions in a syntax directed (3)
+translation scheme?
+ri
+8
+9
+10
+11
+PART D
+Answer any twofull quesfions, each carries9 marks.
+12 a) Find the LR(0) items for the grammar
+S->SS lal€.
+b) Explain bottom-.up evaluation of s-attributed definitions.
+13 a) Derive LALR (1) parsrng algorithm for following grammar
+S)AS/b
+A)SA/a o
+b) Design a q@e checker for simple arithmetic operations.
+14 a) Explain the slmtax directed definition of a simple desk calculator.
+Explain operator grarnmar and operator precedence parsing
+PART E
+Answer anyfourfull questions, each carriesl0 marks.
+a) Explain storage organization and storage allocation strategies
+a) Explain intdrmediate code generation of an assignment statement '
+a) Explain quadruples, triples and dags with an example each.
+a) Explain the principal sources of optimization
+a) Explain optimization of basic blocks
+b) With suitable examples explairlloop optimization.
+a) Explain issues in design of a code gerterator
+b) Explain simple code generation algorithm
+(4)
+(5)
+(6)
+(3)
+(s)
+(4)
+l5
+16
+T7
+18
+l9
+20
+(10)
+(10)
+(10)
+(10)
+(5)
+(5).
+(5)
+(s)
+******:t*
+Page 2 of 2

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where pdftotext *)",
+      "Bash(where python *)",
+      "Bash(where python3 *)",
+      "Bash(where py *)",
+      "Bash(pdftotext \"D:\\\\Aman\\\\notes\\\\ADA\\\\CST306_papers_merged.pdf\" -)"
+    ]
+  }
+}

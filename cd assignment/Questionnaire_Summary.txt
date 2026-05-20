@@ -1,0 +1,59 @@
+COMPILER DESIGN (CST302) - PART B QUESTIONNAIRE SUMMARY
+==========================================================
+
+Based on analysis of Question Papers: May 2024, June 2023, June 2022, July 2021, May 2019.
+
+MODULE 1: INTRODUCTION & LEXICAL ANALYSIS
+-----------------------------------------
+1. Phases of a Compiler (Frequency: 5/5 years) - 8 to 14 Marks
+   - Must explain all phases with diagram and an example statement.
+2. Input Buffering (Buffer Pairs & Sentinels) (Frequency: 4/5 years) - 6 to 8 Marks
+   - Diagram of two-buffer scheme and logic for sentinels.
+3. Compiler Construction Tools (Frequency: 4/5 years) - 6 Marks
+   - List and explain Parser Gen, Scanner Gen, SDT engine, etc.
+4. Bootstrapping & T-Diagrams (Frequency: 3/5 years) - 3 to 7 Marks
+   - Definition and diagram for self-hosting compilers.
+
+MODULE 2: SYNTAX ANALYSIS (TOP-DOWN)
+------------------------------------
+1. FIRST and FOLLOW Computation (Frequency: 5/5 years) - 6 to 8 Marks
+   - Algorithms and practical calculation for given grammars.
+2. LL(1) Parsing Table Construction (Frequency: 4/5 years) - 8 to 14 Marks
+   - Creating table and checking LL(1) condition.
+3. Recursive Descent Parser (Frequency: 3/5 years) - 6 to 8 Marks
+   - Writing procedural code for a given grammar.
+4. Left Recursion & Left Factoring (Frequency: 4/5 years) - 3 to 6 Marks
+   - Algorithms and examples.
+
+MODULE 3: SYNTAX ANALYSIS (BOTTOM-UP)
+-------------------------------------
+1. SLR/CLR/LALR Parsing Table (Frequency: 5/5 years) - 14 Marks
+   - Canonical collection of items and action/goto table.
+2. Handle and Handle Pruning (Frequency: 4/5 years) - 5 to 6 Marks
+   - Definitions and indicating handles in reductions.
+3. Shift-Reduce Parser Conflicts (Frequency: 3/5 years) - 6 Marks
+   - S-R and R-R conflicts explanation.
+
+MODULE 4: INTERMEDIATE CODE & SDT
+---------------------------------
+1. Syntax Directed Definitions (SDD) (Frequency: 5/5 years) - 7 to 8 Marks
+   - SDD for Desk Calculator or Type Declarations.
+2. Storage Allocation Strategies (Frequency: 4/5 years) - 7 to 8 Marks
+   - Static, Stack, and Heap allocation.
+3. Three-Address Code Representations (Frequency: 4/5 years) - 6 to 8 Marks
+   - Quadruples, Triples, and Indirect Triples.
+4. DAG Construction (Frequency: 3/5 years) - 6 to 8 Marks
+   - Creating Directed Acyclic Graph for expressions.
+
+MODULE 5: CODE OPTIMIZATION & GENERATION
+----------------------------------------
+1. Sources of Code Optimization (Frequency: 5/5 years) - 8 to 10 Marks
+   - Local/Global optimization, Constant folding, Dead code, etc.
+2. Basic Block Optimization (Frequency: 4/5 years) - 6 to 8 Marks
+   - Partitioning into blocks and structure-preserving transforms.
+3. Issues in Code Generator Design (Frequency: 4/5 years) - 6 to 8 Marks
+   - Instruction selection, Register allocation, Evaluation order.
+4. Peephole Optimization (Frequency: 3/5 years) - 3 to 8 Marks
+   - Redundant instruction elimination, Flow of control, etc.
+
+Detailed answers and diagrams are available in the HTML Revision Guide.

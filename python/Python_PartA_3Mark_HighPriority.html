@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Programming in Python - Part A 3 Mark High Priority</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;font-size:13.5px;line-height:1.6;color:#1d2433;background:#f3f7fb}
+.cover{min-height:100vh;background:linear-gradient(135deg,#12355b,#1f7a8c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 32px;page-break-after:always}
+.cover h1{font-size:34px;margin-bottom:8px}.cover h2{font-size:18px;font-weight:400;opacity:.88;margin-bottom:26px}.cover p{font-size:13px;opacity:.9;line-height:2}
+.pill{display:inline-block;margin:6px;padding:8px 16px;border-radius:22px;font-weight:700;font-size:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55)}
+.mod-header{page-break-before:always;padding:28px 36px 14px;display:flex;gap:18px;align-items:center}.mod-num{font-size:46px;font-weight:900;opacity:.18}.mod-header h2{font-size:22px}.mod-header p{font-size:12px;color:#5b6472}
+.m1 .mod-num,.m1 h2{color:#c0392b}.m2 .mod-num,.m2 h2{color:#7d3c98}.m3 .mod-num,.m3 h2{color:#1f6f8b}.m4 .mod-num,.m4 h2{color:#238b45}.m5 .mod-num,.m5 h2{color:#d35400}
+.qcard{background:#fff;margin:0 28px 18px;border-radius:10px;box-shadow:0 2px 10px rgba(20,35,60,.08);overflow:hidden;page-break-inside:avoid}.qhead{display:flex;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid #e9edf3}.freq{font-size:11px;font-weight:800;border-radius:16px;padding:4px 10px;white-space:nowrap}.f5{background:#fdecea;color:#b71c1c;border:2px solid #b71c1c}.f4{background:#fff3e0;color:#c45100;border:2px solid #c45100}.f3{background:#e8f5e9;color:#1b5e20;border:2px solid #1b5e20}.f2{background:#e3f2fd;color:#0d47a1;border:2px solid #0d47a1}.qtitle{font-weight:750;font-size:14.5px;flex:1}.body{padding:16px 20px}.label{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#6b7280;margin-top:8px}
+.asked{background:#fff7df;border-left:5px solid #f0b429;padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0}.idea{background:#f8fafc;border-left:4px solid #64748b;padding:10px 14px;margin:8px 0;border-radius:0 8px 8px 0}.ans{background:#eef7ff;border:1px solid #6bb6e8;padding:12px 14px;margin:8px 0;border-radius:8px}.remember{background:#fff8e6;border:1px solid #f0b429;padding:10px 14px;border-radius:8px;margin:8px 0}
+pre{background:#1e1e2e;color:#e6edf3;padding:12px 14px;border-radius:8px;white-space:pre-wrap;font-family:Consolas,"Courier New",monospace;font-size:12px;margin:8px 0}code{background:#e8eef8;padding:1px 5px;border-radius:4px}table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}th{background:#34495e;color:white;text-align:left;padding:7px 9px}td{border:1px solid #dfe5ec;padding:6px 9px}li{margin-left:22px}
+@media print{body{background:white;font-size:12px}.qcard{box-shadow:none;border:1px solid #ddd}.cover,.freq,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="cover">
+  <h1>Programming in Python</h1>
+  <h2>Part A - 3 Mark High Priority Questions</h2>
+  <div><span class="pill">Repeated questions only</span><span class="pill">Module wise</span><span class="pill">Beginner friendly answers</span></div>
+  <p>Study order: most repeated topics first inside each module.<br>Only topics asked at least two times are included. One-time questions are skipped.</p>
+</div>
+
+<div class="mod-header m1"><div class="mod-num">I</div><div><h2>Module I - Basics, Operators, Loops</h2><p>Expressions, identifiers, loops, type conversion, basic programs</p></div></div>
+
+<div class="qcard m1"><div class="qhead"><span class="freq f5">Asked 5 Times</span><span class="qtitle">Evaluate Python expressions / predict output</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Evaluate the following Python expressions and write the result: a) 2**3**2, b) round(83.37), c) chr(ord('A') + 3)</li><li>Assuming num=125, determine the value of each of the following Python expressions: (i) num//100, (ii) num%100, (iii) not((num&lt;45.9)&amp;(6*2&lt;=13))</li><li>Let the variable x be "dog" and the variable y be "cat". Write the values returned by the following operations: a) x*4 + ' ' + 4*y, b) x*len(x+y)</li><li>Write the output of the following python statements: i) round(12.57), ii) 5//2, iii) int(6.5)</li><li>Write the output of following python code: S = "Computer", print(S[::2]), print(S[::-1]), print(S[:])</li></ul>
+</div>
+<div class="idea">This is testing operator priority, slicing, integer division, modulo, string repetition and built-in functions.</div>
+<div class="ans"><b>Exam-ready points:</b>
+<ul><li><code>**</code> is exponentiation and works right to left: <code>2**3**2 = 2**9 = 512</code>.</li><li><code>//</code> gives integer quotient: <code>125//100 = 1</code>.</li><li><code>%</code> gives remainder: <code>125%100 = 25</code>.</li><li><code>round(83.37)</code> gives <code>83</code>.</li><li><code>ord('A')</code> gives ASCII value 65, so <code>chr(ord('A')+3)</code> gives <code>'D'</code>.</li></ul></div>
+<pre># Common examples
+print(2 ** 3 ** 2)          # 512
+print(round(83.37))         # 83
+print(chr(ord('A') + 3))    # D
+print(125 // 100)           # 1
+print(125 % 100)            # 25</pre>
+<div class="remember">Write the final output exactly as Python prints it. For strings, include quotes only if the question asks for value representation.</div>
+</div></div>
+
+<div class="qcard m1"><div class="qhead"><span class="freq f3">Asked 3 Times</span><span class="qtitle">Loops: definite iteration, indefinite iteration and loop output</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Differentiate between definite iteration and indefinite iteration in Python.</li><li>What will be the output if the following code fragments are executed? <code>for j in range(2,10,4): print(j)</code></li></ul>
+</div>
+<div class="ans"><b>Definite iteration:</b> The number of repetitions is known before the loop starts. Python mainly uses <code>for</code> loop for this.</div>
+<pre>for i in range(1, 6):   # runs exactly 5 times
+    print(i)</pre>
+<div class="ans"><b>Indefinite iteration:</b> The number of repetitions is not fixed. The loop continues until a condition becomes false. Python uses <code>while</code> loop.</div>
+<pre>n = 5
+while n > 0:
+    print(n)
+    n -= 1</pre>
+<div class="remember">For 3 marks, write the definition of both loop types and one example difference. Mention <code>for</code> for known count and <code>while</code> for condition-based repetition.</div>
+</div></div>
+
+<div class="qcard m1"><div class="qhead"><span class="freq f3">Asked 3 Times</span><span class="qtitle">Basic number programs: reverse, digit sum, prime, factorial, right triangle</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write a Python program to count the positive and negative numbers in a given set of numbers.</li><li>Write a python program to reverse a number and also find the sum of the digits of that number.</li><li>Write a program that accepts the lengths of three sides of a triangle as inputs and outputs whether or not the triangle is a right triangle.</li><li>Write a Python program to print all palindromes in a line of text.</li></ul>
+</div>
+<div class="ans"><b>Theory:</b> Number programs usually process digits or test divisibility. To process digits, <code>n % 10</code> extracts the last digit and <code>n // 10</code> removes the last digit. For prime checking, a number is prime if it is greater than 1 and has no divisor other than 1 and itself.</div>
+<div class="label">Reverse and sum of digits</div>
+<pre>n = int(input("Enter number: "))
+rev = 0
+total = 0
+
+while n > 0:
+    d = n % 10          # last digit
+    rev = rev * 10 + d  # add digit to reverse
+    total += d          # add digit to sum
+    n //= 10            # remove last digit
+
+print("Reverse =", rev)
+print("Sum =", total)</pre>
+<div class="label">Prime checking</div>
+<pre>n = int(input("Enter number: "))
+is_prime = True
+
+if n <= 1:
+    is_prime = False
+else:
+    for i in range(2, n):
+        if n % i == 0:
+            is_prime = False
+            break
+
+print("Prime" if is_prime else "Not prime")</pre>
+<div class="remember">For 3 marks, write input, logic, and output. Comments help you remember why each line is used.</div>
+</div></div>
+
+<div class="mod-header m2"><div class="mod-num">II</div><div><h2>Module II - Lists, Dictionaries, Files, Functions</h2><p>Collections, recursion, file handling, higher order functions</p></div></div>
+
+<div class="qcard m2"><div class="qhead"><span class="freq f5">Asked 5 Times</span><span class="qtitle">Lists, tuples, dictionaries - comparison and output</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Assume that the variable mydata refers to the list [5, 3, 7]. Write the values of the following expressions: a) mydata[0:2], b) mydata[-1], c) tuple(mydata)</li><li>List one similarity and one difference between List and Dictionary datatype.</li><li>Write the output for the following python statements: t1= (10, 20, 30,40), print (t1[:3]), print(t1[:])</li><li>Differentiate between lists and tuples with the help of examples.</li></ul>
+</div>
+<table><tr><th>Type</th><th>Meaning</th><th>Example</th></tr><tr><td>List</td><td>Ordered, mutable collection</td><td><code>[10, 20, 30]</code></td></tr><tr><td>Tuple</td><td>Ordered, immutable collection</td><td><code>(10, 20, 30)</code></td></tr><tr><td>Dictionary</td><td>Stores key-value pairs</td><td><code>{'a': 10}</code></td></tr></table>
+<div class="ans"><b>Theory:</b> A list keeps values in order and allows modification using index positions. A tuple also keeps values in order, but it cannot be changed after creation. A dictionary stores data as key-value pairs, so values are accessed using keys instead of index numbers.</div>
+<pre>mydata = [5, 3, 7]
+print(mydata[0:2])    # [5, 3]
+print(mydata[-1])     # 7
+print(tuple(mydata))  # (5, 3, 7)</pre>
+<div class="ans"><b>List vs dictionary:</b> Both can store many values. A list accesses values using index numbers; a dictionary accesses values using keys.</div>
+</div></div>
+
+<div class="qcard m2"><div class="qhead"><span class="freq f3">Asked 3 Times</span><span class="qtitle">Recursion, factorial, Fibonacci, GCD</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Define recursion and write a program in python to generate Fibonacci series using recursion.</li><li>Write a recursive function in python to find GCD of two numbers.</li></ul>
+</div>
+<div class="idea">Recursion means a function calls itself. It must have a base condition, otherwise it never stops.</div>
+<div class="ans"><b>Exam explanation:</b> A recursive solution has two parts: a base case that directly returns an answer, and a recursive case that reduces the problem into a smaller same type of problem. Factorial uses <code>n * factorial(n - 1)</code>, Fibonacci uses the sum of previous two terms, and GCD can use Euclid's rule <code>gcd(a, b) = gcd(b, a % b)</code>.</div>
+<pre>def factorial(n):
+    if n == 0 or n == 1:     # base case
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))          # 120</pre>
+<pre>def gcd(a, b):
+    if b == 0:
+        return a
+    return gcd(b, a % b)
+
+print(gcd(24, 18))           # 6</pre>
+<pre>def fib(n):
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+for i in range(6):
+    print(fib(i), end=" ")</pre>
+</div></div>
+
+<div class="qcard m2"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="qtitle">Higher order functions: map, filter, reduce</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Define higher order functions used for mapping, filtering and reducing with examples.</li></ul>
+</div>
+<div class="ans">A higher order function takes another function as input or returns a function.</div>
+<div class="ans"><b>Theory:</b> These functions help process collections without writing long loops. <code>map()</code> transforms every item, <code>filter()</code> keeps only items that satisfy a condition, and <code>reduce()</code> repeatedly combines items to produce one final value.</div>
+<pre>from functools import reduce
+
+nums = [1, 2, 3, 4, 5]
+print(list(map(lambda x: x * x, nums)))      # squares
+print(list(filter(lambda x: x % 2 == 0, nums))) # even numbers
+print(reduce(lambda a, b: a + b, nums))      # sum</pre>
+<table><tr><th>Function</th><th>Use</th></tr><tr><td><code>map()</code></td><td>Applies function to every item</td></tr><tr><td><code>filter()</code></td><td>Selects only matching items</td></tr><tr><td><code>reduce()</code></td><td>Combines values into one result</td></tr></table>
+</div></div>
+
+<div class="qcard m2"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="qtitle">File handling basics</span></div><div class="body">
+<div class="ans"><b>Theory:</b> File handling is used to store data permanently and read it later. A file is opened in a mode such as read <code>"r"</code>, write <code>"w"</code>, or append <code>"a"</code>. Each line read from a text file is a string, so numeric data must be stripped and converted before calculation.</div>
+<pre>f = open("num.txt", "r")
+total = 0
+count = 0
+
+for line in f:
+    n = int(line.strip())   # convert line to integer
+    total += n
+    count += 1
+
+f.close()
+print("Average =", total / count)</pre>
+<div class="remember">For file questions, marks usually come from opening file, loop reading, conversion/processing, closing or using <code>with</code>, and printing output.</div>
+</div></div>
+
+<div class="mod-header m3"><div class="mod-num">III</div><div><h2>Module III - Turtle, GUI, Image Processing</h2><p>Turtle methods, Tkinter/event-driven GUI, image methods</p></div></div>
+
+<div class="qcard m3"><div class="qhead"><span class="freq f5">Asked 6 Times</span><span class="qtitle">Turtle graphics and turtle methods</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>What is turtle graphics? Write any two turtle methods.</li><li>Write a python program to draw a star using turtle.</li><li>Illustrate the function of following methods in turtle: i) turtle.setheading(0), ii) turtle.forward(50), iii) turtle.left(90)</li><li>How can you set the drawing speed of the turtle in the Turtle module? Give an example.</li><li>Write a Python program to draw a hexagon using turtle graphics.</li></ul>
+</div>
+<div class="ans">Turtle graphics is a simple way to draw shapes using a cursor called turtle. The turtle moves on the screen according to commands.</div>
+<div class="ans"><b>Exam explanation:</b> The turtle has a position, direction, pen state and color. Movement methods draw lines, turning methods change direction, and fill methods are used to color closed shapes. It is useful for teaching graphics and loops because repeated movements create regular shapes.</div>
+<table><tr><th>Method</th><th>Use</th></tr><tr><td><code>forward(100)</code></td><td>Moves turtle forward by 100 pixels</td></tr><tr><td><code>left(90)</code> / <code>right(90)</code></td><td>Turns turtle</td></tr><tr><td><code>speed(1)</code></td><td>Sets drawing speed</td></tr><tr><td><code>begin_fill()</code>, <code>end_fill()</code></td><td>Fills a closed shape</td></tr><tr><td><code>setheading(0)</code></td><td>Sets direction to east/right</td></tr></table>
+<pre>import turtle
+
+t = turtle.Turtle()
+t.speed(2)
+for i in range(6):       # hexagon has 6 sides
+    t.forward(100)
+    t.left(60)
+
+turtle.done()</pre>
+</div></div>
+
+<div class="qcard m3"><div class="qhead"><span class="freq f5">Asked 6 Times</span><span class="qtitle">GUI, Tkinter, event-driven programming</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Explain event driven programming in python with a programming example.</li><li>Comment on event driven programming.</li><li>List the steps to create a GUI application using Tkinter.</li><li>Explain three GUI window attribute?</li><li>Describe two fundamental differences between terminal-based user interfaces and GUIs.</li><li>Write a GUI program to display the label "Welcome" on the window. Explain the methods used.</li></ul>
+</div>
+<div class="ans">A GUI program uses windows, labels, buttons and entry fields. Event-driven programming means the program waits for user actions like button click or mouse press and then runs the connected function.</div>
+<div class="ans"><b>Entry field:</b> An entry field is a GUI component used to accept input from the user. In Tkinter, <code>Entry</code> can read text using <code>get()</code> and output can be shown by changing a label or inserting text into another field.</div>
+<pre>import tkinter as tk
+
+def show():
+    label.config(text="Welcome")
+
+root = tk.Tk()
+root.title("Demo")
+
+label = tk.Label(root, text="")
+label.grid(row=0, column=0)
+
+button = tk.Button(root, text="Click", command=show)
+button.grid(row=1, column=0)
+
+root.mainloop()</pre>
+<div class="remember"><code>mainloop()</code> keeps the window open and listens for events.</div>
+</div></div>
+
+<div class="qcard m3"><div class="qhead"><span class="freq f5">Asked 5 Times</span><span class="qtitle">Image processing: grayscale, compression, image libraries</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>What are lossless and lossy compression methods of images?</li></ul>
+</div>
+<div class="ans">Image processing means changing or analyzing an image using programs. Common libraries are PIL/Pillow, OpenCV and the textbook <code>images</code> module.</div>
+<div class="ans"><b>Grayscale theory:</b> A color pixel has red, green and blue components. To convert it to grayscale, one brightness value is calculated and stored in all three components. A common formula is <code>0.299R + 0.587G + 0.114B</code>, because human eyes are more sensitive to green.</div>
+<pre>from PIL import Image
+
+img = Image.open("input.jpg")
+gray = img.convert("L")     # converts color image to grayscale
+gray.save("gray.jpg")</pre>
+<div class="ans"><b>Lossless compression:</b> No data is lost; original image can be recovered. Example: PNG. <br><b>Lossy compression:</b> Some data is removed to reduce size. Example: JPEG.</div>
+</div></div>
+
+<div class="mod-header m4"><div class="mod-num">IV</div><div><h2>Module IV - OOP and Exceptions</h2><p>Class, constructor, inheritance, overriding, abstract class, exception handling</p></div></div>
+
+<div class="qcard m4"><div class="qhead"><span class="freq f4">Asked 4 Times</span><span class="qtitle">Class syntax, object creation and __init__ method</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write the syntax of Python class definition and object creation. What is the role of <code>__init__()</code> method?</li><li>What is the use of <code>__init__()</code> function? Give example.</li><li>How does the <code>__init__</code> method differ from other methods in a Python class?</li><li>Explain the terms accessors and mutators in Python class definition.</li><li>Give an example for constructor overloading.</li><li>Explain what the <code>__str__</code> method does and why it is a useful method to include in a class.</li></ul>
+</div>
+<div class="ans"><b>Theory:</b> A class is a blueprint for creating objects. An object is an instance of a class and contains its own data. Methods define the behavior of objects. The variable <code>self</code> refers to the current object inside class methods.</div>
+<pre>class Student:
+    def __init__(self, name, mark):
+        self.name = name
+        self.mark = mark
+
+s1 = Student("Aman", 90)
+print(s1.name, s1.mark)</pre>
+<div class="ans"><code>__init__()</code> is the constructor. It runs automatically when an object is created and initializes object attributes.</div>
+<div class="ans"><b>Accessors and mutators:</b> Accessor methods return object data without changing it, usually written like <code>get_mark()</code>. Mutator methods modify object data, usually written like <code>set_mark()</code>.</div>
+</div></div>
+
+<div class="qcard m4"><div class="qhead"><span class="freq f5">Asked 6 Times</span><span class="qtitle">Inheritance, types of inheritance, method overriding</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>What is inheritance? How can you inherit from a super class in Python?</li><li>Illustrate method overriding in python with a programming example.</li><li>How can you achieve method overriding in Python OOP?</li><li>Explain method overriding in Python.</li><li>Compare multiple and multilevel inheritance.</li></ul>
+</div>
+<div class="ans">Inheritance allows a new class to reuse variables and methods of an existing class. Syntax: <code>class Child(Parent):</code></div>
+<div class="ans"><b>Method overriding:</b> If a child class defines a method with the same name as a parent class method, the child version is executed. This allows a subclass to change inherited behavior according to its need.</div>
+<pre>class Animal:
+    def sound(self):
+        print("Animal sound")
+
+class Dog(Animal):
+    def sound(self):        # method overriding
+        print("Bark")
+
+d = Dog()
+d.sound()</pre>
+<table><tr><th>Type</th><th>Meaning</th></tr><tr><td>Single</td><td>One child inherits from one parent</td></tr><tr><td>Multiple</td><td>One child inherits from more than one parent</td></tr><tr><td>Multilevel</td><td>Parent to child to grandchild</td></tr><tr><td>Hybrid</td><td>Combination of inheritance types</td></tr></table>
+</div></div>
+
+<div class="qcard m4"><div class="qhead"><span class="freq f3">Asked 3 Times</span><span class="qtitle">Abstract class and exceptions</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Explain abstract class with an example.</li><li>What are exceptions? How does Python catch it? Illustrate the usage.</li></ul>
+</div>
+<div class="ans"><b>Abstract class:</b> An abstract class gives a common structure for related classes. It can contain abstract methods that must be implemented by subclasses. It is used when we want to force all child classes to provide certain methods.</div>
+<pre>from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Rectangle(Shape):
+    def area(self):
+        return 10 * 5
+
+print(Rectangle().area())</pre>
+<div class="ans">An abstract class has one or more abstract methods. It is used as a common base class and cannot be directly instantiated.</div>
+<div class="ans"><b>Exception handling:</b> An exception is an error that occurs during program execution. Python handles exceptions using <code>try</code> and <code>except</code>. The <code>finally</code> block is optional and runs whether an exception occurs or not.</div>
+<pre>try:
+    n = int(input("Enter number: "))
+    print(10 / n)
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+except ValueError:
+    print("Enter a valid integer")
+finally:
+    print("Program completed")</pre>
+</div></div>
+
+<div class="mod-header m5"><div class="mod-num">V</div><div><h2>Module V - NumPy, Pandas, CSV, Flask</h2><p>Arrays, DataFrame functions, CSV writing, Flask basics</p></div></div>
+
+<div class="qcard m5"><div class="qhead"><span class="freq f5">Asked 6 Times</span><span class="qtitle">NumPy arrays and ndarray attributes</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Explain the attributes of an <code>ndarray</code> object.</li><li>Write a python program to create a 3x3 matrix named A with random integer values between 1 and 10.</li><li>What will be the output of the following code? <code>data = np.array(['a1','b1','c1','d1','e1']); S= pd.Series(data, index = [1001, 1002, 1003, 1004, 1005]); print(S[[1002, 1003, 1004]])</code></li></ul>
+</div>
+<div class="ans">NumPy is a Python library used for fast numerical operations on arrays and matrices.</div>
+<div class="ans"><b>ndarray theory:</b> The main object in NumPy is <code>ndarray</code>. It stores elements of the same type in an efficient array form. Important attributes are <code>shape</code> for rows and columns, <code>ndim</code> for dimensions, <code>size</code> for total elements and <code>dtype</code> for element type.</div>
+<pre>import numpy as np
+
+A = np.random.randint(1, 11, size=(3, 3))
+print(A)
+print(A.shape)   # rows and columns
+print(A.ndim)    # number of dimensions
+print(A.size)    # total elements
+print(A.dtype)   # data type</pre>
+</div></div>
+
+<div class="qcard m5"><div class="qhead"><span class="freq f4">Asked 4 Times</span><span class="qtitle">Pandas functions: Series, DataFrame, loc, iloc, isnull</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>How does the <code>isnull()</code> function in pandas contribute to handling missing values?</li><li>What is the difference between <code>loc</code> and <code>iloc</code> in pandas DataFrame. Give a suitable example.</li></ul>
+</div>
+<div class="ans"><b>Theory:</b> Pandas is used to work with tabular data. A <code>Series</code> is one-dimensional like a single column, while a <code>DataFrame</code> is two-dimensional like a table with rows and columns. Missing values can be detected using <code>isnull()</code>.</div>
+<pre>import pandas as pd
+
+df = pd.read_csv("students.csv")
+print(df.head())       # first 5 rows
+print(df.tail())       # last 5 rows
+print(df.shape)        # rows and columns
+print(df.isnull())     # True for missing values</pre>
+<div class="ans"><code>loc</code> selects rows/columns using labels. <code>iloc</code> selects using integer positions.</div>
+<pre>print(df.loc[0:2, "name"])   # label based
+print(df.iloc[0:2, 1])       # position based</pre>
+</div></div>
+
+<div class="qcard m5"><div class="qhead"><span class="freq f4">Asked 4 Times</span><span class="qtitle">os/sys module and Flask basics</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Explain the following functions from <code>os</code> module: <code>getcwd()</code>, <code>listdir()</code>, <code>walk()</code>.</li><li>Explain following python functions: i) <code>getcwd()</code>, ii) <code>mkdir()</code>, iii) <code>walk()</code>.</li><li>Demonstrate the significance of <code>sys</code> module in python.</li><li>Narrate the use of <code>flask</code> in web development.</li><li>Explain the use of <code>flask</code> in web development.</li></ul>
+</div>
+<table><tr><th>Function/module</th><th>Use</th></tr><tr><td><code>os.getcwd()</code></td><td>Returns current working directory</td></tr><tr><td><code>os.listdir()</code></td><td>Lists files and folders</td></tr><tr><td><code>os.walk()</code></td><td>Walks through directory tree</td></tr><tr><td><code>sys</code></td><td>Gives access to interpreter-related data like command line arguments and path</td></tr></table>
+<div class="ans"><b>sys module:</b> The <code>sys</code> module provides variables and functions related to the Python interpreter. It is commonly used for command line arguments <code>sys.argv</code>, module search path <code>sys.path</code>, program exit <code>sys.exit()</code> and version information.</div>
+<div class="ans">Flask is a lightweight Python web framework used to build web applications and APIs. Basic components are route, view function, templates, request/response and development server. Routes map URLs to Python functions, and templates are used to generate HTML pages.</div>
+<pre>from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Hello"
+
+app.run()</pre>
+</div></div>
+
+</body>
+</html>

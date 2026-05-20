@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CGIP — Part A | All 3-Mark Questions with Answers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; color: #1a1a2e; background: #f0f4ff; line-height: 1.6; }
+
+  /* COVER */
+  .cover { background: linear-gradient(135deg, #0f3460, #16213e); color: white; padding: 60px 40px; text-align: center; page-break-after: always; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .cover h1 { font-size: 36px; margin-bottom: 8px; letter-spacing: 1px; }
+  .cover h2 { font-size: 18px; font-weight: 400; opacity: 0.8; margin-bottom: 40px; }
+  .cover .pill { display: inline-block; margin: 6px; padding: 8px 20px; border-radius: 25px; font-size: 13px; font-weight: bold; }
+  .pill-red { background: #e94560; }
+  .pill-orange { background: #f5a623; color: #333; }
+  .pill-blue { background: #4a90d9; }
+  .cover p { opacity: 0.75; margin-top: 30px; font-size: 13px; line-height: 2; }
+
+  /* MODULE HEADER */
+  .mod-header { page-break-before: always; padding: 28px 40px 20px; display: flex; align-items: center; gap: 20px; }
+  .mod-num { font-size: 48px; font-weight: 900; opacity: 0.15; line-height: 1; }
+  .mod-info h2 { font-size: 22px; }
+  .mod-info p { font-size: 12px; color: #555; margin-top: 3px; }
+  .m1 .mod-num, .m1 .mod-info h2 { color: #c0392b; }
+  .m2 .mod-num, .m2 .mod-info h2 { color: #8e44ad; }
+  .m3 .mod-num, .m3 .mod-info h2 { color: #2980b9; }
+  .m4 .mod-num, .m4 .mod-info h2 { color: #27ae60; }
+  .m5 .mod-num, .m5 .mod-info h2 { color: #e67e22; }
+
+  /* QUESTION CARD */
+  .qcard { background: white; border-radius: 12px; margin: 0 30px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); overflow: hidden; page-break-inside: avoid; }
+
+  .qcard-head { padding: 14px 20px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #f0f0f0; }
+  .freq-tag { font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 20px; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.5px; }
+  .freq-4x { background: #fdecea; color: #c62828; border: 2px solid #c62828; }
+  .freq-3x { background: #fff3e0; color: #e65100; border: 2px solid #e65100; }
+  .freq-2x { background: #e8f5e9; color: #2e7d32; border: 2px solid #2e7d32; }
+  .freq-1x { background: #e3f2fd; color: #1565c0; border: 2px solid #1565c0; }
+
+  .q-title { font-weight: 700; font-size: 14.5px; flex: 1; }
+  .q-years { font-size: 11px; color: #888; margin-left: auto; white-space: nowrap; }
+
+  .qcard-body { padding: 18px 22px; }
+
+  /* Teaching sections */
+  .teach-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 6px; }
+  .concept { background: #f8f9fa; border-left: 4px solid #6c757d; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 10px 0; }
+  .answer-box { background: #e8f4fd; border: 2px solid #3498db; padding: 14px 18px; border-radius: 8px; margin: 10px 0; }
+  .remember { background: #fff9e6; border: 2px solid #f39c12; padding: 12px 16px; border-radius: 8px; margin: 10px 0; }
+  .marks-note { background: #f0f8f0; border-left: 4px solid #27ae60; padding: 8px 14px; font-size: 12px; color: #555; margin-top: 10px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; }
+  th { padding: 8px 12px; text-align: left; color: white; font-size: 12px; }
+  td { padding: 6px 12px; border: 1px solid #e0e0e0; }
+  tr:nth-child(even) td { background: #f9f9f9; }
+  .m1 th { background: #c0392b; }
+  .m2 th { background: #8e44ad; }
+  .m3 th { background: #2980b9; }
+  .m4 th { background: #27ae60; }
+  .m5 th { background: #e67e22; }
+
+  pre { background: #1e1e2e; color: #cdd6f4; padding: 14px 18px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 12px; margin: 10px 0; white-space: pre-wrap; }
+  code { background: #e8eaf6; color: #1a237e; padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 12px; }
+
+  p { margin: 6px 0; }
+  li { margin: 4px 0 4px 22px; }
+  ul, ol { margin: 6px 0; }
+
+  .divider { border: none; border-top: 1px dashed #ddd; margin: 16px 0; }
+
+  @media print {
+    body { background: white; font-size: 12px; }
+    .qcard { box-shadow: none; border: 1px solid #ddd; margin: 0 10px 15px; }
+    .mod-header { padding: 20px 10px 15px; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .mod-header, .freq-tag, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div style="font-size:48px; margin-bottom:16px;">📝</div>
+  <h1>Part A — 3-Mark Questions</h1>
+  <h2>CST304 Computer Graphics &amp; Image Processing</h2>
+  <div>
+    <span class="pill pill-red">🔥 Asked 4 Times — Every Paper</span>
+    <span class="pill pill-orange">⚠ Asked 3 Times — Very Likely</span>
+    <span class="pill pill-blue">✅ Asked 2 Times — Important</span>
+  </div>
+  <p>
+    All Part A (3-mark) questions from 4 exam papers<br>
+    May 2019 · Dec 2019 · May 2023 · June 2023<br>
+    Answers are explained simply — like a teacher talking to you<br>
+    <strong>Module by module, most-asked first</strong>
+  </p>
+</div>
+
+<!-- ============================================================ -->
+<!-- MODULE I -->
+<!-- ============================================================ -->
+<div class="mod-header m1">
+  <div class="mod-num">I</div>
+  <div class="mod-info">
+    <h2>Module 1 — Raster Graphics &amp; Drawing Basics</h2>
+    <p>Topics: Display systems, applications, algorithms overview</p>
+  </div>
+</div>
+
+<!-- M1 Q1: Raster scan - 3x -->
+<div class="qcard m1">
+  <div class="qcard-head">
+    <span class="freq-tag freq-3x">⚠ Asked 3 Times</span>
+    <span class="q-title">Explain the architecture of the raster scan display system</span>
+    <span class="q-years">May'23 · Jun'23 · May'19</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 What this question is really asking</div>
+    <div class="concept">
+      Think of how your phone/laptop screen works. It is made of thousands of tiny dots (pixels). Someone has to tell each dot what colour to be. This question asks you to explain the parts involved in doing that — from your CPU's command all the way to the screen lighting up.
+    </div>
+    <div class="teach-label">✏ Answer (draw this diagram + explain)</div>
+    <div class="answer-box">
+      <pre>CPU ──► Display Processor ──► Frame Buffer ──► Video Controller ──► Monitor</pre>
+      <table>
+        <tr><th>Part</th><th>What it does (simple)</th></tr>
+        <tr><td><strong>CPU</strong></td><td>Sends instructions like "draw a red circle here"</td></tr>
+        <tr><td><strong>Display Processor</strong></td><td>Translates those instructions into actual pixel colours</td></tr>
+        <tr><td><strong>Frame Buffer</strong></td><td>A big memory that stores the colour of EVERY pixel on screen right now</td></tr>
+        <tr><td><strong>Video Controller</strong></td><td>Reads the frame buffer row by row, 60 times per second, and sends signal to screen</td></tr>
+        <tr><td><strong>Monitor</strong></td><td>Receives signals and lights up the correct pixels</td></tr>
+      </table>
+      <p style="margin-top:10px;"><strong>Frame buffer size =</strong> Width × Height × Bits per pixel<br>
+      Example: 1024×768 screen with 24-bit colour needs 1024×768×24 = ~2.36 MB of memory.</p>
+    </div>
+    <div class="marks-note">📊 Marks: Draw the block diagram = 2 marks | Brief explanation of each part = 1 mark</div>
+  </div>
+</div>
+
+<!-- M1 Q2: Raster vs Random - 2x -->
+<div class="qcard m1">
+  <div class="qcard-head">
+    <span class="freq-tag freq-2x">✅ Asked 2 Times</span>
+    <span class="q-title">Differentiate between raster scan and random scan display systems</span>
+    <span class="q-years">May'19 · Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Simple idea first</div>
+    <div class="concept">
+      <strong>Raster scan</strong> — like how a printer works. It goes line by line, left to right, top to bottom, covering EVERY pixel. Your TV and computer monitor use this.<br><br>
+      <strong>Random scan</strong> — draws only the lines/shapes needed, jumping directly from one endpoint to another. Like a plotter. Used in older vector displays.
+    </div>
+    <div class="answer-box">
+      <table>
+        <tr><th>#</th><th>Raster Scan</th><th>Random Scan</th></tr>
+        <tr><td>1</td><td>Scans EVERY pixel, row by row</td><td>Draws only the required shapes</td></tr>
+        <tr><td>2</td><td>Image stored in frame buffer</td><td>Commands stored in display file</td></tr>
+        <tr><td>3</td><td>Good for realistic pictures and fill</td><td>Good for line drawings only</td></tr>
+        <tr><td>4</td><td>Lower resolution possible</td><td>Very smooth lines</td></tr>
+        <tr><td>5</td><td>Used in: TVs, PC monitors</td><td>Used in: older CAD displays</td></tr>
+      </table>
+    </div>
+    <div class="marks-note">📊 Marks: Any 3 differences = 3 marks (1 mark each)</div>
+  </div>
+</div>
+
+<!-- M1 Q3: Applications - 2x -->
+<div class="qcard m1">
+  <div class="qcard-head">
+    <span class="freq-tag freq-2x">✅ Asked 2 Times</span>
+    <span class="q-title">List any six applications of Computer Graphics</span>
+    <span class="q-years">May'23 · Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">✏ Answer — just list 6, 0.5 marks each</div>
+    <div class="answer-box">
+      <ol>
+        <li><strong>Entertainment</strong> — Movies, video games, animation (Pixar, gaming)</li>
+        <li><strong>CAD/CAM</strong> — Designing cars, buildings, machines on computer</li>
+        <li><strong>Medical Imaging</strong> — MRI scans, CT scans, 3D body models</li>
+        <li><strong>Education &amp; Simulation</strong> — Virtual labs, flight simulators</li>
+        <li><strong>Geographic Information Systems (GIS)</strong> — Maps, satellite images</li>
+        <li><strong>User Interface (UI)</strong> — Icons, windows, buttons on your phone</li>
+        <li><strong>Scientific Visualization</strong> — Weather maps, molecular structures</li>
+        <li><strong>Military Training</strong> — Battle simulations, targeting systems</li>
+      </ol>
+    </div>
+    <div class="remember">💡 You only need 6. Just list them with one word explanation. No need to explain further.</div>
+    <div class="marks-note">📊 Marks: 0.5 × 6 = 3 marks</div>
+  </div>
+</div>
+
+<!-- M1 Q4: Frame buffer / Bresenham advantages - 2x -->
+<div class="qcard m1">
+  <div class="qcard-head">
+    <span class="freq-tag freq-2x">✅ Asked 2 Times</span>
+    <span class="q-title">Frame buffer purpose + Advantages of Bresenham's line algorithm</span>
+    <span class="q-years">Dec'19 (both as one question)</span>
+  </div>
+  <div class="qcard-body">
+    <div class="answer-box">
+      <p><strong>Purpose of Frame Buffer:</strong></p>
+      <p>A frame buffer is a section of memory that stores the colour value (pixel data) for every pixel on the display screen. The video controller reads this memory to determine what colour to display at each pixel location. It is the "live photograph" of what's currently on screen.</p>
+      <hr class="divider">
+      <p><strong>Advantages of Bresenham's Line Drawing Algorithm:</strong></p>
+      <ol>
+        <li>Uses only <strong>integer arithmetic</strong> (addition and subtraction only) — no floating point, no division</li>
+        <li>Very <strong>fast</strong> — can be implemented in hardware</li>
+        <li>No rounding errors accumulate (unlike DDA)</li>
+        <li>Simple and efficient for raster displays</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- M1 Q5: 8-way symmetry / circle - 1x -->
+<div class="qcard m1">
+  <div class="qcard-head">
+    <span class="freq-tag freq-1x">📘 Asked 1 Time</span>
+    <span class="q-title">How is 8-way symmetry of circle used? Write symmetric points for (x,y)</span>
+    <span class="q-years">May'19</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Simple idea</div>
+    <div class="concept">
+      A circle is symmetric in 8 ways. If you know ONE point (x,y) on the circle, you automatically know 7 more points — without any calculation. So we only need to compute points for 1/8 of the circle (one octant), and the rest come free!
+    </div>
+    <div class="answer-box">
+      <p><strong>8 symmetric points for a point (x,y) on circle with centre at origin:</strong></p>
+      <pre>(x, y)    (-x, y)    (x, -y)    (-x, -y)
+(y, x)    (-y, x)    (y, -x)    (-y, -x)</pre>
+      <p>To use these for a circle with centre (h, k), add (h, k) to each point above.</p>
+      <p><strong>Why useful:</strong> Instead of computing all points around the circle, we compute only the first octant (x from 0 to r/√2) and use symmetry to fill the rest. This reduces computation by 8×.</p>
+    </div>
+    <div class="marks-note">📊 Marks: Symmetry concept (1.5 marks) + 8 points listed (1.5 marks)</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MODULE II -->
+<!-- ============================================================ -->
+<div class="mod-header m2" style="margin-top:10px;">
+  <div class="mod-num">II</div>
+  <div class="mod-info">
+    <h2>Module 2 — Transformations &amp; Polygon Filling</h2>
+    <p>Topics: 2D/3D transforms, homogeneous coords, fill algorithms</p>
+  </div>
+</div>
+
+<!-- M2 Q1: Homogeneous Coords - 3x -->
+<div class="qcard m2">
+  <div class="qcard-head">
+    <span class="freq-tag freq-3x">⚠ Asked 3 Times</span>
+    <span class="q-title">What are homogeneous coordinates and why are they necessary?</span>
+    <span class="q-years">May'23 · May'19 · Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Think of it this way</div>
+    <div class="concept">
+      Normally a 2D point is just (x, y). In homogeneous coordinates, we add a third number 'w', making it (x, y, w). We always set w = 1 for regular points. So the point (3, 5) becomes (3, 5, 1). That's it!<br><br>
+      Why? Because translation — moving a point from one place to another — cannot be written as a simple matrix multiplication using 2×2 matrices. But if we add that extra 'w' coordinate, EVERY transformation (move, rotate, scale) becomes a 3×3 matrix multiplication.
+    </div>
+    <div class="answer-box">
+      <p><strong>Definition (1.5 marks):</strong><br>
+      Homogeneous coordinates represent a 2D point (x, y) as a triplet (x, y, w) where w is usually 1. The actual 2D coordinates are recovered as (x/w, y/w).</p>
+      <p style="margin-top:10px;"><strong>Why they are necessary (1.5 marks):</strong></p>
+      <ol>
+        <li>In normal 2D coordinates, <strong>translation cannot be represented as matrix multiplication</strong></li>
+        <li>With homogeneous coordinates, ALL transformations (translate, rotate, scale) become <strong>3×3 matrix multiplication</strong></li>
+        <li>This allows us to <strong>combine multiple transformations</strong> into one single matrix by multiplying matrices — making computation very efficient</li>
+      </ol>
+    </div>
+    <div class="marks-note">📊 Marks: Definition = 1.5 | Why needed = 1.5</div>
+  </div>
+</div>
+
+<!-- M2 Q2: 3D Transformations - 3x -->
+<div class="qcard m2">
+  <div class="qcard-head">
+    <span class="freq-tag freq-3x">⚠ Asked 3 Times</span>
+    <span class="q-title">Describe the basic 3D transformations (translation, rotation, scaling)</span>
+    <span class="q-years">Jun'23 · Dec'19 · May'19</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Key idea</div>
+    <div class="concept">
+      3D transformations are exactly like 2D ones, just extended to 3D. We use 4×4 matrices (because 3D homogeneous coordinates are (x, y, z, w) — that's 4 values).
+    </div>
+    <div class="answer-box">
+      <pre>3D Translation by (tx, ty, tz):     3D Scaling by (Sx, Sy, Sz):
+| 1  0  0  tx |                     | Sx  0   0   0 |
+| 0  1  0  ty |                     | 0   Sy  0   0 |
+| 0  0  1  tz |                     | 0   0   Sz  0 |
+| 0  0  0  1  |                     | 0   0   0   1 |
+
+3D Rotation about Z-axis (same as 2D):
+| cosθ  -sinθ  0  0 |
+| sinθ   cosθ  0  0 |
+| 0      0     1  0 |
+| 0      0     0  1 |
+
+Rotation about X-axis:
+| 1   0     0    0 |
+| 0  cosθ -sinθ  0 |
+| 0  sinθ  cosθ  0 |
+| 0   0     0    1 |</pre>
+      <p><strong>Note:</strong> In 3D, a point (x,y,z) is represented as (x, y, z, 1) in homogeneous form.</p>
+    </div>
+    <div class="marks-note">📊 Marks for 3-mark: Name all 3 transforms + write at least 1 matrix correctly</div>
+  </div>
+</div>
+
+<!-- M2 Q3: Boundary vs Flood Fill - 2x -->
+<div class="qcard m2">
+  <div class="qcard-head">
+    <span class="freq-tag freq-2x">✅ Asked 2 Times</span>
+    <span class="q-title">Differentiate between boundary filling and flood filling algorithms</span>
+    <span class="q-years">May'23 · Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Think of colouring a drawing</div>
+    <div class="concept">
+      Imagine you're colouring a drawing of a house. <strong>Boundary fill</strong> says "colour everything inside until you hit a BLACK border." <strong>Flood fill</strong> says "replace all the WHITE areas with RED" — it focuses on the interior colour, not the border colour.
+    </div>
+    <div class="answer-box">
+      <table>
+        <tr><th>#</th><th>Flood Fill</th><th>Boundary Fill</th></tr>
+        <tr><td>1</td><td>Defines region by interior colour (old colour)</td><td>Defines region by the boundary colour</td></tr>
+        <tr><td>2</td><td>Replaces specific old colour with new colour</td><td>Fills everything that is NOT the boundary</td></tr>
+        <tr><td>3</td><td>Works even when interior has multiple colours</td><td>Works best with a single clearly defined boundary</td></tr>
+        <tr><td>4</td><td>Can use unpredictable amounts of memory</td><td>More predictable, no uncontrolled recursion</td></tr>
+        <tr><td>5</td><td>Relatively time consuming</td><td>Less time consuming</td></tr>
+      </table>
+    </div>
+    <div class="marks-note">📊 Marks: Any 3 differences = 3 marks (1 each)</div>
+  </div>
+</div>
+
+<!-- M2 Q4: 4-neighbour flood fill algorithm - 1x -->
+<div class="qcard m2">
+  <div class="qcard-head">
+    <span class="freq-tag freq-1x">📘 Asked 1 Time</span>
+    <span class="q-title">Write down the 4-neighbour Flood-filling algorithm</span>
+    <span class="q-years">Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 How it works</div>
+    <div class="concept">
+      Start at a seed pixel. If it has the old colour, change it to new colour, then do the same to its 4 neighbours (up, down, left, right). Keep going until no more pixels with old colour remain connected.
+    </div>
+    <div class="answer-box">
+      <pre>function floodFill(x, y, oldColor, newColor):
+  if pixel(x, y) ≠ oldColor:
+      return   ← stop if not the old colour
+
+  set pixel(x, y) = newColor   ← colour this pixel
+
+  floodFill(x+1, y, oldColor, newColor)  ← go right
+  floodFill(x-1, y, oldColor, newColor)  ← go left
+  floodFill(x, y+1, oldColor, newColor)  ← go up
+  floodFill(x, y-1, oldColor, newColor)  ← go down</pre>
+      <p><strong>4-connected</strong> means only 4 directions (no diagonals). An 8-connected version would also check 4 diagonal neighbours.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MODULE III -->
+<!-- ============================================================ -->
+<div class="mod-header m3" style="margin-top:10px;">
+  <div class="mod-num">III</div>
+  <div class="mod-info">
+    <h2>Module 3 — Clipping, Projections &amp; 3D Viewing</h2>
+    <p>Topics: Viewport, clipping algorithms, projections, visible surfaces</p>
+  </div>
+</div>
+
+<!-- M3 Q1: Window to Viewport - 4x -->
+<div class="qcard m3">
+  <div class="qcard-head">
+    <span class="freq-tag freq-4x">🔥 Asked 4 Times</span>
+    <span class="q-title">Derive the equations of Window to Viewport transformation</span>
+    <span class="q-years">May'19 · Dec'19 · May'23 · Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Think of it like this</div>
+    <div class="concept">
+      Imagine you're looking through a window at the world outside (this is the "window" in world coordinates). Now you want to show what you see on a TV screen — but the TV is a different size. The "viewport" is that TV screen area. This formula converts world coordinates to screen coordinates.
+    </div>
+    <div class="answer-box">
+      <p><strong>Two main equations:</strong></p>
+      <pre>xv = Sx · xw + tx
+yv = Sy · yw + ty</pre>
+      <p>Where xv, yv = viewport (screen) coordinates | xw, yw = window (world) coordinates</p>
+      <p><strong>Scaling factors (how much to zoom):</strong></p>
+      <pre>Sx = (xv_max - xv_min) / (xw_max - xw_min)
+Sy = (yv_max - yv_min) / (yw_max - yw_min)</pre>
+      <p><strong>Translation factors (where to shift):</strong></p>
+      <pre>tx = (xw_max·xv_min - xw_min·xv_max) / (xw_max - xw_min)
+ty = (yw_max·yv_min - yw_min·yv_max) / (yw_max - yw_min)</pre>
+    </div>
+    <div class="remember">💡 In the exam: Just write the two main equations + the 4 formulas for Sx, Sy, tx, ty. That's the full 3-mark answer.</div>
+    <div class="marks-note">📊 Marks: Both main equations (1.5) + scaling + translation formulas (1.5)</div>
+  </div>
+</div>
+
+<!-- M3 Q2: 3D Viewing Pipeline - 1x, Oblique - 1x -->
+<div class="qcard m3">
+  <div class="qcard-head">
+    <span class="freq-tag freq-2x">✅ Asked 2 Times</span>
+    <span class="q-title">Explain the 3D viewing pipeline / Illustrate Oblique Projections</span>
+    <span class="q-years">May'23 (pipeline) · Jun'23 (oblique)</span>
+  </div>
+  <div class="qcard-body">
+    <div class="answer-box">
+      <p><strong>3D Viewing Pipeline (May 2023):</strong></p>
+      <pre>MC ──► [Modeling Transform] ──► WC ──► [Viewing Transform] ──► VC
+                                                                  ↓
+DC ◄── [Viewport Transform] ◄── NC ◄── [Norm+Clipping] ◄── [Projection]</pre>
+      <table>
+        <tr><th>Stage</th><th>Meaning</th></tr>
+        <tr><td>MC → WC</td><td>Move object from its own space to the common world scene</td></tr>
+        <tr><td>WC → VC</td><td>Move to camera's point of view</td></tr>
+        <tr><td>VC → NC</td><td>Normalize + clip to remove what's outside the view volume</td></tr>
+        <tr><td>NC → DC</td><td>Map to actual screen pixels (viewport)</td></tr>
+      </table>
+      <hr class="divider">
+      <p><strong>Oblique Projections (Jun 2023):</strong></p>
+      <p>Oblique projection is a type of parallel projection where the projection lines are at an ANGLE to the view plane (not perpendicular like orthographic).</p>
+      <p><strong>Two types:</strong></p>
+      <ul>
+        <li><strong>Cavalier:</strong> Projection angle = 45°. Depth is NOT foreshortened — lengths along all axes are equal in projection.</li>
+        <li><strong>Cabinet:</strong> Projection angle = 63.4°. Depth is foreshortened by HALF — looks more realistic.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- M3 Q3: Parallel vs Perspective - 2x -->
+<div class="qcard m3">
+  <div class="qcard-head">
+    <span class="freq-tag freq-2x">✅ Asked 2 Times</span>
+    <span class="q-title">Distinguish between parallel and perspective projections</span>
+    <span class="q-years">May'19 · Dec'19</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Simple idea</div>
+    <div class="concept">
+      <strong>Parallel projection:</strong> Think of sunlight at noon — all rays come straight down, parallel to each other. Objects don't look smaller when far away.<br><br>
+      <strong>Perspective projection:</strong> Think of how your eyes actually see — things far away look SMALLER. Lines converge at a "vanishing point."
+    </div>
+    <div class="answer-box">
+      <table>
+        <tr><th>Feature</th><th>Parallel Projection</th><th>Perspective Projection</th></tr>
+        <tr><td>Projection lines</td><td>Parallel to each other</td><td>Converge at a centre of projection</td></tr>
+        <tr><td>Size of objects</td><td>Constant — no distortion with distance</td><td>Objects far away appear smaller</td></tr>
+        <tr><td>Realism</td><td>Less realistic</td><td>More realistic (like human eye)</td></tr>
+        <tr><td>Vanishing point</td><td>No vanishing point</td><td>Has 1, 2, or 3 vanishing points</td></tr>
+        <tr><td>Used in</td><td>Engineering drawings, CAD</td><td>Games, movies, architectural views</td></tr>
+      </table>
+    </div>
+    <div class="marks-note">📊 Marks: Any 3 differences = 3 marks</div>
+  </div>
+</div>
+
+<!-- M3 Q4: Cohen Sutherland logic - 1x -->
+<div class="qcard m3">
+  <div class="qcard-head">
+    <span class="freq-tag freq-1x">📘 Asked 1 Time</span>
+    <span class="q-title">How does Cohen-Sutherland determine if a line is visible, invisible or needs clipping?</span>
+    <span class="q-years">Dec'19</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Simple idea</div>
+    <div class="concept">
+      The screen is divided into 9 regions. Every region gets a 4-bit code. Both endpoints of a line get their region code. Then we check those codes to decide what to do.
+    </div>
+    <div class="answer-box">
+      <pre>Region Codes:    1001 | 1000 | 1010
+                 ─────|──────|─────  ← y_max
+                 0001 | 0000 | 0010  (inside = 0000)
+                 ─────|──────|─────  ← y_min
+                 0101 | 0100 | 0110
+
+Bits: [Above|Below|Right|Left] from left to right</pre>
+      <p><strong>Decision rules:</strong></p>
+      <ol>
+        <li>If <strong>code(P1) OR code(P2) = 0000</strong> → Both inside → <strong>Accept line (fully visible)</strong></li>
+        <li>If <strong>code(P1) AND code(P2) ≠ 0000</strong> → Both on same side → <strong>Reject line (fully invisible)</strong></li>
+        <li>Otherwise → Line crosses a boundary → <strong>Clip it</strong> (find intersection, trim)</li>
+      </ol>
+    </div>
+    <div class="marks-note">📊 Marks: Region code diagram (1.5) + 3 decision rules (1.5)</div>
+  </div>
+</div>
+
+<!-- M3 Q5: Back face detection - 1x -->
+<div class="qcard m3">
+  <div class="qcard-head">
+    <span class="freq-tag freq-1x">📘 Asked 1 Time</span>
+    <span class="q-title">Explain the back face detection algorithm for hidden surface removal</span>
+    <span class="q-years">May'19</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Simple idea</div>
+    <div class="concept">
+      When you look at a 3D box, you can only see the front 3 faces. The back 3 faces are hidden. Back face detection removes those hidden faces automatically — a simple and fast optimization.
+    </div>
+    <div class="answer-box">
+      <p><strong>Algorithm:</strong></p>
+      <p>Each polygon surface has a <strong>normal vector N</strong> (a vector pointing outward from the surface) and the viewer has a <strong>view direction vector V</strong>.</p>
+      <p>Calculate the <strong>dot product</strong>: <code>N · V</code></p>
+      <ul>
+        <li>If <strong>N · V &gt; 0</strong> → Normal points towards viewer → Surface is <strong>VISIBLE</strong> (front face)</li>
+        <li>If <strong>N · V &lt; 0</strong> → Normal points away from viewer → Surface is <strong>HIDDEN</strong> (back face) — don't draw it</li>
+        <li>If <strong>N · V = 0</strong> → Surface is edge-on → a thin line (silhouette edge)</li>
+      </ul>
+      <p><strong>Limitation:</strong> Only works for convex objects. For complex scenes with multiple overlapping objects, more sophisticated methods (like Z-buffer) are needed.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MODULE IV -->
+<!-- ============================================================ -->
+<div class="mod-header m4" style="margin-top:10px;">
+  <div class="mod-num">IV</div>
+  <div class="mod-info">
+    <h2>Module 4 — Digital Image Processing Fundamentals</h2>
+    <p>Topics: Pixels, connectivity, resolution, image systems</p>
+  </div>
+</div>
+
+<!-- M4 Q1: Connected component / pixel terms - 3x -->
+<div class="qcard m4">
+  <div class="qcard-head">
+    <span class="freq-tag freq-3x">⚠ Asked 3 Times</span>
+    <span class="q-title">Define: Connected component / Neighbours / Boundary / Path (pixel terms)</span>
+    <span class="q-years">May'23 · Jun'23 · May'19</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Think of it like a grid</div>
+    <div class="concept">
+      Imagine a pixel grid like a map. Pixels are like cities. "Neighbours" are adjacent cities. A "path" is a route connecting cities. A "connected component" is a group of cities where you can travel between any two without leaving the group.
+    </div>
+    <div class="answer-box">
+      <p><strong>Neighbours (1 mark):</strong></p>
+      <ul>
+        <li><strong>4-neighbours</strong> of pixel (x,y): the 4 pixels directly up, down, left, right — no diagonals</li>
+        <li><strong>8-neighbours</strong> of pixel (x,y): all 8 surrounding pixels including diagonals</li>
+      </ul>
+      <hr class="divider">
+      <p><strong>Digital Path (1 mark):</strong><br>
+      A sequence of distinct pixels (p₀, p₁, p₂, …, pₙ) where each consecutive pair (pᵢ, pᵢ₊₁) are neighbours. The length of the path is n (number of steps).</p>
+      <hr class="divider">
+      <p><strong>Boundary (0.5 mark):</strong><br>
+      The set of pixels in a region that have at least one neighbour NOT in the region. It forms the "edge" of that region.</p>
+      <hr class="divider">
+      <p><strong>Connected Component (0.5 mark):</strong><br>
+      Let S be a set of pixels. Two pixels p and q are <em>connected</em> in S if there exists a path between them using only pixels in S. The entire set of pixels connected to pixel p in S is called a connected component of S.</p>
+    </div>
+    <div class="marks-note">📊 Marks: Each term ~0.75-1 mark | Just define all of them clearly</div>
+  </div>
+</div>
+
+<!-- M4 Q2: Sampling and Quantization - 2x -->
+<div class="qcard m4">
+  <div class="qcard-head">
+    <span class="freq-tag freq-2x">✅ Asked 2 Times</span>
+    <span class="q-title">Write short notes on Sampling and Quantization</span>
+    <span class="q-years">May'23 · Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Real world analogy</div>
+    <div class="concept">
+      Imagine recording a smooth music wave on a computer. The wave is continuous — it has infinite detail. But a computer can only store discrete numbers.<br>
+      <strong>Sampling</strong> = pick points at regular intervals along the wave (choose WHERE to measure)<br>
+      <strong>Quantization</strong> = round each measurement to a fixed set of allowed values (choose HOW PRECISELY to store it)
+    </div>
+    <div class="answer-box">
+      <p><strong>Sampling (1.5 marks):</strong></p>
+      <ul>
+        <li>Converting a continuous image into discrete spatial coordinates by dividing it into a grid of pixels</li>
+        <li>Determines <strong>spatial resolution</strong> — more samples = more pixels = sharper image</li>
+        <li>Sampling rate = number of pixels per unit area</li>
+        <li>Too few samples → aliasing (jagged edges, "staircase" effect)</li>
+      </ul>
+      <p style="margin-top:8px;"><strong>Quantization (1.5 marks):</strong></p>
+      <ul>
+        <li>Converting the continuous intensity (brightness) at each pixel to a discrete integer value</li>
+        <li>Determines <strong>grey level resolution</strong> — a k-bit image has 2<sup>k</sup> grey levels</li>
+        <li>8-bit = 256 grey levels (standard), 1-bit = 2 levels (black &amp; white only)</li>
+        <li>Too few levels → false contouring (visible bands where smooth gradients should be)</li>
+      </ul>
+    </div>
+    <div class="marks-note">📊 Marks: Sampling = 1.5 | Quantization = 1.5</div>
+  </div>
+</div>
+
+<!-- M4 Q3: Grayscale vs Colour image - 1x -->
+<div class="qcard m4">
+  <div class="qcard-head">
+    <span class="freq-tag freq-1x">📘 Asked 1 Time</span>
+    <span class="q-title">Differentiate gray scale image and colour image</span>
+    <span class="q-years">Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="answer-box">
+      <table>
+        <tr><th>Feature</th><th>Gray Scale Image</th><th>Colour Image</th></tr>
+        <tr><td>Channels</td><td>1 channel (intensity only)</td><td>3 channels (R, G, B)</td></tr>
+        <tr><td>Storage</td><td>1 byte (8 bits) per pixel for 256 levels</td><td>3 bytes (24 bits) per pixel</td></tr>
+        <tr><td>Information</td><td>Only brightness/intensity</td><td>Brightness + colour information</td></tr>
+        <tr><td>File size</td><td>Smaller</td><td>3x larger</td></tr>
+        <tr><td>Example</td><td>Old black &amp; white photos, X-rays</td><td>Regular colour photos</td></tr>
+        <tr><td>Processing</td><td>Simpler, faster</td><td>More complex</td></tr>
+      </table>
+    </div>
+    <div class="marks-note">📊 Marks: Any 3 differences = 3 marks</div>
+  </div>
+</div>
+
+<!-- M4 Q4: Histogram - 1x -->
+<div class="qcard m4">
+  <div class="qcard-head">
+    <span class="freq-tag freq-1x">📘 Asked 1 Time</span>
+    <span class="q-title">Describe Histogram — what information can we get from a grey level histogram?</span>
+    <span class="q-years">Dec'19</span>
+  </div>
+  <div class="qcard-body">
+    <div class="answer-box">
+      <p><strong>What is a histogram?</strong><br>
+      A histogram of a digital image is a bar graph that shows how many pixels have each grey level value. The x-axis = grey level (0 to 255), the y-axis = number of pixels with that grey level.</p>
+      <p style="margin-top:8px;"><strong>Information obtained from a grey level histogram:</strong></p>
+      <ol>
+        <li><strong>Brightness:</strong> If histogram is shifted left (low values) → image is dark. Right → bright.</li>
+        <li><strong>Contrast:</strong> Wide spread histogram = high contrast. Narrow/clustered = low contrast.</li>
+        <li><strong>Distribution:</strong> Shows if image uses full grey range or only part of it</li>
+        <li><strong>Segmentation:</strong> Peaks in histogram suggest distinct regions (e.g., one peak for background, one for objects)</li>
+        <li><strong>Enhancement hints:</strong> Used to determine parameters for histogram equalization</li>
+      </ol>
+    </div>
+    <div class="marks-note">📊 Marks: Histogram definition (1.5) + types of info (1.5)</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MODULE V -->
+<!-- ============================================================ -->
+<div class="mod-header m5" style="margin-top:10px;">
+  <div class="mod-num">V</div>
+  <div class="mod-info">
+    <h2>Module 5 — Image Enhancement &amp; Segmentation</h2>
+    <p>Topics: Filters, edge detection, thresholding, histogram, segmentation</p>
+  </div>
+</div>
+
+<!-- M5 Q1: Intensity thresholding - 2x -->
+<div class="qcard m5">
+  <div class="qcard-head">
+    <span class="freq-tag freq-2x">✅ Asked 2 Times</span>
+    <span class="q-title">How is intensity thresholding used in image segmentation? / Write algorithm for global thresholding</span>
+    <span class="q-years">May'23 · Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Simple idea</div>
+    <div class="concept">
+      Imagine you have an image of white text on a black background. You want to separate the text from the background. Pick a brightness value T. Any pixel brighter than T = text (white). Any pixel darker than T = background (black). That's thresholding!
+    </div>
+    <div class="answer-box">
+      <p><strong>Thresholding formula:</strong></p>
+      <pre>g(x, y) = 1    if f(x, y) > T   ← object (foreground)
+g(x, y) = 0    if f(x, y) ≤ T   ← background</pre>
+      <p>Where T = threshold value, f(x,y) = input pixel, g(x,y) = output pixel</p>
+      <hr class="divider">
+      <p><strong>Basic Global Thresholding Algorithm:</strong></p>
+      <ol>
+        <li>Select an initial estimate for threshold T (e.g., average grey level of the image)</li>
+        <li>Segment the image using T into two groups: pixels with f &gt; T (Group G1) and pixels with f ≤ T (Group G2)</li>
+        <li>Compute mean intensities μ₁ (of G1) and μ₂ (of G2)</li>
+        <li>Compute new T = (μ₁ + μ₂) / 2</li>
+        <li>Repeat steps 2–4 until T stops changing (convergence)</li>
+      </ol>
+      <p><strong>Types:</strong></p>
+      <ul>
+        <li><strong>Global thresholding:</strong> Same T for the entire image</li>
+        <li><strong>Variable/Adaptive thresholding:</strong> T varies across different regions (used for uneven lighting)</li>
+      </ul>
+    </div>
+    <div class="marks-note">📊 Marks: Formula (1) + algorithm steps (1.5) + global vs variable (0.5)</div>
+  </div>
+</div>
+
+<!-- M5 Q2: Laplacian filter - 1x -->
+<div class="qcard m5">
+  <div class="qcard-head">
+    <span class="freq-tag freq-2x">✅ Asked 2 Times</span>
+    <span class="q-title">Explain the use of the Laplacian filter</span>
+    <span class="q-years">May'23 · Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Simple idea</div>
+    <div class="concept">
+      Edges in an image are places where brightness changes suddenly (like the boundary between a light sky and a dark tree). The Laplacian filter detects these sudden changes by looking at how fast the brightness is changing — it's a "second derivative" filter.
+    </div>
+    <div class="answer-box">
+      <p><strong>Two common Laplacian filter masks:</strong></p>
+      <pre>Mask 1 (4-connected):     Mask 2 (8-connected):
+ 0   1   0                  1   1   1
+ 1  -4   1                  1  -8   1
+ 0   1   0                  1   1   1</pre>
+      <p><strong>How to use:</strong> Place the mask on each pixel. Multiply mask values with pixel values. Sum all 9 products = Laplacian value at that pixel.</p>
+      <p><strong>What the output tells you:</strong></p>
+      <ul>
+        <li><strong>Large positive/negative value</strong> → edge or sharp change (high frequency)</li>
+        <li><strong>Zero or near zero</strong> → flat uniform region (no edge)</li>
+      </ul>
+      <p><strong>For image sharpening:</strong></p>
+      <pre>Sharpened image = f(x,y) - ∇²f(x,y)</pre>
+      <p>Subtract the Laplacian from the original → edges become crisper and sharper.</p>
+    </div>
+    <div class="marks-note">📊 Marks: Filter mask (1) + explanation of use (1) + sharpening formula (1)</div>
+  </div>
+</div>
+
+<!-- M5 Q3: Smoothing vs Sharpening - 1x -->
+<div class="qcard m5">
+  <div class="qcard-head">
+    <span class="freq-tag freq-1x">📘 Asked 1 Time</span>
+    <span class="q-title">Compare Smoothening and Sharpening techniques in image processing</span>
+    <span class="q-years">Jun'23</span>
+  </div>
+  <div class="qcard-body">
+    <div class="teach-label">🧠 Simple idea</div>
+    <div class="concept">
+      <strong>Smoothing</strong> = blurring. It reduces noise by averaging pixels together. Think of rubbing out pencil marks — things become less sharp.<br>
+      <strong>Sharpening</strong> = the opposite. It makes edges more prominent and detail clearer. Think of tracing over faded lines to make them bolder.
+    </div>
+    <div class="answer-box">
+      <table>
+        <tr><th>Feature</th><th>Smoothing (Blurring)</th><th>Sharpening</th></tr>
+        <tr><td>Goal</td><td>Remove noise, blur details</td><td>Enhance edges, highlight details</td></tr>
+        <tr><td>Operation</td><td>Low-pass filter — reduces high frequencies</td><td>High-pass filter — enhances high frequencies</td></tr>
+        <tr><td>Effect on edges</td><td>Edges become softer/blurred</td><td>Edges become clearer and more prominent</td></tr>
+        <tr><td>Common filter</td><td>Averaging filter, Gaussian filter</td><td>Laplacian filter, Sobel, Prewitt</td></tr>
+        <tr><td>When to use</td><td>Removing noise from medical images</td><td>Enhancing details in blurry images</td></tr>
+      </table>
+      <p style="margin-top:8px;"><strong>Simple example masks:</strong></p>
+      <pre>Smoothing (averaging):    Sharpening (Laplacian):
+ 1/9  1/9  1/9             0   1   0
+ 1/9  1/9  1/9             1  -4   1
+ 1/9  1/9  1/9             0   1   0</pre>
+    </div>
+    <div class="marks-note">📊 Marks: Any 3 differences (2 marks) + mention filter examples (1 mark)</div>
+  </div>
+</div>
+
+<!-- M5 Q4: Edge detection - 1x -->
+<div class="qcard m5">
+  <div class="qcard-head">
+    <span class="freq-tag freq-1x">📘 Asked 1 Time</span>
+    <span class="q-title">What is edge detection? Explain any one edge detection technique</span>
+    <span class="q-years">Dec'19</span>
+  </div>
+  <div class="qcard-body">
+    <div class="answer-box">
+      <p><strong>What is edge detection?</strong><br>
+      An edge in an image is a boundary where pixel intensity changes significantly. Edge detection identifies these boundaries — which helps in finding objects, shapes, and features in an image.</p>
+      <p style="margin-top:10px;"><strong>Sobel Edge Detector:</strong></p>
+      <p>Uses two 3×3 filter masks — one detects edges in horizontal direction (Gx), one in vertical direction (Gy).</p>
+      <pre>Gx:                   Gy:
+-1   0  +1            -1  -2  -1
+-2   0  +2             0   0   0
+-1   0  +1            +1  +2  +1</pre>
+      <p><strong>Steps:</strong></p>
+      <ol>
+        <li>Convolve image with Gx mask → horizontal gradient</li>
+        <li>Convolve image with Gy mask → vertical gradient</li>
+        <li>Edge strength: G = √(Gx² + Gy²) or |Gx| + |Gy|</li>
+        <li>If G &gt; threshold → mark as edge pixel</li>
+      </ol>
+    </div>
+    <div class="marks-note">📊 Marks: Definition (1.5) + filter masks (1) + steps (0.5)</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center; padding: 30px 20px 20px; background: #1a1a2e; color: #aaa; font-size:12px; margin-top: 20px;">
+  <strong style="color:white;">Part A — 3-Mark Questions | CST304 CGIP</strong><br>
+  Based on May 2019, Dec 2019, May 2023, June 2023 question papers<br>
+  To save as PDF: Press Ctrl+P → Save as PDF → Margins: Minimal
+</div>
+
+</body>
+</html>

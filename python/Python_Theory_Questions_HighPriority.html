@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Programming in Python - High Priority Theory Questions</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;font-size:13.5px;line-height:1.58;color:#20242c;background:#f6f8fb}
+.cover{min-height:100vh;background:linear-gradient(135deg,#183153,#2f6f73);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 34px;page-break-after:always}
+.cover h1{font-size:34px;margin-bottom:8px}.cover h2{font-size:18px;font-weight:400;opacity:.9;margin-bottom:24px}.cover p{font-size:13px;line-height:2;opacity:.9;max-width:760px}
+.pill{display:inline-block;margin:5px;padding:8px 16px;border-radius:22px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);font-weight:800;font-size:12px}
+.module{page-break-before:always;padding-top:18px}.mod-header{padding:20px 34px 14px;border-bottom:3px solid currentColor}.m1{color:#c0392b}.m2{color:#7d3c98}.m3{color:#1f6f8b}.m4{color:#238b45}.m5{color:#d35400}.mod-header h2{font-size:22px}.mod-header p{font-size:12px;color:#666}
+.qcard{background:#fff;margin:20px 28px;border-radius:10px;box-shadow:0 2px 12px rgba(30,30,40,.1);overflow:hidden;page-break-inside:avoid}.qhead{display:flex;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid #eee}.freq{font-size:11px;font-weight:900;border-radius:16px;padding:5px 10px;color:#fff;white-space:nowrap}.f7{background:#7f1d1d}.f6{background:#991b1b}.f5{background:#b45309}.f4{background:#166534}.f3{background:#0f766e}.f2{background:#1d4ed8}.marks{background:#ffd95a;color:#222;font-size:11px;font-weight:900;border-radius:10px;padding:4px 9px;white-space:nowrap}.qtitle{font-weight:760;font-size:14.5px;flex:1}.body{padding:16px 20px;color:#20242c}
+.asked{background:#fff7df;border-left:5px solid #f0b429;padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0}.ans{background:#f1f8ff;border:1px solid #70b7e8;border-radius:8px;padding:12px 14px;margin:9px 0}.expand{background:#f6f7f9;border-left:4px solid #697386;border-radius:0 8px 8px 0;padding:10px 14px;margin:9px 0}.tip{background:#eaf7ea;border-left:5px solid #2e7d32;border-radius:0 8px 8px 0;padding:9px 14px;font-size:12.5px;margin-top:9px}.label{font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:#6b7280;margin-top:10px}code{background:#e9eef7;color:#172554;padding:1px 5px;border-radius:4px}ul,ol{margin:8px 0 8px 22px}li{margin:3px 0}table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}th{background:#333;color:#fff;text-align:left;padding:7px 9px}td{border:1px solid #ddd;padding:6px 9px;vertical-align:top}
+@media print{body{background:white;font-size:12px}.qcard{box-shadow:none;border:1px solid #ddd}.cover,.freq,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="cover">
+  <h1>Programming in Python</h1>
+  <h2>High Priority Theory Questions</h2>
+  <div><span class="pill">Module wise</span><span class="pill">Frequency priority</span><span class="pill">3 mark and Part B theory</span></div>
+  <p>Prepared from the distinct 2023-2025 question paper extract. Separate duplicate paper extracts and scheme text were used only to confirm wording and answer style, not to double-count frequency.</p>
+</div>
+
+<div class="module m1"><div class="mod-header"><h2>Module I - Basics, Operators, Control Flow, Software Process</h2><p>Highest priority theory: waterfall model and control-flow concepts</p></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f3">Asked 3 Times</span><span class="marks">8 marks</span><span class="qtitle">Waterfall model of software development</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Discuss the steps involved in the waterfall model of software development process with the help of a neat diagram.</li><li>Describe the waterfall model of software development process with a neat figure.</li><li>Describe the waterfall model of software development process with a neat figure?</li></ul>
+</div>
+<div class="ans"><b>Short answer:</b> Waterfall model is a sequential software development model. Development flows step by step from requirements to maintenance, and each phase is completed before the next phase starts.</div>
+<div class="expand"><b>8 mark answer:</b>
+<ol><li><b>Requirement analysis:</b> Collect user needs and define what the software must do.</li><li><b>System design:</b> Plan architecture, modules, database, interface and data flow.</li><li><b>Implementation:</b> Convert the design into source code.</li><li><b>Testing:</b> Check the program, find errors and verify requirements.</li><li><b>Deployment:</b> Deliver the working software to users.</li><li><b>Maintenance:</b> Correct faults, improve features and adapt the software after release.</li></ol>
+</div>
+<div class="tip">Priority note: This is the most repeated Module I theory question. For 8 marks, draw the flow diagram and explain each phase in 1-2 lines.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f3">Asked 3 Times</span><span class="marks">3 / 6 / 8 marks</span><span class="qtitle">Iteration, range(), selection structures and control statements</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Differentiate between definite iteration and indefinite iteration in Python.</li><li>Enumerate the various selection structures and control statement types in Python and elucidate each with suitable examples.</li><li>Illustrate the use of <code>range()</code> in Python.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> Definite iteration repeats a known number of times, usually using a <code>for</code> loop. Indefinite iteration repeats until a condition becomes false, usually using a <code>while</code> loop.</div>
+<div class="expand"><b>6-8 mark expansion:</b>
+<ul><li><b>Selection:</b> <code>if</code>, <code>if-else</code> and <code>if-elif-else</code> choose different paths based on conditions.</li><li><b>Iteration:</b> <code>for</code> loop is used for sequences/ranges; <code>while</code> loop is used when repetition depends on a condition.</li><li><b>Control statements:</b> <code>break</code> exits a loop, <code>continue</code> skips to the next iteration, and <code>pass</code> is an empty placeholder.</li><li><b>range():</b> Generates a sequence of integers. Forms: <code>range(stop)</code>, <code>range(start, stop)</code>, <code>range(start, stop, step)</code>.</li></ul>
+</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="marks">3 / 8 marks</span><span class="qtitle">Operators and type conversion</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Explain type conversion with example.</li><li>Describe Arithmetic Operators, Comparison Operators, Logical Operators and Bitwise operators in detail with examples.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> Type conversion means changing a value from one data type to another. Example: <code>int("25")</code> converts string to integer, and <code>float(5)</code> converts integer to floating point value.</div>
+<div class="expand"><b>8 mark expansion:</b>
+<table><tr><th>Operator type</th><th>Meaning</th><th>Examples</th></tr><tr><td>Arithmetic</td><td>Mathematical operations</td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>, <code>**</code></td></tr><tr><td>Comparison</td><td>Compares two values and returns Boolean result</td><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td></tr><tr><td>Logical</td><td>Combines conditions</td><td><code>and</code>, <code>or</code>, <code>not</code></td></tr><tr><td>Bitwise</td><td>Works on binary bits</td><td><code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code></td></tr></table>
+</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="marks">3 / 6 marks</span><span class="qtitle">Program design, analysis and lazy evaluation</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Jack says that he will not bother with analysis and design but proceed directly to coding his programs. Why is that not a good idea?</li><li>Explain the concept of lazy evaluation in Python with a programming example.</li></ul>
+</div>
+<div class="ans"><b>Program design answer:</b> Directly coding without analysis and design is risky because requirements may be misunderstood, logic may become unorganized, errors become harder to fix, and the final program may not solve the actual user problem.</div>
+<div class="expand"><b>Lazy evaluation answer:</b> Lazy evaluation means an expression is evaluated only when its value is actually needed. It saves memory and time, especially for large sequences. In Python, generators and functions like <code>range()</code> follow this idea by producing values one by one instead of storing everything at once.</div>
+</div></div>
+</div>
+
+<div class="module m2"><div class="mod-header"><h2>Module II - Functions, Collections and Files</h2><p>Highest priority theory: collections, recursion and file handling</p></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f6">Asked 6 Times</span><span class="marks">3 / 6 / 7 / 8 marks</span><span class="qtitle">Lists, tuples, sets and dictionaries</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>List one similarity and one difference between List and Dictionary datatype.</li><li>Differentiate between lists and tuples with the help of examples.</li><li>Compare and contrast the fundamental characteristics and use cases of lists, tuples, and sets in Python.</li><li>Define how dictionary associates data values and keys in Python. Explain with syntax and example: adding a key value pair, accessing values, traversing a Dictionary.</li><li>Illustrate the use of any four dictionary methods.</li><li>Demonstrate the use of any four list methods with programming examples.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> A list is ordered and mutable. A tuple is ordered and immutable. A dictionary stores data as key-value pairs and accesses values using keys. A set stores unique unordered elements.</div>
+<div class="expand"><b>6-8 mark expansion:</b>
+<table><tr><th>Type</th><th>Main property</th><th>Use</th></tr><tr><td>List</td><td>Ordered, mutable, allows duplicates</td><td>Use when values must be changed or ordered.</td></tr><tr><td>Tuple</td><td>Ordered, immutable, allows duplicates</td><td>Use for fixed data that should not change.</td></tr><tr><td>Set</td><td>Unordered, mutable, unique values only</td><td>Use to remove duplicates and do set operations.</td></tr><tr><td>Dictionary</td><td>Key-value mapping, keys unique</td><td>Use when each value has a meaningful key.</td></tr></table>
+<p><b>Dictionary operations:</b> Add using <code>d[key] = value</code>, access using <code>d[key]</code> or <code>get()</code>, traverse using <code>for key in d</code>, and use methods like <code>keys()</code>, <code>values()</code>, <code>items()</code>, <code>pop()</code>.</p>
+</div>
+<div class="tip">Priority note: Collections appear repeatedly in both Part A and Part B. Learn definitions, comparison table and common methods.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f4">Asked 4 Times</span><span class="marks">3 / 7 marks</span><span class="qtitle">Recursion and recursive functions</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Define recursion and write a program in Python to generate Fibonacci series using recursion.</li><li>Write a recursive function in Python to find GCD of two numbers.</li><li>Describe the concept of recursive function in Python with suitable example.</li><li>The factorial of a positive integer n is defined recursively. Write a program using function and another program using recursive function.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> Recursion is a technique in which a function calls itself. A recursive function must have a base case to stop the calls and a recursive case that reduces the problem.</div>
+<div class="expand"><b>7 mark expansion:</b> In recursion, a large problem is solved by reducing it into smaller problems of the same type. For example, factorial can be written as <code>fact(n) = n * fact(n - 1)</code> and the base case is <code>fact(0) = 1</code> or <code>fact(1) = 1</code>. Without a base case, recursion leads to infinite calls and error.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f4">Asked 4 Times</span><span class="marks">7 / 8 marks</span><span class="qtitle">File handling: read, process and write data</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Assume that a file contains integers separated by newlines. Write a Python code segment that opens the file and prints the average value of the integers.</li><li>Explain how to read numeric values from a file, perform some operations, and then write the results back to the file.</li><li>Write a code segment that opens a file for input and prints the number of four-letter words in the file.</li><li>Write a Python program to read numbers from a file named num.txt. Write all positive numbers from num.txt to positive.txt and all negative numbers to negative.txt.</li><li>Write a Python program to read a text file and store the count of occurrences of each character in a dictionary.</li></ul>
+</div>
+<div class="ans"><b>Short answer:</b> File handling is used to store and retrieve data permanently. A file is opened using <code>open()</code> with modes like <code>"r"</code>, <code>"w"</code> and <code>"a"</code>. The <code>with open()</code> form is preferred because it closes the file automatically.</div>
+<div class="expand"><b>7-8 mark explanation:</b> General steps are: open the file, read line by line, remove extra spaces/newline using <code>strip()</code>, convert values if needed, process the data, write output if required, and close the file. For numeric files, convert each line using <code>int()</code> or <code>float()</code> before calculation.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="marks">3 / 4 marks</span><span class="qtitle">Higher order functions: map, filter and reduce</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Define higher order functions used for mapping, filtering and reducing with examples.</li><li>Use higher order Python function <code>filter</code> to extract a list of positive numbers from a given list of numbers. Use a lambda to create the auxiliary function.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> A higher order function takes another function as an argument or returns a function. <code>map()</code> applies a function to every item, <code>filter()</code> selects items satisfying a condition, and <code>reduce()</code> combines values into one result.</div>
+<div class="expand"><b>Example explanation:</b> <code>map</code> is used for transformation, <code>filter</code> is used for selection, and <code>reduce</code> is used for accumulation such as sum or product. Lambda functions are often used with them for short one-line logic.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="marks">6 / 8 marks</span><span class="qtitle">Caesar cipher and string methods</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Define the concept of Caesar cipher and write the programs for encryption and decryption with distance +3 for the lowercase alphabet.</li><li>Assume that the variable data refers to the string "Python rules!". Use a string method to obtain words, convert to uppercase, locate "rules", and replace the exclamation point with a question mark.</li></ul>
+</div>
+<div class="ans"><b>Caesar cipher answer:</b> Caesar cipher is a simple substitution cipher in which each letter is shifted by a fixed distance. With distance 3, <code>a</code> becomes <code>d</code>, <code>b</code> becomes <code>e</code>, and so on. Decryption shifts letters back by the same distance.</div>
+<div class="expand"><b>String methods answer:</b> <code>split()</code> breaks a string into words, <code>upper()</code> converts to uppercase, <code>find()</code> returns the position of a substring, and <code>replace()</code> replaces one substring with another.</div>
+</div></div>
+</div>
+
+<div class="module m3"><div class="mod-header"><h2>Module III - Turtle, GUI and Image Processing</h2><p>Highest priority theory: GUI, turtle methods and image processing</p></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f7">Asked 7 Times</span><span class="marks">3 / 4 / 6 / 8 marks</span><span class="qtitle">GUI, event-driven programming and window components</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Explain event driven programming in Python with a programming example.</li><li>Comment on event driven programming.</li><li>List the steps to create a GUI application using Tkinter.</li><li>Explain three GUI window attribute.</li><li>Describe two fundamental differences between terminal-based user interfaces and GUIs.</li><li>What is entry field in Python GUI? How it can be used for input and output?</li><li>Discuss on the types of window components and their functions.</li><li>Write a GUI-based program that allows the user to take an input integer from a field, compute the square root, and output the rounded result.</li><li>Write a Python GUI program which draws coordinates of mouse presses on a canvas.</li><li>Write Python GUI program to input two strings and output a concatenated string when a button is pressed.</li><li>Design a Python GUI program that takes length and width of a rectangle and displays area when a button is pressed.</li><li>Write a GUI application that serves as interest calculator.</li><li>Write a GUI program to display an image with title/caption.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> A GUI program uses windows, labels, buttons, entry fields and other visual components. Event-driven programming means the program waits for user actions like button click, key press or mouse press and then runs the connected function.</div>
+<div class="expand"><b>6-8 mark expansion:</b>
+<ul><li><b>Steps:</b> import GUI module, create main window, add widgets, arrange widgets using layout, connect events to functions, and start main loop.</li><li><b>Entry field:</b> Used to accept input. Input is read using methods like <code>get()</code>; output can be displayed in label or output field.</li><li><b>Common components:</b> Label displays text, Entry accepts input, Button performs action, Canvas draws graphics, Messagebox shows alerts.</li><li><b>Window attributes:</b> title, size/geometry, background color, layout and resizable property.</li></ul>
+</div>
+<div class="tip">Priority note: GUI appears almost every year in some form. Learn event-driven definition, widgets and entry field answer.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f7">Asked 7 Times</span><span class="marks">3 / 6 / 7 / 8 marks</span><span class="qtitle">Image processing, grayscale, compression, blur and edge detection</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>What are lossless and lossy compression methods of images?</li><li>Describe any two image processing libraries in Python, with illustration of two methods of each library.</li><li>Describe the methods and Python modules commonly used for converting a color image to a grayscale image.</li><li>Write a Python program to convert a colour image to gray scale image. Explain the image methods used in it.</li><li>Write a Python program to convert a color image to a grayscale image.</li><li>Write a Python function to convert an image to black and white using image processing methods.</li><li>Write a Python program to blur an image.</li><li>Define image processing and write a Python program for detecting the edges of a colour image.</li><li>Write a Python function to shrink an image by a given factor.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> Image processing means modifying or analyzing an image using programs. Common operations are grayscale conversion, resizing, blur, edge detection and compression.</div>
+<div class="expand"><b>6-8 mark expansion:</b>
+<ul><li><b>Grayscale:</b> Convert each RGB pixel into one luminance value and assign it to R, G and B. Common formula: <code>0.299R + 0.587G + 0.114B</code>.</li><li><b>Blur:</b> Replace a pixel value with the average of neighboring pixels to smooth the image.</li><li><b>Edge detection:</b> Detects sharp changes in brightness between neighboring pixels and marks object boundaries.</li><li><b>Lossless compression:</b> No data is lost; original image can be recovered. Example: PNG.</li><li><b>Lossy compression:</b> Some data is removed to reduce file size. Example: JPEG.</li><li><b>Libraries:</b> Pillow/PIL, OpenCV and textbook <code>images</code> module are commonly used.</li></ul>
+</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f6">Asked 6 Times</span><span class="marks">3 / 5 / 6 / 8 marks</span><span class="qtitle">Turtle graphics, methods and attributes</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>What is turtle graphics? Write any two turtle methods.</li><li>How can you set the drawing speed of the turtle in the Turtle module? Give an example.</li><li>Illustrate the function of turtle methods: <code>setheading(0)</code>, <code>forward(50)</code>, <code>left(90)</code>.</li><li>Explain the attributes and methods of Turtle object.</li><li>Write a Python program to draw a hexagon using turtle graphics.</li><li>How to draw a square and hexagon using turtle module in Python.</li><li>Write a Python function to draw a square using turtle graphics.</li><li>Write a Python function to draw a hexagon using turtle graphics.</li><li>Write a program to draw a pentagon and fill colour blue using turtle without using loop and with a delay of 2 secs.</li><li>Write a Python program to draw a rectangle and fill it with blue colour. Explain the turtle methods used in it.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> Turtle graphics is a simple drawing system in which a turtle cursor moves on the screen according to commands. It is useful for drawing shapes and learning loops.</div>
+<div class="expand"><b>6-8 mark expansion:</b>
+<table><tr><th>Method/attribute</th><th>Use</th></tr><tr><td><code>forward(distance)</code></td><td>Moves turtle forward and draws a line if pen is down.</td></tr><tr><td><code>left(angle)</code>, <code>right(angle)</code></td><td>Turns the turtle.</td></tr><tr><td><code>speed(value)</code></td><td>Controls drawing speed.</td></tr><tr><td><code>setheading(angle)</code></td><td>Sets absolute direction.</td></tr><tr><td><code>pencolor()</code>, <code>fillcolor()</code></td><td>Set outline and fill colors.</td></tr><tr><td><code>begin_fill()</code>, <code>end_fill()</code></td><td>Fill a closed shape.</td></tr></table>
+</div>
+</div></div>
+</div>
+
+<div class="module m4"><div class="mod-header"><h2>Module IV - OOP and Exceptions</h2><p>Highest priority theory: inheritance, exceptions, abstract classes and overloading</p></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f7">Asked 7 Times</span><span class="marks">3 / 5 / 7 / 8 marks</span><span class="qtitle">Inheritance and types of inheritance</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>What is inheritance? How can you inherit from a super class in Python?</li><li>Define Inheritance in Python. Explain single inheritance and hybrid inheritance with programming examples.</li><li>Write any two types of inheritance in Python. Give an example for each.</li><li>Explain, with the help of suitable examples, the different types of inheritance.</li><li>Compare multiple and multilevel inheritance.</li><li>Explain multiple inheritance in Python with a suitable example.</li><li>Define a base class Shape and subclasses Rectangle and Triangle. Demonstrate polymorphism by calling the area method on both subclasses.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> Inheritance allows a new class to reuse variables and methods of an existing class. Syntax: <code>class Child(Parent):</code>. The existing class is parent/superclass and the new class is child/subclass.</div>
+<div class="expand"><b>7-8 mark expansion:</b>
+<table><tr><th>Type</th><th>Meaning</th></tr><tr><td>Single</td><td>One child class inherits from one parent class.</td></tr><tr><td>Multiple</td><td>One child class inherits from more than one parent class.</td></tr><tr><td>Multilevel</td><td>A class inherits from a child class, forming parent-child-grandchild chain.</td></tr><tr><td>Hierarchical</td><td>Multiple child classes inherit from one parent class.</td></tr><tr><td>Hybrid</td><td>Combination of two or more inheritance types.</td></tr></table>
+</div>
+<div class="tip">Priority note: This is the most repeated Module IV theory topic.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f6">Asked 6 Times</span><span class="marks">4 / 5 / 6 / 7 marks</span><span class="qtitle">Exception handling</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Explain exception handling in Python with example.</li><li>What are exceptions? How does Python catch it? Illustrate the usage.</li><li>Illustrate with suitable examples how exceptions are handled in Python.</li><li>What is the use of exceptions? Write a Python code to raise an exception using the raise keyword.</li><li>Write a Python program to demonstrate the use of try, except and finally blocks.</li><li>What is Exception handling? Write a program that opens a file and writes "Hello Good morning" to it. Handle exceptions that can be generated during I/O operations.</li></ul>
+</div>
+<div class="ans"><b>4 mark answer:</b> An exception is a runtime error that interrupts normal program execution. Python handles exceptions using <code>try</code> and <code>except</code>. Risky code is written in <code>try</code>, and matching errors are handled in <code>except</code>.</div>
+<div class="expand"><b>6-7 mark expansion:</b> Exception handling prevents sudden program termination and allows user-friendly error messages. <code>finally</code> is optional and runs whether an exception occurs or not. <code>raise</code> is used to manually create an exception. Common exceptions include <code>ValueError</code>, <code>ZeroDivisionError</code>, <code>IOError</code> and <code>FileNotFoundError</code>.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f5">Asked 5 Times</span><span class="marks">3 / 6 / 7 marks</span><span class="qtitle">Abstract class</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Explain abstract class with an example.</li><li>Explain in detail about abstract class in Python with an example.</li><li>What is an abstract class in Python OOP? Explain with an example.</li><li>Illustrate the use of abstract classes in Python.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> An abstract class is a class that contains one or more abstract methods. It acts as a common base class and cannot be directly instantiated.</div>
+<div class="expand"><b>6-7 mark expansion:</b> Abstract classes are created using <code>ABC</code> and <code>@abstractmethod</code>. They define a common structure for subclasses. Every subclass must implement the abstract methods. This is useful when related classes should follow the same interface but provide different implementations.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f4">Asked 4 Times</span><span class="marks">7 / 8 / 9 marks</span><span class="qtitle">Operator overloading</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>What is operator overloading? Illustrate it by creating a ComplexNumber class and adding a method for complex number addition by overloading the <code>+</code> operator.</li><li>Write Python code to overload <code>+</code> and <code>-</code> operators by providing the methods <code>__add__</code>, <code>__sub__</code>.</li><li>Create a class Complex to model complex numbers and implement <code>__add__()</code> and <code>__mul__()</code> methods to add and multiply two complex numbers.</li><li>Create a class Rational to model rational numbers and implement <code>Reduce()</code>, <code>__add__()</code> and <code>__lt__()</code> using operator overloading.</li></ul>
+</div>
+<div class="ans"><b>Short answer:</b> Operator overloading means giving a new meaning to an existing operator for user-defined objects. In Python, special methods are used for this.</div>
+<div class="expand"><b>7-9 mark expansion:</b> To overload arithmetic operators, define special methods inside a class. <code>__add__()</code> overloads <code>+</code>, <code>__sub__()</code> overloads <code>-</code>, <code>__mul__()</code> overloads <code>*</code>, and <code>__lt__()</code> overloads less-than comparison. This lets objects behave naturally with operators.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f5">Asked 5 Times</span><span class="marks">3 marks</span><span class="qtitle">OOP fundamentals: __init__, overriding, accessors, mutators and __str__</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write the syntax of Python class definition and object creation. What is the role of <code>__init__()</code> method?</li><li>What is the use of <code>__init__()</code> function? Give example.</li><li>How does the <code>__init__</code> method differ from other methods in a Python class?</li><li>Explain the terms accessors and mutators in Python class definition.</li><li>Illustrate method overriding in Python with a programming example.</li><li>How can you achieve method overriding in Python OOP?</li><li>Explain method overriding in Python.</li><li>Give an example for constructor overloading.</li><li>Explain what the <code>__str__</code> method does and why it is a useful method to include in a class.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer set:</b>
+<ul><li><b>__init__:</b> Constructor method that runs automatically when an object is created and initializes object attributes.</li><li><b>Method overriding:</b> A child class defines a method with the same name as parent class method to change inherited behavior.</li><li><b>Accessor:</b> Method that returns object data without changing it.</li><li><b>Mutator:</b> Method that changes object data.</li><li><b>__str__:</b> Special method that returns a readable string representation of an object.</li></ul>
+</div>
+</div></div>
+</div>
+
+<div class="module m5"><div class="mod-header"><h2>Module V - OS, sys, NumPy, Pandas, CSV, Flask and Visualization</h2><p>Highest priority theory: Pandas, NumPy, Flask and OS/sys modules</p></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f7">Asked 7 Times</span><span class="marks">3 / 4 / 7 / 8 / 10 marks</span><span class="qtitle">Pandas, DataFrame operations, loc, iloc and isnull</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>What is the difference between <code>loc</code> and <code>iloc</code> in pandas DataFrame? Give a suitable example.</li><li>How does the <code>isnull()</code> function in pandas contribute to handling missing values?</li><li>Write a Python program using Pandas to read <code>student_academics.csv</code> and print number of rows and columns, and last five rows.</li><li>Consider a CSV file <code>employee.csv</code>. Print all records, employee names in alphabetical order, names based on salary highest to lowest, and names with institution.</li><li>Consider a CSV file <code>students.csv</code>. Display first 5 records, names in ascending order, name of student with highest grade, and names of male students.</li><li>Consider the above <code>student.csv</code>. Find average CGPA, students with CGPA &gt; 9, CSE students with CGPA &gt; 9, maximum CGPA student and average CGPA of each branch.</li><li>Consider a CSV file <code>weather.csv</code>. Print first 10 rows, maximum/minimum temperature, places with temperature less than 28 degree C, cloudy places, weather frequency and bar plot.</li><li>Assume a DataFrame <code>df1</code>. Give outputs for <code>df1.shape</code>, slicing, <code>loc</code> and <code>iloc</code>.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> Pandas is a Python library for working with tabular data. A <code>Series</code> is one-dimensional, while a <code>DataFrame</code> is two-dimensional with rows and columns.</div>
+<div class="expand"><b>7-10 mark expansion:</b>
+<ul><li><code>read_csv()</code> reads a CSV file into a DataFrame.</li><li><code>head()</code> displays first rows and <code>tail()</code> displays last rows.</li><li><code>shape</code> gives number of rows and columns.</li><li><code>loc</code> selects data using labels; <code>iloc</code> selects data using integer positions.</li><li><code>isnull()</code> detects missing values and returns True where data is missing.</li><li><code>sort_values()</code>, filtering conditions and <code>groupby()</code> are used for analysis.</li></ul>
+</div>
+<div class="tip">Priority note: Pandas commands are the most repeated Module V scoring area.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f6">Asked 6 Times</span><span class="marks">3 / 6 / 7 / 9 marks</span><span class="qtitle">NumPy, ndarray attributes and array creation</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Define Numpy. Explain the libraries random and pandas in Python with programming examples.</li><li>Explain the attributes of an <code>ndarray</code> object.</li><li>Write a Python program to create a 3x3 matrix named A with random integer values between 1 and 10.</li><li>Write a Python code to perform addition and subtraction on two 3 * 3 arrays.</li><li>Using Numpy write a program to find transpose of a matrix, trace of a matrix and create identity matrix.</li><li>Write a Python program to create two numpy arrays of random integers and perform addition, mean, standard deviation, scalar multiplication and dot product.</li><li>Explain the different ways by which numpy arrays are created.</li><li>Write a Python program to input two matrices and perform add, subtract, multiply and transpose using numpy.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> NumPy is a Python library used for fast numerical computing. Its main object is <code>ndarray</code>, which stores elements of the same type in array form.</div>
+<div class="expand"><b>6-9 mark expansion:</b>
+<ul><li><b>Attributes:</b> <code>shape</code> gives dimensions, <code>ndim</code> gives number of dimensions, <code>size</code> gives total elements, and <code>dtype</code> gives element type.</li><li><b>Array creation:</b> Use <code>array()</code>, <code>arange()</code>, <code>zeros()</code>, <code>ones()</code>, <code>eye()</code>, <code>random.randint()</code> and <code>linspace()</code>.</li><li><b>Matrix operations:</b> Addition, subtraction and element-wise multiplication work directly on arrays. <code>dot()</code> performs matrix multiplication, <code>T</code> gives transpose and <code>trace()</code> gives diagonal sum.</li></ul>
+</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f4">Asked 4 Times</span><span class="marks">3 / 5 marks</span><span class="qtitle">os and sys modules</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Explain the following functions from os module: <code>getcwd()</code>, <code>listdir()</code>, <code>walk()</code>.</li><li>Explain following Python functions: <code>getcwd()</code>, <code>mkdir()</code>, <code>walk()</code>.</li><li>Demonstrate the significance of <code>sys</code> module in Python.</li><li>Write a code segment that prints the names of all of the items in the current working directory.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> The <code>os</code> module is used to interact with the operating system. <code>getcwd()</code> returns current working directory, <code>listdir()</code> lists files and folders, <code>mkdir()</code> creates a directory, and <code>walk()</code> traverses a directory tree.</div>
+<div class="expand"><b>sys answer:</b> The <code>sys</code> module provides interpreter-related information and functions. It is used for command line arguments <code>sys.argv</code>, module search path <code>sys.path</code>, version information and exiting a program using <code>sys.exit()</code>.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f4">Asked 4 Times</span><span class="marks">6 / 7 / 10 marks</span><span class="qtitle">Matplotlib charts and data visualization</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Create a matplotlib plot with two lines representing <code>y=sin(x)</code> and <code>y=cos(x)</code> for <code>0&lt;=x&lt;=2pi</code>. Add ticks, labels and legend.</li><li>Create a Matplotlib plot with two lines representing sine and cosine. Customize the plot with ticks, labels and legend.</li><li>Write a Python program to plot the bar graph to depict popularity of programming languages. Label x-axis, y-axis, x-ticks, y-ticks, legend and title.</li><li>Draw a bar chart of student performance with Semester on x-axis and Marks on y-axis. Draw a pie chart to visualize Attendance.</li><li>Create a bar plot to visualize temperature of each day from weather data.</li></ul>
+</div>
+<div class="ans"><b>Short answer:</b> Matplotlib is a Python library used for plotting and data visualization. It can create line charts, bar charts, pie charts and other graphs.</div>
+<div class="expand"><b>6-10 mark expansion:</b> A line plot shows change in continuous data, a bar chart compares categories, and a pie chart shows parts of a whole. For full marks, add <code>xlabel()</code>, <code>ylabel()</code>, <code>title()</code>, <code>legend()</code>, suitable ticks and <code>show()</code>.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f4">Asked 4 Times</span><span class="marks">4 / 5 / 6 / 7 marks</span><span class="qtitle">CSV files and CSV writing</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write Python program to write University Topper data of final semester to a CSV file.</li><li>Write Python program to write Player, Team, Role, ODI Average data to a CSV file.</li><li>Write Python program to write Name, Age, City, Occupation, Salary data to a CSV file.</li><li>Write Python program to write book data with Sl No., Title, Author, Available, Count to a CSV file.</li><li>Write Python program to write data to a CSV file named <code>student.csv</code> with fields Name, Branch, Year, CGPA and given rows.</li></ul>
+</div>
+<div class="ans"><b>Short answer:</b> CSV stands for Comma Separated Values. It stores tabular data as plain text, where each row is a record and columns are separated by commas.</div>
+<div class="expand"><b>6-7 mark explanation:</b> Python's <code>csv</code> module provides <code>writer()</code>, <code>writerow()</code> and <code>writerows()</code> to write CSV files. The file is usually opened in write mode with <code>newline=""</code> to avoid blank lines on Windows. Pandas can also create CSV files using <code>to_csv()</code>.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f3">Asked 3 Times</span><span class="marks">3 marks</span><span class="qtitle">Flask in web development</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>What is Flask in Python? What are its basic components?</li><li>Narrate the use of Flask in web development.</li><li>Explain the use of Flask in web development.</li></ul>
+</div>
+<div class="ans"><b>3 mark answer:</b> Flask is a lightweight Python web framework used to build web applications and APIs. It is based on the Werkzeug WSGI toolkit and Jinja2 template engine. Basic components are application object, routes, view functions, templates, request/response and development server.</div>
+<div class="expand"><b>Use:</b> Routes map URLs to Python functions, view functions process requests, templates generate HTML pages, and Flask returns responses to the browser. Flask is useful for small and medium web applications because it is simple and flexible.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="marks">7 marks</span><span class="qtitle">random and pandas libraries</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Define Numpy. Explain the libraries random and pandas in Python with programming examples.</li><li>Numpy definition with example; Pandas and Random with programming example.</li></ul>
+</div>
+<div class="ans"><b>Answer:</b> The <code>random</code> module generates random values and is used in simulations, testing and games. Common functions are <code>randint()</code>, <code>random()</code> and <code>choice()</code>. Pandas handles tabular data using <code>Series</code> and <code>DataFrame</code>, and is commonly used for CSV files, filtering, sorting and summarizing data.</div>
+</div></div>
+</div>
+
+</body>
+</html>

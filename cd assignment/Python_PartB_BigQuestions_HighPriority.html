@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Programming in Python - Part B Big Questions High Priority</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;font-size:13.5px;line-height:1.58;color:#20242c;background:#fff8f1}
+.cover{min-height:100vh;background:linear-gradient(135deg,#3b1f47,#b23a48);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 34px;page-break-after:always}.cover h1{font-size:34px;margin-bottom:8px}.cover h2{font-size:18px;font-weight:400;opacity:.88;margin-bottom:24px}.cover p{font-size:13px;line-height:2;opacity:.9}.pill{display:inline-block;margin:5px;padding:8px 16px;border-radius:22px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);font-weight:800;font-size:12px}
+.module{page-break-before:always;padding-top:18px}.mod-header{padding:20px 34px 14px;border-bottom:3px solid currentColor}.m1{color:#c0392b}.m2{color:#7d3c98}.m3{color:#1f6f8b}.m4{color:#238b45}.m5{color:#d35400}.mod-header h2{font-size:22px}.mod-header p{font-size:12px;color:#666}
+.qcard{background:#fff;margin:20px 28px;border-radius:10px;box-shadow:0 2px 12px rgba(30,30,40,.1);overflow:hidden;page-break-inside:avoid}.qhead{display:flex;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid #eee}.freq{font-size:11px;font-weight:900;border-radius:16px;padding:5px 10px;color:#fff;white-space:nowrap}.f5{background:#b71c1c}.f4{background:#e65100}.f3{background:#1b5e20}.f2{background:#0d47a1}.marks{background:#ffd95a;color:#222;font-size:11px;font-weight:900;border-radius:10px;padding:4px 9px}.qtitle{font-weight:760;font-size:14.5px;flex:1}.body{padding:16px 20px;color:#20242c}
+.asked{background:#fff7df;border-left:5px solid #f0b429;padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0}.idea{background:#fff7df;border-left:5px solid #f0b429;padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0}.box{background:#f1f8ff;border:1px solid #70b7e8;border-radius:8px;padding:12px 14px;margin:9px 0}.why{background:#f6f7f9;border-left:4px solid #697386;border-radius:0 8px 8px 0;padding:10px 14px;margin:9px 0}.marksbox{background:#eaf7ea;border-left:5px solid #2e7d32;border-radius:0 8px 8px 0;padding:9px 14px;font-size:12.5px;margin-top:9px}.sub{font-weight:800;color:#434957;margin-top:12px;text-decoration:underline}
+pre{background:#1e1e2e;color:#edf2f7;padding:13px 15px;border-radius:8px;white-space:pre-wrap;font-family:Consolas,"Courier New",monospace;font-size:12px;margin:8px 0}code{background:#e9eef7;color:#172554;padding:1px 5px;border-radius:4px}table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}th{background:#333;color:#fff;text-align:left;padding:7px 9px}td{border:1px solid #ddd;padding:6px 9px;vertical-align:top}li{margin-left:22px}
+@media print{body{background:white;font-size:12px}.qcard{box-shadow:none;border:1px solid #ddd}.cover,.freq,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="cover">
+  <h1>Programming in Python</h1>
+  <h2>Part B - High Priority Big Questions</h2>
+  <div><span class="pill">Repeated topics only</span><span class="pill">Short complete programs</span><span class="pill">Mark-sized answers</span></div>
+  <p>Use this for last-minute revision. Each answer is written to be large enough for the mark value without overcomplicating the code.</p>
+</div>
+
+<div class="module m1"><div class="mod-header"><h2>Module I - Basics, Loops, Software Process</h2><p>Common 6, 7 and 8 mark questions</p></div>
+<div class="qcard"><div class="qhead"><span class="freq f3">Asked 3 Times</span><span class="marks">8 marks</span><span class="qtitle">Waterfall model of software development</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Discuss the steps involved in the waterfall model of software development process with the help of a neat diagram.</li><li>Describe the waterfall model of software development process with a neat figure.</li><li>Describe the waterfall model of software development process with a neat figure?</li></ul>
+</div>
+<div class="idea">Waterfall model is a sequential software development model. Each phase is completed before the next phase starts.</div>
+<div class="box"><b>Answer:</b><ol><li><b>Requirement analysis:</b> Collect and study user requirements.</li><li><b>System design:</b> Plan architecture, modules, database and interface.</li><li><b>Implementation:</b> Convert design into programs.</li><li><b>Testing:</b> Find and correct errors.</li><li><b>Deployment:</b> Deliver software to users.</li><li><b>Maintenance:</b> Fix problems and improve the system after release.</li></ol></div>
+<pre>Requirement -> Design -> Coding -> Testing -> Deployment -> Maintenance</pre>
+<div class="marksbox">For 8 marks: diagram 3-4 marks, explanation of phases 4-5 marks.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f3">Asked 3 Times</span><span class="marks">6-8 marks</span><span class="qtitle">Prime number / prime numbers in range</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write a Python program to check whether a number is prime or not.</li><li>Write a python program to find out the eldest and youngest of three individuals, with their ages being input through the keyboard. (without using max, min functions)</li><li>Write a python program to generate prime numbers within a certain range.</li><li>Using while loop write a python program to print the multiplication table of a given number.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> A prime number is a number greater than 1 that has only two factors: 1 and the number itself. To test prime numbers, divide the number by possible divisors from 2 up to one less than the number. If any divisor divides exactly, the number is not prime.</div>
+<pre>start = int(input("Start: "))   # read the first number of the range
+end = int(input("End: "))       # read the last number of the range
+
+for n in range(start, end + 1): # check every number from start to end
+    if n > 1:                   # prime numbers must be greater than 1
+        for i in range(2, n):   # try possible divisors
+            if n % i == 0:      # if divisible, it is not prime
+                break           # stop checking this number
+        else:                    # runs only if loop completed without break
+            print(n)            # prints only when no divisor is found</pre>
+<div class="why"><b>Why these lines are used:</b> Outer loop checks each number. Inner loop tries possible divisors. If no divisor is found, the <code>else</code> of the loop prints the prime number.</div>
+<div class="marksbox">Input range 1 mark, loop 2 marks, prime logic 3-4 marks, output 1 mark.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="marks">6-8 marks</span><span class="qtitle">Digit sum divisible by 3 or 9</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write a Python program to print all numbers between 100 and 1000 whose sum of digits is divisible by 3.</li><li>Write a Python program to print all numbers between 100 and 1000 whose sum of digits is divisible by 9.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> The divisibility rules for 3 and 9 use the sum of digits. A number is divisible by 3 if its digit sum is divisible by 3. A number is divisible by 9 if its digit sum is divisible by 9.</div>
+<pre>for num in range(100, 1000):     # check all three digit numbers
+    total = 0                    # stores sum of digits
+    temp = num                   # copy number so original is not lost
+    while temp > 0:              # repeat until all digits are processed
+        total += temp % 10       # add last digit to sum
+        temp //= 10              # remove last digit
+    if total % 3 == 0:           # use 9 instead of 3 if asked for divisible by 9
+        print(num)               # print number whose digit sum matches</pre>
+<div class="why">Use <code>% 10</code> to get last digit and <code>// 10</code> to remove it. The final condition checks divisibility of digit sum.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="marks">6 marks</span><span class="qtitle">Factorial of a number</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write a python program to print factorial of a given number.</li><li>Write a python program to find X^Y or pow(X,Y) without using standard function.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> Factorial of a positive integer <code>n</code> is the product of all integers from 1 to <code>n</code>. It is written as <code>n!</code>. For example, <code>5! = 5 x 4 x 3 x 2 x 1 = 120</code>. By definition, <code>0!</code> is 1.</div>
+<pre>n = int(input("Enter number: ")) # read the number
+fact = 1                         # factorial multiplication starts from 1
+
+for i in range(1, n + 1):        # multiply all numbers from 1 to n
+    fact *= i                    # update factorial value
+
+print("Factorial =", fact)       # display final answer</pre>
+<div class="why">The loop multiplies all numbers from 1 to n. This is the simplest exam-safe factorial program.</div>
+</div></div>
+</div>
+
+<div class="module m2"><div class="mod-header"><h2>Module II - Functions, Collections, Files</h2><p>Dictionaries, files, recursion, list methods and conversions</p></div>
+<div class="qcard"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="marks">7 marks</span><span class="qtitle">Factorial using function and recursion</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>The factorial of a positive integer n, fact(n), is defined as follows... Write a Python program using function to find the factorial of a given positive integer. Also write another program using a recursive function fact...</li><li>Describe the concept of recursive function in Python with suitable example.</li><li>Write a Python program to compute the sum of the series 1 - x^2/2! + x^4/4!- x^6/6! +..........n terms.</li><li>Write a Python program to find the sum of the cosine series 1 - x^2/2! + x^4/4!- .......</li></ul>
+</div>
+<div class="box"><b>Theory:</b> A function is a reusable block of code. In the iterative method, a loop multiplies values from 1 to <code>n</code>. In the recursive method, the function calls itself with a smaller value until it reaches the base case. The base case is important because it stops recursion.</div>
+<pre>def factorial_loop(n):           # function for iterative factorial
+    fact = 1                     # initial product value
+    for i in range(1, n + 1):    # loop from 1 to n
+        fact *= i                # multiply each value
+    return fact                  # send answer back
+
+def factorial_rec(n):            # function for recursive factorial
+    if n == 0 or n == 1:         # base case stops recursion
+        return 1
+    return n * factorial_rec(n - 1) # call same function with smaller n
+
+n = int(input("Enter number: ")) # read input
+print("Using loop:", factorial_loop(n))      # print iterative result
+print("Using recursion:", factorial_rec(n))  # print recursive result</pre>
+<div class="why">First function uses iteration. Second function calls itself until the base case <code>n == 0 or n == 1</code>.</div>
+<div class="marksbox">Loop function 3.5 marks, recursive function 3.5 marks.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f3">Asked 3 Times</span><span class="marks">6-8 marks</span><span class="qtitle">Dictionary operations and methods</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Define how dictionary associates data values and keys in python. Explain with syntax and example: a. Adding a key value pair, b. Accessing values, c. Traversing a Dictionary.</li><li>Illustrate the use of any four dictionary methods.</li><li>Write Python program using function to generate a dictionary that contains (i: i*i) such that i is a number ranging from 1 to 6.</li><li>Create a Python program that uses a dictionary to store the names and ages of people. Ask the user to enter a name, and the program should display the age of that person.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> A dictionary stores data as key-value pairs. Keys must be unique and are used to access values directly. Dictionaries are useful when data has a meaningful label, such as name-age, roll number-mark or item-price.</div>
+<pre>my_data = {'b': 20, 'a': 35}     # create dictionary with key-value pairs
+
+my_data['b'] = -my_data['b']      # replace value with negation
+my_data['c'] = 40                # add new key-value pair
+my_data.pop('b', None)           # safely remove key b
+
+keys = list(my_data.keys())      # convert dictionary keys to list
+keys.sort()                      # arrange keys alphabetically
+print(keys)                      # sorted keys
+print(list(my_data.items()))     # list of key-value tuples</pre>
+<div class="why">Dictionaries store values with keys. <code>keys()</code> gives keys, <code>items()</code> gives key-value pairs, and <code>pop()</code> removes a key safely.</div>
+<div class="marksbox">For theory marks, define key-value association, then explain adding, accessing, traversing and common methods with syntax.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="marks">6-7 marks</span><span class="qtitle">Decimal to binary conversion</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write a Python program to convert a decimal number to its binary equivalent.</li><li>Write a python program to print all prime factors of a given number.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> Binary number system uses only two digits, 0 and 1. To convert decimal to binary, repeatedly divide the decimal number by 2 and collect remainders. The binary number is obtained by reading the remainders in reverse order.</div>
+<pre>decimal = int(input("Enter decimal number: ")) # read decimal number
+
+if decimal == 0:                 # special case because binary of 0 is 0
+    print(0)                     # directly print binary value of 0
+else:                            # process non-zero decimal numbers
+    binary = ""                  # store binary digits as a string
+    while decimal > 0:           # divide until decimal becomes 0
+        rem = decimal % 2        # get remainder 0 or 1
+        binary = str(rem) + binary # add remainder in front
+        decimal //= 2            # reduce number by integer division
+    print("Binary =", binary)    # display binary result</pre>
+<div class="why">Repeated division by 2 gives binary digits as remainders. New remainder is added to the front because binary is read from last remainder to first.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="marks">7-8 marks</span><span class="qtitle">Read numbers from file and process them</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Assume that a file contains integers separated by newlines. Write a Python code segment that opens the file and prints the average value of the integers.</li><li>Write a python program to read numbers from a file named num.txt. Write all positive numbers from num.txt to file named positive.txt and all negative numbers to negative.txt.</li><li>Explain how to read numeric values from a file, perform some operations, and then write the results back to the file?</li><li>Write a Python program to read a text file and store the count of occurrences of each character in a dictionary.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> File handling is used when input data is stored outside the program. A text file is opened in read mode, each line is read as a string, whitespace is removed using <code>strip()</code>, and values are converted to integers before processing. Using <code>with open()</code> is preferred because it closes the file automatically.</div>
+<pre>with open("num.txt", "r") as f:  # open input file in read mode
+    nums = [int(line.strip()) for line in f] # read lines and convert to integers
+
+avg = sum(nums) / len(nums)      # average = total / count
+print("Average =", avg)          # display average
+
+with open("positive.txt", "w") as pos, open("negative.txt", "w") as neg: # open output files
+    for n in nums:               # check each number from file
+        if n >= 0:               # positive and zero go to positive file
+            pos.write(str(n) + "\n") # write number with newline
+        else:
+            neg.write(str(n) + "\n") # write negative number</pre>
+<div class="why"><code>with open</code> closes files automatically. <code>strip()</code> removes newline. Numbers are written to different files using an if condition.</div>
+</div></div>
+</div>
+
+<div class="module m3"><div class="mod-header"><h2>Module III - Turtle, GUI, Image Processing</h2><p>Drawing, image conversion, GUI programs</p></div>
+<div class="qcard"><div class="qhead"><span class="freq f5">Asked 6 Times</span><span class="marks">5-7 marks</span><span class="qtitle">Turtle shape program: rectangle / square / hexagon / pentagon</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write a Python program to draw a rectangle and fill it with blue colour. Explain the turtle methods used in it.</li><li>Write a program to draw a pentagon and fill colour blue using turtle without using loop and with a delay of 2 secs.</li><li>Write a python program to draw a parallelogram using turtle and fill with a color.</li><li>How to draw a square and hexagon using turtle module in Python.</li><li>Write a python function to draw a square using turtle graphics.</li><li>Write a python function to draw an hexagon using turtle graphics.</li><li>Explain the attributes and methods of Turtle object.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> Turtle graphics draws shapes by moving a turtle cursor on the screen. The turtle has a position, direction, pen color and fill color. Regular shapes are drawn by repeating forward movement and turning through a fixed angle.</div>
+<div class="sub">Rectangle filled with blue</div>
+<pre>import turtle                    # import turtle graphics module
+
+t = turtle.Turtle()              # create turtle object for drawing
+t.fillcolor("blue")              # set inside color of rectangle
+t.begin_fill()                   # start filling the shape
+
+for i in range(2):               # rectangle has two length-breadth pairs
+    t.forward(200)               # draw length
+    t.right(90)                  # turn at corner
+    t.forward(100)               # draw breadth
+    t.right(90)                  # turn at corner
+
+t.end_fill()                     # finish blue fill
+turtle.done()                    # keep turtle window open</pre>
+<div class="why"><code>begin_fill()</code> starts filling, <code>forward()</code> draws sides, <code>right(90)</code> turns corners, and <code>end_fill()</code> completes the blue fill.</div>
+<div class="sub">Hexagon</div>
+<pre>import turtle                    # import turtle graphics module
+t = turtle.Turtle()              # create turtle object
+
+for i in range(6):               # hexagon has 6 sides
+    t.forward(100)               # draw one side
+    t.left(60)                   # exterior turn angle for hexagon
+
+turtle.done()                    # keep turtle window open</pre>
+<div class="marksbox">Program 4 marks, explanation of turtle methods 2-3 marks.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f3">Asked 3 Times</span><span class="marks">6-8 marks</span><span class="qtitle">Convert color image to grayscale</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write a python program to convert a colour image to gray scale image. Explain the image methods used in it. The relative luminance proportions of green, red, and blue are .587, .299, and .114, respectively.</li><li>Write a Python program to convert a color image to a grayscale image.</li><li>Write a python function to covert an image to black and white using image processing methods.</li><li>Describe the methods and Python modules commonly used for converting a color image to a grayscale image.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> A color image is made of pixels, and each pixel commonly stores red, green and blue values. In grayscale conversion, a single brightness value called luminance is calculated and assigned to all three color channels. The standard formula <code>0.299R + 0.587G + 0.114B</code> gives more weight to green because human vision is more sensitive to green light.</div>
+<pre>from PIL import Image            # import Image class from Pillow
+
+img = Image.open("input.jpg")    # open input image
+pixels = img.load()              # access pixels for editing
+
+for y in range(img.height):      # visit every row
+    for x in range(img.width):   # visit every column
+        r, g, b = pixels[x, y][:3] # get red, green, blue values
+        lum = int(0.299 * r + 0.587 * g + 0.114 * b) # calculate gray value
+        pixels[x, y] = (lum, lum, lum) # set same value for R, G and B
+
+img.save("gray.jpg")             # save grayscale image</pre>
+<div class="why">Each pixel has red, green and blue values. Luminance formula converts it to one gray value, then the same value is stored in R, G and B.</div>
+<div class="marksbox">Image open 1 mark, nested pixel loops 2 marks, luminance formula 2 marks, save/display and explanation 1-2 marks.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f4">Asked 4 Times</span><span class="marks">6-8 marks</span><span class="qtitle">GUI input and output using Tkinter</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write a GUI-based program that allows the user to take an input integer from a field, compute the square root, and display the result in another field when a button is clicked.</li><li>Write a GUI application that serves as interest calculator.</li><li>Design a Python GUI program that takes user input for the length and width of a rectangle, and when a button is pressed, calculates and displays the area of the rectangle.</li><li>Write Python GUI program to input two strings and output a concatenated string when a button is pressed.</li><li>How do you display an image with a caption using Python in a graphical interface?</li><li>Discuss on the types of window components and their functions.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> A GUI program interacts with the user through windows, labels, entry fields and buttons. It is event-driven because the program waits for actions such as button clicks. An entry field accepts input, a button calls a function, and a label or output field displays the result.</div>
+<pre>import tkinter as tk             # import Tkinter for GUI
+from tkinter import messagebox   # import message box for errors
+import math                      # import math for square root
+
+def calculate():                 # function runs when button is clicked
+    try:                         # risky input conversion is placed here
+        n = int(entry.get())     # read value from entry field as integer
+        if n < 0:                # square root of negative is invalid here
+            raise ValueError     # manually raise error
+        result.config(text=round(math.sqrt(n), 2)) # show rounded square root
+    except ValueError:
+        messagebox.showerror("Error", "Enter a non-negative integer") # show error popup
+
+root = tk.Tk()                   # create main window
+root.title("Square Root")        # set window title
+
+tk.Label(root, text="Input").grid(row=0, column=0) # label for input
+entry = tk.Entry(root)            # entry field to type number
+entry.grid(row=0, column=1)       # place entry in first row
+
+tk.Label(root, text="Output").grid(row=1, column=0) # label for output
+result = tk.Label(root, text="")  # label used to display answer
+result.grid(row=1, column=1)      # place result in second row
+
+tk.Button(root, text="Compute", command=calculate).grid(row=2, column=0, columnspan=2) # button calls function
+root.mainloop()                 # start event loop and keep window open</pre>
+<div class="why">Entry reads input, button calls <code>calculate()</code>, label shows output, and messagebox displays error for wrong input.</div>
+<div class="marksbox">For entry field theory, define entry field, mention text/integer/float input, and explain <code>get()</code> for reading and label/output field update for displaying.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="marks">7-8 marks</span><span class="qtitle">Image blur / edge detection concept</span></div><div class="body">
+<div class="box"><b>Blur:</b> Replace each pixel by the average of itself and neighboring pixels. This makes sharp changes smooth.</div>
+<pre>from PIL import Image, ImageFilter # import image and filter tools
+
+img = Image.open("input.jpg")    # open image
+blurred = img.filter(ImageFilter.BLUR) # apply blur filter
+blurred.save("blur.jpg")         # save blurred image</pre>
+<div class="box"><b>Edge detection:</b> Edges are found where brightness changes sharply between neighboring pixels.</div>
+<div class="why"><b>Theory:</b> Blur is a smoothing operation, so it reduces noise and removes sharp detail. Edge detection highlights boundaries between objects by finding sudden changes in intensity. These operations are examples of image filtering.</div>
+<pre>from PIL import Image, ImageFilter # import image and filter tools
+
+img = Image.open("input.jpg").convert("L") # open image and convert to grayscale
+edges = img.filter(ImageFilter.FIND_EDGES) # apply edge detection filter
+edges.save("edges.jpg")          # save edge image</pre>
+</div></div>
+</div>
+
+<div class="module m4"><div class="mod-header"><h2>Module IV - OOP and Exceptions</h2><p>Inheritance, abstract class, operator overloading, class programs</p></div>
+<div class="qcard"><div class="qhead"><span class="freq f5">Asked 6 Times</span><span class="marks">7-8 marks</span><span class="qtitle">Inheritance and types with examples</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Define Inheritance in python. Explain single inheritance and hybrid inheritance with programming examples.</li><li>Write any two types of inheritance in Python? Give an example for each.</li><li>Explain, with the help of suitable examples, the different types of inheritance.</li><li>A class Car with attributes registration_number, color, mileage and year, and a method to display information about the car. Write a Python program to create an instance of the Car class and demonstrate how to access and modify its attributes.</li></ul>
+</div>
+<div class="box">Inheritance is the process by which one class acquires properties and methods of another class.</div>
+<div class="box"><b>Theory:</b> The existing class is called parent class, base class or superclass. The new class is called child class, derived class or subclass. Inheritance supports code reuse and extension. Python syntax is <code>class Child(Parent):</code>. Important types are single, multiple, multilevel, hierarchical and hybrid inheritance.</div>
+<pre>class Person:                    # parent class
+    def show_person(self):       # parent class method
+        print("I am a person")   # display parent class message
+
+class Student(Person):           # single inheritance from Person
+    def show_student(self):      # child class method
+        print("I am a student")  # display child class message
+
+s = Student()                    # create object of child class
+s.show_person()                  # call inherited parent method
+s.show_student()                 # call child class method</pre>
+<pre>class A:                         # top-level parent class
+    def show_a(self):            # method of class A
+        print("A")               # display A
+
+class B(A):                      # B inherits from A
+    def show_b(self):            # method of class B
+        print("B")               # display B
+
+class C(B):                      # multilevel inheritance
+    def show_c(self):            # C gets features of B and A
+        print("C")               # display C</pre>
+<div class="marksbox">Definition 2 marks, categories and programs 5-6 marks.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f5">Asked 5 Times</span><span class="marks">6-7 marks</span><span class="qtitle">Exception handling with try, except, finally</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Explain exception handling in Python with example.</li><li>What are exceptions? How does Python catch it? Illustrate the usage.</li><li>Illustrate with suitable examples how exceptions are handled in Python.</li><li>Write a Python program to demonstrate the use of try, except and finally blocks.</li></ul>
+</div>
+<div class="box">Exception handling prevents sudden program termination. Risky code is written in <code>try</code>, errors are handled in <code>except</code>, and <code>finally</code> runs whether error occurs or not.</div>
+<div class="box"><b>Theory:</b> An exception is a runtime error such as division by zero, invalid input or file error. Python catches exceptions by executing code inside a <code>try</code> block and transferring control to a matching <code>except</code> block when an error occurs. The <code>raise</code> keyword is used to manually create an exception.</div>
+<pre>try:                             # place file operation inside try block
+    f = open("sample.txt", "w")  # open file in write mode
+    f.write("Hello Good morning") # write text to file
+except IOError:                  # runs if file operation fails
+    print("File operation failed") # handle file related error
+finally:                         # always executes after try/except
+    f.close()                    # close file even if error occurs
+    print("File closed")         # confirm file is closed</pre>
+<pre>age = int(input("Enter age: "))  # read age
+if age < 0:                      # age cannot be negative
+    raise ValueError("Age cannot be negative") # manually raise exception
+print(age)                       # print valid age</pre>
+<div class="marksbox">Definition and need 2-3 marks, syntax/program 3-4 marks.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f3">Asked 3 Times</span><span class="marks">7-9 marks</span><span class="qtitle">Operator overloading using Complex class</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>What is operator overloading? Illustrate it by creating a ComplexNumber class and overloading the + and * operators.</li><li>Write Python code to overload “+”, and “-” operators by providing the methods <code>__add__</code>, <code>__sub__</code>.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> Operator overloading means giving a new meaning to an existing operator for user-defined objects. In Python this is done by defining special methods such as <code>__add__()</code> for <code>+</code>, <code>__sub__()</code> for <code>-</code> and <code>__mul__()</code> for <code>*</code>. It makes class objects work naturally with operators.</div>
+<pre>class Complex:                   # class for complex numbers
+    def __init__(self, real, imag): # constructor gets real and imaginary parts
+        self.real = real         # store real part
+        self.imag = imag         # store imaginary part
+
+    def __add__(self, other):    # overload + operator
+        return Complex(self.real + other.real, self.imag + other.imag) # add parts
+
+    def __mul__(self, other):    # overload * operator
+        r = self.real * other.real - self.imag * other.imag # real part formula
+        i = self.real * other.imag + self.imag * other.real # imaginary part formula
+        return Complex(r, i)     # return multiplied complex number
+
+    def __str__(self):           # controls object printing
+        return str(self.real) + " + " + str(self.imag) + "i" # format output
+
+c1 = Complex(2, 3)               # first complex number
+c2 = Complex(4, 5)               # second complex number
+print(c1 + c2)                   # uses overloaded __add__
+print(c1 * c2)                   # uses overloaded __mul__</pre>
+<div class="why"><code>__add__</code> overloads <code>+</code>, <code>__mul__</code> overloads <code>*</code>, and <code>__str__</code> controls how the object is printed.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f4">Asked 4 Times</span><span class="marks">7 marks</span><span class="qtitle">Abstract class with example</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Explain in detail about abstract class in python with an example.</li><li>What is an abstract class in Python OOP? Explain with an example.</li><li>Illustrate the use of abstract classes in Python.</li><li>Define a base class "Shape" with attributes width and height, and a method to calculate the area. Create two subclasses: "Rectangle" and "Triangle" inheriting from the "Shape" class. Demonstrate polymorphism by calling the area calculation method on instances of both subclasses.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> An abstract class is a class that contains one or more abstract methods. It is used as a base class and cannot be directly instantiated. Abstract classes are useful when all subclasses must follow the same method structure but implement the method differently.</div>
+<pre>from abc import ABC, abstractmethod # import tools for abstract class
+
+class Shape(ABC):                # abstract base class
+    @abstractmethod              # marks method as abstract
+    def area(self):              # every child class must define area
+        pass                     # no body in abstract method
+
+class Rectangle(Shape):          # concrete child class
+    def __init__(self, w, h):    # constructor for width and height
+        self.w = w               # store width
+        self.h = h               # store height
+
+    def area(self):              # implement abstract method
+        return self.w * self.h   # area of rectangle
+
+r = Rectangle(5, 4)              # create rectangle object
+print("Area =", r.area())        # call area method</pre>
+<div class="why">Abstract class gives a common structure. Subclass must implement the abstract method.</div>
+</div></div>
+</div>
+
+<div class="module m5"><div class="mod-header"><h2>Module V - NumPy, Pandas, Matplotlib, CSV</h2><p>Most repeated scoring module</p></div>
+<div class="qcard"><div class="qhead"><span class="freq f5">Asked 6 Times</span><span class="marks">7-9 marks</span><span class="qtitle">NumPy matrix operations</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write a Python code to perform addition, and subtraction on two 3 * 3 arrays.</li><li>Using Numpy write a program to: 1) find transpose of a matrix, 2) find trace of a matrix, 3) create identity matrix.</li><li>Write a python program to create two numpy arrays... perform element-wise addition, mean, standard deviation, scalar multiplication, dot product.</li><li>Write a Python program to input two matrices and perform addition, subtraction, multiplication and transpose using numpy.</li><li>Explain the different ways by which numpy arrays are created.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> NumPy is a library for numerical computing. Its array object supports fast operations on vectors and matrices. Matrix addition and subtraction are performed element by element, while dot product follows matrix multiplication rules.</div>
+<pre>import numpy as np               # import NumPy library
+
+A = np.array([[1, 2, 3],         # create first 3 x 3 array
+              [4, 5, 6],
+              [7, 8, 9]])
+
+B = np.array([[9, 8, 7],         # create second 3 x 3 array
+              [6, 5, 4],
+              [3, 2, 1]])
+
+print("Addition:\n", A + B)      # add matching elements
+print("Subtraction:\n", A - B)   # subtract matching elements
+print("Multiplication:\n", A * B)    # element-wise
+print("Dot product:\n", A.dot(B))    # matrix multiplication
+print("Transpose:\n", A.T)       # interchange rows and columns
+print("Trace:", np.trace(A))     # sum of diagonal elements
+print("Identity:\n", np.eye(3))  # create 3 x 3 identity matrix</pre>
+<div class="why">NumPy arrays allow direct matrix operations. <code>A * B</code> multiplies element by element, while <code>A.dot(B)</code> performs matrix multiplication.</div>
+<div class="marksbox">Array creation 2-3 marks, operations 4-6 marks, output display 1 mark.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f5">Asked 6 Times</span><span class="marks">7-10 marks</span><span class="qtitle">Pandas CSV commands</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write a Python program using Pandas to read a csv file named student_academics.csv and print the records.</li><li>Consider a CSV file ‘employee.csv’... Print all records, names in alphabetical order, names based on salary highest to lowest, names with institution.</li><li>Consider a CSV file ‘students.csv’... Display first 5 records, names in ascending order, name of student with highest grade, male students.</li><li>Consider a CSV file 'weather.csv'... Print first 10 rows, find max/min temperature, list places with temp &lt; 28, sort and display weather frequency.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> Pandas is used to read, analyze and filter tabular data. A CSV file can be loaded into a DataFrame using <code>read_csv()</code>. Columns are selected using their names, rows can be filtered using conditions, and functions like <code>head()</code>, <code>tail()</code>, <code>shape</code>, <code>sort_values()</code> and <code>groupby()</code> are common in exam questions.</div>
+<pre>import pandas as pd              # import pandas library
+
+df = pd.read_csv("students.csv") # read CSV file into DataFrame
+
+print(df.head())                         # first 5 records
+print(df.tail())                         # last 5 records
+print(df.shape)                          # rows and columns
+print(df["name"].sort_values())          # names in ascending order
+print(df[df["gender"] == "Male"]["name"]) # filter and print male student names
+print(df[df["grade"] == df["grade"].max()]) # highest grade
+print(df.groupby("branch")["CGPA"].mean())  # average CGPA by branch</pre>
+<div class="why">Read the CSV into DataFrame <code>df</code>. Use column names inside square brackets to select data. Conditions filter rows.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f5">Asked 5 Times</span><span class="marks">6-7 marks</span><span class="qtitle">Write data to CSV file</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Write Python program to write the University Topper data to a CSV file.</li><li>Write Python program to write the Cricketers data to a CSV file.</li><li>Write Python program to write the Player/Team/Role/Average data to a CSV file.</li><li>Write Python program to write the Name/Age/City/Occupation/Salary data to a CSV file.</li><li>Write Python program to write the Sl No/Title/Author/Available/Count data to a CSV file.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> CSV means Comma Separated Values. It stores tabular data in plain text, where each row is a record and columns are separated by commas. Python's <code>csv</code> module provides writer objects to write rows into a CSV file.</div>
+<pre>import csv                     # import CSV module
+
+fields = ["Name", "Branch", "Year", "CGPA"] # header row
+rows = [                         # data rows to be written
+    ["Nikhil", "CSE", "2", "8.0"],
+    ["Sanchit", "CSE", "2", "9.1"],
+    ["Aditya", "IT", "2", "9.3"],
+    ["Sagar", "IT", "1", "9.5"]
+]
+
+with open("student.csv", "w", newline="") as f: # open CSV file in write mode
+    writer = csv.writer(f)       # create CSV writer object
+    writer.writerow(fields)      # write header row
+    writer.writerows(rows)       # write all data rows</pre>
+<div class="why"><code>writerow()</code> writes one row. <code>writerows()</code> writes many rows. <code>newline=""</code> avoids blank lines in CSV on Windows.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f4">Asked 4 Times</span><span class="marks">7-10 marks</span><span class="qtitle">Matplotlib line, bar and pie charts</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Draw a bar chart and pie chart for percentage of marks and attendance.</li><li>Create a matplotlib plot with two lines representing the functions y=sin(x) and y=cos(x). Customize with ticks, labels and legend.</li><li>Write a Python program to plot the bar graph to depict the popularity of various programming languages.</li></ul>
+</div>
+<div class="box"><b>Theory:</b> Matplotlib is a plotting library used for data visualization. A line chart shows change or comparison between continuous values, a bar chart compares categories, and a pie chart shows parts of a whole. Titles, axis labels and legends make the chart understandable and are important for marks.</div>
+<div class="sub">Sin and cos line plot</div>
+<pre>import numpy as np               # import NumPy for x values
+import matplotlib.pyplot as plt  # import plotting library
+
+x = np.linspace(0, 2 * np.pi, 100) # create 100 values from 0 to 2*pi
+plt.plot(x, np.sin(x), label="sin(x)") # plot sine curve
+plt.plot(x, np.cos(x), "--", label="cos(x)") # plot cosine curve with dashed line
+plt.xlabel("x")                  # label x-axis
+plt.ylabel("y")                  # label y-axis
+plt.title("Sine and Cosine")     # add chart title
+plt.legend()                     # show labels for both lines
+plt.show()                       # display graph</pre>
+<div class="sub">Bar and pie chart</div>
+<pre>import matplotlib.pyplot as plt  # import plotting library
+
+sem = [1, 2, 3, 4]               # semester values
+marks = [80, 75, 85, 90]         # marks for each semester
+attendance = [90, 85, 88, 92]    # attendance values
+
+plt.bar(sem, marks)              # draw bar chart
+plt.xlabel("Semester")           # label x-axis
+plt.ylabel("Marks")              # label y-axis
+plt.title("Student Performance") # add title
+plt.show()                       # display bar chart
+
+plt.pie(attendance, labels=sem, autopct="%1.1f%%") # draw pie chart with percentages
+plt.title("Attendance")           # add title
+plt.show()                        # display pie chart</pre>
+<div class="why">Use <code>plot()</code> for line graph, <code>bar()</code> for bar chart and <code>pie()</code> for pie chart. Labels, title and legend are important for marks.</div>
+</div></div>
+
+<div class="qcard"><div class="qhead"><span class="freq f2">Asked 2 Times</span><span class="marks">6-7 marks</span><span class="qtitle">Define NumPy, random and pandas</span></div><div class="body">
+<div class="asked"><b>Question variants asked:</b>
+<ul><li>Define Numpy. Explain the libraries random and pandas in python with programming examples.</li></ul>
+</div>
+<div class="box"><b>NumPy:</b> Library for numerical computing using arrays.</div>
+<div class="why"><b>Explanation:</b> NumPy provides the <code>ndarray</code> object and mathematical operations for arrays, matrices and numerical data. It is faster and more convenient than normal Python lists for large numerical calculations.</div>
+<pre>import numpy as np               # import NumPy
+print(np.array([1, 2, 3]))       # create and print array</pre>
+<div class="box"><b>random:</b> Used to generate random numbers.</div>
+<div class="why"><b>Explanation:</b> The <code>random</code> module is used in simulations, games, testing and any program that needs unpredictable values. Common functions include <code>randint()</code>, <code>random()</code> and <code>choice()</code>.</div>
+<pre>import random                    # import random module
+print(random.randint(1, 10))     # print random integer from 1 to 10</pre>
+<div class="box"><b>pandas:</b> Library for handling tabular data using Series and DataFrame.</div>
+<div class="why"><b>Explanation:</b> Pandas is mainly used for reading CSV files, cleaning data, selecting columns, filtering rows and summarizing data. Its two main data structures are <code>Series</code> and <code>DataFrame</code>.</div>
+<pre>import pandas as pd              # import pandas
+df = pd.DataFrame({"Name": ["A"], "Mark": [90]}) # create DataFrame
+print(df)                        # display table</pre>
+</div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEFT Part B - Frequently Asked Questions Guide</title>
+    <style>
+        :root {
+            --primary: #006d77;
+            --secondary: #83c5be;
+            --accent: #ffddd2;
+            --dark: #264653;
+            --light: #edf6f9;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', -apple-system, sans-serif; font-size: 14px; line-height: 1.6; color: var(--dark); background: #f0f4f5; }
+
+        .cover {
+            min-height: 80vh;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .cover h1 { font-size: 42px; margin-bottom: 15px; font-weight: 800; letter-spacing: -1px; }
+        .cover h2 { font-size: 20px; font-weight: 300; opacity: 0.9; margin-bottom: 30px; }
+        .cover .pills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .pill { padding: 8px 18px; border-radius: 30px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); font-weight: 600; font-size: 12px; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+        .module-section { margin-bottom: 60px; }
+        .module-header { 
+            padding: 15px 0; 
+            border-bottom: 3px solid var(--primary); 
+            margin-bottom: 30px;
+            position: sticky;
+            top: 0;
+            background: #f0f4f5ee;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+        .module-header h2 { font-size: 24px; color: var(--primary); }
+
+        .qcard { 
+            background: var(--white); 
+            border-radius: 16px; 
+            margin-bottom: 30px; 
+            box-shadow: var(--shadow); 
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: transform 0.2s ease;
+        }
+        .qcard:hover { transform: translateY(-3px); }
+
+        .qhead { 
+            background: #fafcfc;
+            padding: 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .frequency { 
+            background: var(--primary); 
+            color: var(--white); 
+            padding: 4px 12px; 
+            border-radius: 20px; 
+            font-size: 11px; 
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .marks { 
+            background: var(--accent); 
+            color: var(--dark); 
+            padding: 4px 12px; 
+            border-radius: 20px; 
+            font-size: 11px; 
+            font-weight: 800;
+        }
+        .qtitle { font-weight: 700; font-size: 16px; flex: 1; color: var(--dark); }
+
+        .qbody { padding: 25px; }
+
+        .section-label { font-weight: 800; font-size: 12px; text-transform: uppercase; color: var(--primary); margin-bottom: 8px; display: block; letter-spacing: 1px; }
+        
+        .variants { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-style: italic; color: #555; }
+        .variants ul { list-style: none; }
+        .variants li { margin-bottom: 5px; position: relative; padding-left: 15px; }
+        .variants li::before { content: "•"; position: absolute; left: 0; color: var(--primary); }
+
+        .explanation { background: var(--light); border-left: 5px solid var(--primary); padding: 20px; border-radius: 0 12px 12px 0; margin-bottom: 20px; }
+        .eli5 { background: #fffbe6; border-left: 5px solid #faad14; padding: 20px; border-radius: 0 12px 12px 0; margin-bottom: 20px; }
+        .diagram-box { background: #e6f7ff; border: 1px dashed #1890ff; padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+
+        h4 { margin-top: 15px; margin-bottom: 5px; color: var(--dark); }
+        ul, ol { margin-left: 20px; margin-bottom: 10px; }
+        li { margin-bottom: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+        th { background: var(--primary); color: white; padding: 10px; text-align: left; }
+        td { border: 1px solid #ddd; padding: 10px; }
+
+        .footer { text-align: center; padding: 40px; color: #888; font-size: 12px; }
+
+        @media print {
+            body { background: white; }
+            .cover { min-height: auto; clip-path: none; color: black; background: white; border-bottom: 2px solid black; }
+            .qcard { box-shadow: none; border: 1px solid #eee; break-inside: avoid; }
+            .module-header { position: relative; background: white; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cover">
+    <h1>Industrial Economics & Foreign Trade</h1>
+    <h2>Part B Frequently Asked Questions (FAQ)</h2>
+    <div class="pills">
+        <span class="pill">Frequency-Ordered</span>
+        <span class="pill">Notes Integrated</span>
+        <span class="pill">ELI5 Explanations</span>
+        <span class="pill">Diagram Guides</span>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- MODULE I -->
+    <div class="module-section" id="module1">
+        <div class="module-header">
+            <h2>Module I: Basic Economic Concepts & Demand-Supply</h2>
+        </div>
+
+        <!-- PPC -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 7 Times</span>
+                <span class="marks">10-14 Marks</span>
+                <div class="qtitle">Production Possibility Curve (PPC)</div>
+            </div>
+            <div class="qbody">
+                <span class="section-label">Question Variants Asked:</span>
+                <div class="variants">
+                    <ul>
+                        <li>What is a production possibility curve? Explain Underutilization and Full employment of resources.</li>
+                        <li>Why is PPC concave to the origin?</li>
+                        <li>Explain PPC with its linkage to Opportunity Cost.</li>
+                    </ul>
+                </div>
+                
+                <span class="section-label">Precise Explanation:</span>
+                <div class="explanation">
+                    <p>PPC is a graph representing all possible combinations of two goods that an economy can produce with its available resources and technology, assuming full efficiency.</p>
+                    <ul>
+                        <li><b>Assumptions:</b> Resources are fixed, technology is constant, and resources are fully employed.</li>
+                        <li><b>Concavity:</b> PPC is concave due to <b>Increasing Marginal Opportunity Cost</b> (resources are not perfectly substitutable).</li>
+                        <li><b>Points on Curve:</b> Points on the line = Full employment; Inside = Underutilization; Outside = Unattainable.</li>
+                    </ul>
+                </div>
+
+                <span class="section-label">ELI5 (Simple Version):</span>
+                <div class="eli5">
+                    Imagine you have 1 hour and can either make 10 paper planes or 5 drawings. If you spend all time on planes, you get 0 drawings. If you draw, you must give up some planes. The PPC is a "budget line" for your time. You can't do more than what the line allows!
+                </div>
+
+                <span class="section-label">Diagram Description:</span>
+                <div class="diagram-box">
+                    Draw a curve bowing outward from the origin. <b>X-axis:</b> Good B, <b>Y-axis:</b> Good A. Mark point 'A' on the curve (Full employment), point 'P' inside (Inefficiency), and point 'G' outside (Unattainable).
+                </div>
+            </div>
+        </div>
+
+        <!-- DMU -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 6 Times</span>
+                <span class="marks">7-10 Marks</span>
+                <div class="qtitle">Law of Diminishing Marginal Utility (DMU)</div>
+            </div>
+            <div class="qbody">
+                <span class="section-label">Question Variants Asked:</span>
+                <div class="variants">
+                    <ul>
+                        <li>State the law of DMU and explain with a diagram.</li>
+                        <li>Derive the relationship between Total Utility (TU) and Marginal Utility (MU).</li>
+                    </ul>
+                </div>
+                
+                <span class="section-label">Precise Explanation:</span>
+                <div class="explanation">
+                    <p>The law states that as a person consumes more units of a commodity, the extra satisfaction (Marginal Utility) derived from each additional unit decreases.</p>
+                    <ul>
+                        <li><b>Relationship:</b> When MU is positive, TU increases. When MU is zero, TU is maximum (Saturation point). When MU becomes negative, TU starts falling.</li>
+                        <li><b>Assumptions:</b> Continuous consumption, homogeneous units, rational consumer.</li>
+                    </ul>
+                </div>
+
+                <span class="section-label">ELI5 (Simple Version):</span>
+                <div class="eli5">
+                    The first slice of pizza tastes amazing. The second is good. By the fifth slice, you're full and don't really want it. The "happiness" you get from each new slice goes down as you eat more.
+                </div>
+
+                <span class="section-label">Diagram Description:</span>
+                <div class="diagram-box">
+                    Draw two graphs vertically aligned. <b>Top:</b> TU curve (rising, then peaking, then falling). <b>Bottom:</b> MU curve (sloping downwards, crossing the X-axis). The point where MU = 0 must align with the peak of TU.
+                </div>
+            </div>
+        </div>
+
+        <!-- Demand & Supply -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 6 Times</span>
+                <span class="marks">7-10 Marks</span>
+                <div class="qtitle">Determinants of Demand & Equilibrium Price</div>
+            </div>
+            <div class="qbody">
+                <span class="section-label">Question Variants Asked:</span>
+                <div class="variants">
+                    <ul>
+                        <li>Explain how equilibrium price is determined in a market.</li>
+                        <li>List and explain any four determinants of Demand.</li>
+                    </ul>
+                </div>
+                <span class="section-label">Precise Explanation:</span>
+                <div class="explanation">
+                    <p>Equilibrium price is the price where <b>Quantity Demanded = Quantity Supplied</b>. At this point, the market clears without surplus or shortage.</p>
+                    <ul>
+                        <li><b>Determinants:</b> Price of product, Income of consumer, Tastes/Preferences, Price of related goods (Substitutes/Complements).</li>
+                        <li><b>Shifts:</b> An increase in demand shifts the curve right, raising equilibrium price and quantity.</li>
+                    </ul>
+                </div>
+                <span class="section-label">ELI5 (Simple Version):</span>
+                <div class="eli5">
+                    If 10 kids want a toy but there are only 10 toys, the price is fair. If 100 kids want it, the price goes up (Equilibrium moves).
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE II -->
+    <div class="module-section" id="module2">
+        <div class="module-header">
+            <h2>Module II: Production, Cost & Analysis</h2>
+            <p>Focus on Law of Variable Proportions, BEP, and Cost Dynamics</p>
+        </div>
+
+        <!-- Law of Variable Proportions -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 7 Times</span>
+                <span class="marks">14 Marks</span>
+                <div class="qtitle">Law of Variable Proportions (Law of Returns to a Factor)</div>
+            </div>
+            <div class="qbody">
+                <span class="section-label">Question Variants Asked:</span>
+                <div class="variants">
+                    <ul>
+                        <li>State and explain the Law of Variable Proportions with the help of a neat diagram. (Dec 2021)</li>
+                        <li>Diagrammatically explain the law of variable proportions. (Dec 2023)</li>
+                        <li>State and explain the law of variable proportion. (Jan 2024)</li>
+                        <li>Explain the law of variable Proportions. (June 2022)</li>
+                        <li>State the law of variable proportion. Examine its three stages of production with the help of a diagram. (May 2024)</li>
+                        <li>Explain the law of variable proportions with a neat figure. (Repeated PDF)</li>
+                        <li>Discuss the relationship between TP, MP and AP under the Law of Variable Proportions. (Synthesis)</li>
+                    </ul>
+                </div>
+                
+                <span class="section-label">Precise Explanation:</span>
+                <div class="explanation">
+                    <p><b>Theory:</b> This law operates in the <b>short run</b> when at least one factor (like Land) is fixed and another (like Labor) is variable. It states that as we increase the variable factor, the Total Product (TP) initially increases at an increasing rate, then at a diminishing rate, and finally begins to fall.</p>
+                    <p><b>The Three Stages:</b></p>
+                    <ol>
+                        <li><b>Stage I: Stage of Increasing Returns</b> - TP increases at an increasing rate; MP and AP both rise (MP > AP). Reason: Better utilization of fixed factors.</li>
+                        <li><b>Stage II: Stage of Diminishing Returns</b> - TP increases at a diminishing rate until maximum; MP and AP both fall (MP is below AP but positive). Rational production happens here.</li>
+                        <li><b>Stage III: Stage of Negative Returns</b> - TP starts declining; MP becomes negative. Reason: Crowding and management issues.</li>
+                    </ol>
+                </div>
+
+                <span class="section-label">ELI5 (Simple Version):</span>
+                <div class="eli5">
+                    Imagine you have one stove (Fixed Factor). 1. One chef is good. Two chefs are great because they help each other (Stage I). 2. Three chefs are okay, but they start bumping into each other a bit (Stage II). 3. Ten chefs are a disaster! They can't even move, and they end up burning the food (Stage III). You want to stop at 3 chefs!
+                </div>
+
+                <span class="section-label">Diagram Description:</span>
+                <div class="diagram-box">
+                    Draw an S-shaped TP curve. Below it, draw MP and AP curves. 
+                    - Stage I ends where AP is at its peak (and MP intersects AP).
+                    - Stage II ends where TP is at its peak (and MP = 0).
+                    - Stage III is where MP goes below the X-axis.
+                </div>
+            </div>
+        </div>
+
+        <!-- Break-Even Analysis -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 6 Times</span>
+                <span class="marks">10-14 Marks</span>
+                <div class="qtitle">Break-Even Analysis (BEP) and Margin of Safety</div>
+            </div>
+            <div class="qbody">
+                <span class="section-label">Question Variants Asked:</span>
+                <div class="variants">
+                    <ul>
+                        <li>What is Break-Even Analysis? Explain its significance with a diagram. (Dec 2023)</li>
+                        <li>Explain break-even analysis with the help of a diagram. What are its uses? (Jan 2024)</li>
+                        <li>Draw a break-even chart and explain break-even point. (May 2024)</li>
+                        <li>What is margin of safety? What happens when margin of safety is low? (Dec 2021)</li>
+                        <li>Define P/V Ratio, Margin of Safety, and Contribution. (Multiple)</li>
+                        <li>(Numerical) Given Fixed Cost = ₹50,000, Selling Price = ₹100, and Variable Cost = ₹50, find BEP. (Synthesis)</li>
+                    </ul>
+                </div>
+                
+                <span class="section-label">Precise Explanation:</span>
+                <div class="explanation">
+                    <p><b>Concept:</b> Break-Even Point (BEP) is the "No-Profit, No-Loss" point where Total Revenue (TR) exactly equals Total Cost (TC).</p>
+                    <ul>
+                        <li><b>Contribution:</b> <code>Sales - Variable Cost</code>. It contributes towards covering fixed costs.</li>
+                        <li><b>BEP (Units):</b> <code>Fixed Cost / (Selling Price - Variable Cost per unit)</code></li>
+                        <li><b>P/V Ratio:</b> <code>(Contribution / Sales) * 100</code>. Higher means better profitability.</li>
+                        <li><b>Margin of Safety:</b> <code>Actual Sales - BEP Sales</code>. Represents the "cushion" a firm has.</li>
+                    </ul>
+                </div>
+
+                <span class="section-label">ELI5 (Simple Version):</span>
+                <div class="eli5">
+                    If your stand costs $50 to rent (Fixed Cost) and each cup costs $1 to make but you sell it for $2, you make $1 "contribution" per cup. You must sell 50 cups just to pay the rent. If you sell 100 cups, you are safe! Those extra 50 cups are your "Margin of Safety."
+                </div>
+
+                <span class="section-label">Diagram Description:</span>
+                <div class="diagram-box">
+                    Draw X-axis (Output) and Y-axis (Revenue/Cost). 1. Draw a flat line for Fixed Cost (FC). 2. Draw Total Cost (TC) starting from the FC line point. 3. Draw Total Revenue (TR) starting from (0,0). The point where TR and TC cross is the BEP.
+                </div>
+            </div>
+        </div>
+
+        <!-- Cost Curves -->
+        <div class="qcard">
+            <div class="qhead">
+                <span class="frequency">Asked 5 Times</span>
+                <span class="marks">10 Marks</span>
+                <div class="qtitle">Why is the Short-Run Average Cost (AC) Curve U-Shaped?</div>
+            </div>
+            <div class="qbody">
+                <span class="section-label">Question Variants Asked:</span>
+                <div class="variants">
+                    <ul>
+                        <li>Discuss cost-output relationship in short-run and long-run. (June 2022)</li>
+                        <li>Explain why AC curve is U-shaped in the short run. (Synthesis)</li>
+                        <li>Differentiate between Short-run and Long-run cost curves. (Dec 2023)</li>
+                    </ul>
+                </div>
+                <span class="section-label">Precise Explanation:</span>
+                <div class="explanation">
+                    <ol>
+                        <li><b>Initial Fall:</b> AC falls because Fixed Costs are spread over more units (AFC falls) and economies of scale.</li>
+                        <li><b>Minimum Point:</b> At optimum output, factor combination is most efficient.</li>
+                        <li><b>Later Rise:</b> AC rises because of <b>Diseconomies of Scale</b> and diminishing returns. AVC rises sharply, pulling AC up.</li>
+                    </ol>
+                    <p><b>Note:</b> Marginal Cost (MC) always intersects AC at its lowest point.</p>
+                </div>
+
+                <span class="section-label">ELI5 (Simple Version):</span>
+                <div class="eli5">
+                    When you first start a factory, it's expensive because you pay rent for a huge building but produce little. As you make more, the "rent per item" gets cheaper (AC goes down). But if you make TOO much, the factory gets crowded and machines break. Then it gets expensive again (AC goes up)!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE III -->
+    <div class="module-section" id="module3">
+            <div class="module-header">
+                <h2>Module III: Market Structures & Pricing</h2>
+                <p>Monopoly, Monopolistic, Oligopoly and Pricing Strategies</p>
+            </div>
+
+            <!-- Market Comparison Table -->
+            <div class="qcard">
+                <div class="qhead">
+                    <span class="frequency">Asked 8 Times</span>
+                    <span class="marks">14 Marks</span>
+                    <div class="qtitle">Comparison of Market Structures</div>
+                </div>
+                <div class="qbody">
+                    <span class="section-label">Question Variants Asked:</span>
+                    <div class="variants">
+                        <ul>
+                            <li>Compare perfect competition, monopoly and monopolistic competition. (June 2022)</li>
+                            <li>What are the characteristics of perfect competition? How is it different from monopoly? (Dec 2023)</li>
+                            <li>Explain the features of Oligopoly. How is it different from other markets? (May 2024)</li>
+                        </ul>
+                    </div>
+                    <span class="section-label">Precise Explanation:</span>
+                    <div class="explanation">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Perfect Comp.</th>
+                                    <th>Monopoly</th>
+                                    <th>Monopolistic</th>
+                                    <th>Oligopoly</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><b>No. of Sellers</b></td><td>Large</td><td>Single</td><td>Large</td><td>Few Large</td></tr>
+                                <tr><td><b>Product</b></td><td>Homogeneous</td><td>Unique</td><td>Differentiated</td><td>Either</td></tr>
+                                <tr><td><b>Barriers</b></td><td>Zero</td><td>Extremely High</td><td>Low</td><td>High</td></tr>
+                                <tr><td><b>Demand Curve</b></td><td>Horizontal</td><td>Inelastic</td><td>Elastic</td><td>Kinked</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <span class="section-label">ELI5 (Simple Version):</span>
+                    <div class="eli5">
+                        - <b>Perfect:</b> 50 stalls selling identical white t-shirts.
+                        - <b>Monopoly:</b> Only one cinema hall in the whole city.
+                        - <b>Monopolistic:</b> 20 different pizza shops (different brands, same product).
+                        - <b>Oligopoly:</b> Only 3-4 major phone networks (Verizon, AT&T).
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monopolistic Equilibrium -->
+            <div class="qcard">
+                <div class="qhead">
+                    <span class="frequency">Asked 6 Times</span>
+                    <span class="marks">14 Marks</span>
+                    <div class="qtitle">Equilibrium of a Firm under Monopolistic Competition</div>
+                </div>
+                <div class="qbody">
+                    <span class="section-label">Question Variants Asked:</span>
+                    <div class="variants">
+                        <ul>
+                            <li>With the help of a diagram, explain equilibrium under monopolistic competition. (Dec 2021)</li>
+                            <li>Examine situations of loss, normal profit and super normal profit. (May 2024)</li>
+                        </ul>
+                    </div>
+                    <span class="section-label">Precise Explanation:</span>
+                    <div class="explanation">
+                        <p><b>Short-Run:</b> Firms can earn Supernormal Profit, Normal Profit, or Loss where <b>MR = MC</b>.</p>
+                        <p><b>Long-Run:</b> Due to free entry/exit, firms earn only <b>Normal Profit</b> (AR is tangent to AC). Supernormal profits are wiped out as new firms enter.</p>
+                    </div>
+
+                    <span class="section-label">ELI5 (Simple Version):</span>
+                    <div class="eli5">
+                        If a burger shop makes huge profits, 5 more open nearby. Eventually, everyone gets just enough customers to survive, but nobody is getting "super rich" anymore.
+                    </div>
+
+                    <span class="section-label">Diagram Description:</span>
+                    <div class="diagram-box">
+                        Draw downward sloping AR and MR. For <b>Long-Run:</b> Ensure the AC curve just "touches" the AR curve at the point above where MR = MC.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Strategies -->
+            <div class="qcard">
+                <div class="qhead">
+                    <span class="frequency">Asked 7 Times</span>
+                    <span class="marks">7-10 Marks</span>
+                    <div class="qtitle">Product Pricing Strategies</div>
+                </div>
+                <div class="qbody">
+                    <span class="section-label">Question Variants Asked:</span>
+                    <div class="variants">
+                        <ul>
+                            <li>Define Price Skimming and Penetration pricing with examples. (May 2024)</li>
+                            <li>Describe cost-plus pricing and target return pricing. (Jan 2024)</li>
+                        </ul>
+                    </div>
+                    <span class="section-label">Precise Explanation:</span>
+                    <div class="explanation">
+                        <ul>
+                            <li><b>Skimming:</b> High initial price to "skim" the cream (e.g., iPhone).</li>
+                            <li><b>Penetration:</b> Low initial price to gain market share (e.g., Jio).</li>
+                            <li><b>Cost-Plus:</b> <code>Price = Cost + Margin</code>. Used in construction.</li>
+                            <li><b>Predatory:</b> Extremely low prices to kill competition.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE IV -->
+        <div class="module-section" id="module4">
+            <div class="module-header">
+                <h2>Module IV: National Income & Money Markets</h2>
+                <p>Macroeconomic indicators and Financial systems</p>
+            </div>
+
+            <div class="qcard">
+                <div class="qhead">
+                    <span class="frequency">Asked 7 Times</span>
+                    <span class="marks">14 Marks</span>
+                    <div class="qtitle">Methods of Measuring National Income & Concepts</div>
+                </div>
+                <div class="qbody">
+                    <span class="section-label">Question Variants Asked:</span>
+                    <div class="variants">
+                        <ul>
+                            <li>Explain the different methods of estimating National Income. (June 2022)</li>
+                            <li>Calculate the national income using expenditure and income methods. (May 2024)</li>
+                        </ul>
+                    </div>
+                    <span class="section-label">Precise Explanation:</span>
+                    <div class="explanation">
+                        <ol>
+                            <li><b>Product Method:</b> Sum of (Value of Output - Intermediate Cost).</li>
+                            <li><b>Income Method:</b> Sum of (Wages + Rent + Interest + Profit).</li>
+                            <li><b>Expenditure Method:</b> <code>C + I + G + (X - M)</code>.</li>
+                        </ol>
+                        <p><b>Identities:</b> GNP = GDP + NFIA; Net = Gross - Depreciation; NI = NNP FC.</p>
+                    </div>
+
+                    <span class="section-label">ELI5 (Simple Version):</span>
+                    <div class="eli5">
+                        Think of a giant bakery. You can count the ingredients (Value), the baker's pay (Income), or the customer's spend (Expenditure). All give the same result!
+                    </div>
+                </div>
+            </div>
+
+            <div class="qcard">
+                <div class="qhead">
+                    <span class="frequency">Asked 7 Times</span>
+                    <span class="marks">14 Marks</span>
+                    <div class="qtitle">Inflation: Causes and Detailed Control Measures</div>
+                </div>
+                <div class="qbody">
+                    <span class="section-label">Question Variants Asked:</span>
+                    <div class="variants">
+                        <ul>
+                            <li>What is Inflation? Explain different types and control measures. (Dec 2023)</li>
+                            <li>Explain monetary and fiscal policy to control inflation. (Jan 2024)</li>
+                        </ul>
+                    </div>
+                    <span class="section-label">Precise Explanation:</span>
+                    <div class="explanation">
+                        <p><b>Types:</b> Demand-Pull (Too much money) and Cost-Push (High input costs).</p>
+                        <p><b>Monetary (RBI):</b> Raise Repo Rate, CRR, and SLR to suck cash out.</p>
+                        <p><b>Fiscal (Govt):</b> Increase Taxes and decrease Public Expenditure.</p>
+                    </div>
+
+                    <span class="section-label">ELI5 (Simple Version):</span>
+                    <div class="eli5">
+                        If an engine overheats, the RBI steps on the brakes (Interest) and the Govt lets go of the gas (Spending) to cool things down.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE V -->
+        <div class="module-section" id="module5">
+            <div class="module-header">
+                <h2>Module V: International Trade & Foreign Trade Policy</h2>
+                <p>Theory of Trade, BOP, and Protectionism</p>
+            </div>
+
+            <div class="qcard">
+                <div class="qhead">
+                    <span class="frequency">Asked 7 Times</span>
+                    <span class="marks">14 Marks</span>
+                    <div class="qtitle">Absolute vs. Comparative Advantage Theory</div>
+                </div>
+                <div class="qbody">
+                    <span class="section-label">Question Variants Asked:</span>
+                    <div class="variants">
+                        <ul>
+                            <li>Compare Smith’s Absolute Advantage and Ricardo’s Comparative Advantage. (June 2023)</li>
+                            <li>Explain with an example why countries trade. (May 2024)</li>
+                        </ul>
+                    </div>
+                    <span class="section-label">Precise Explanation:</span>
+                    <div class="explanation">
+                        <p><b>Absolute (Smith):</b> Specialize in what you produce at a lower cost.</p>
+                        <p><b>Comparative (Ricardo):</b> Specialize in what you have the <b>lowest opportunity cost</b> in. Even if one country is better at everything, trade is beneficial.</p>
+                    </div>
+
+                    <span class="section-label">ELI5 (Simple Version):</span>
+                    <div class="eli5">
+                        A star programmer might be the best cleaner too, but he should code for $500/hr and hire a cleaner for $50/hr. That's his Comparative Advantage!
+                    </div>
+                </div>
+            </div>
+
+            <div class="qcard">
+                <div class="qhead">
+                    <span class="frequency">Asked 7 Times</span>
+                    <span class="marks">14 Marks</span>
+                    <div class="qtitle">Balance of Payments (BOP): Structure & Correction</div>
+                </div>
+                <div class="qbody">
+                    <span class="section-label">Question Variants Asked:</span>
+                    <div class="variants">
+                        <ul>
+                            <li>What is BOP? List its components and correction measures. (Dec 2023)</li>
+                            <li>Differentiate between current account and capital account. (June 2023)</li>
+                        </ul>
+                    </div>
+                    <span class="section-label">Precise Explanation:</span>
+                    <div class="explanation">
+                        <p><b>Current Account:</b> Visible (Goods) and Invisible (Services, Remittances).</p>
+                        <p><b>Capital Account:</b> Investments (FDI/FPI) and Borrowings.</p>
+                        <p><b>Correction:</b> Devaluation, Import Tariffs/Quotas, and Export Subsidies.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qcard">
+                <div class="qhead">
+                    <span class="frequency">Asked 5 Times</span>
+                    <span class="marks">10-14 Marks</span>
+                    <div class="qtitle">Devaluation vs. Depreciation & Marshall-Lerner</div>
+                </div>
+                <div class="qbody">
+                    <span class="section-label">Question Variants Asked:</span>
+                    <div class="variants">
+                        <ul>
+                            <li>Define devaluation. What are the effects of devaluation on the balance of payments of a country? (June 2023)</li>
+                            <li>Explain the Marshall-Lerner condition for the success of devaluation. (Jan 2024)</li>
+                            <li>Distinguish between devaluation and depreciation of a currency. (Dec 2021)</li>
+                            <li>Analyze the impact of devaluation on exports and imports. (May 2024)</li>
+                        </ul>
+                    </div>
+                    <span class="section-label">Precise Explanation:</span>
+                    <div class="explanation">
+                        <p><b>Devaluation</b> is the deliberate downward adjustment of the value of a country's money relative to another currency by the government.</p>
+                        <ul>
+                            <li><b>Devaluation vs. Depreciation:</b> Devaluation is an official policy action; Depreciation is market-driven (demand/supply).</li>
+                            <li><b>Effects on BOP:</b> 
+                                - <b>Exports:</b> Become cheaper for foreigners, increasing demand.
+                                - <b>Imports:</b> Become costlier for locals, decreasing demand.
+                            </li>
+                            <li><b>Marshall-Lerner Condition:</b> Devaluation works only if <code>|Elasticity of Exports + Elasticity of Imports| > 1</code>.</li>
+                            <li><b>J-Curve Effect:</b> Trade balance initially dips (worsens) before showing long-term improvement.</li>
+                        </ul>
+                    </div>
+
+                    <span class="section-label">ELI5 (Simple Version):</span>
+                    <div class="eli5">
+                        Imagine a store announces a "20% Off Sale" (Devaluation). 1. More people from the next town will come and buy (Export increase). 2. You will find it too expensive to buy stuff from their town (Import decrease). It only works if people actually want your stuff!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Professional Revision Guide - Generated for Aman (IEFT 2026)<br>
+            <i>"Economics is the study of how people use limited resources to satisfy unlimited wants."</i><br>
+            Source: HUT300 Past Papers (2021-2024) & Official Notes
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compiler Design – Part A 3-Mark Master Guide</title>
+<style>
+:root{--c1:#1a237e;--c2:#1565c0;--c3:#6a1b9a;--c4:#2e7d32;--c5:#bf360c;--bg:#f0f4f8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:14.5px;line-height:1.75;color:#1a1a2e;background:var(--bg)}
+
+/* COVER */
+.cover{min-height:60vh;background:linear-gradient(135deg,#4a00e0,#8e2de2,#f64f59);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 20px}
+.cover h1{font-size:46px;font-weight:900;letter-spacing:-1px;margin-bottom:8px;text-shadow:2px 2px 8px rgba(0,0,0,.4)}
+.cover h2{font-size:18px;font-weight:300;opacity:.88;margin-bottom:24px}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:7px 16px;font-size:12px;font-weight:600}
+.cover-note{max-width:580px;font-size:14px;opacity:.82;line-height:1.8;background:rgba(255,255,255,.1);border-radius:12px;padding:16px 24px}
+
+/* TOC */
+.toc{max-width:860px;margin:36px auto;background:#fff;border-radius:14px;padding:26px 32px;box-shadow:0 8px 28px rgba(0,0,0,.08)}
+.toc h3{font-size:18px;color:#1a237e;margin-bottom:14px;border-bottom:2px solid #e8eaf6;padding-bottom:7px}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+.toc a{color:#1565c0;text-decoration:none;font-size:13px;padding:2px 0;display:block}
+.toc a:hover{text-decoration:underline}
+.toc-mod{font-weight:700;color:#333;font-size:12px;margin-top:10px;text-transform:uppercase;letter-spacing:.5px}
+
+/* MODULE */
+.mod-wrap{max-width:860px;margin:0 auto;padding:24px 16px}
+.mod-header{padding:16px 24px;border-radius:12px;color:#fff;margin-bottom:22px}
+.m1 .mod-header{background:linear-gradient(135deg,#1a237e,#3949ab)}
+.m2 .mod-header{background:linear-gradient(135deg,#1565c0,#42a5f5)}
+.m3 .mod-header{background:linear-gradient(135deg,#6a1b9a,#ab47bc)}
+.m4 .mod-header{background:linear-gradient(135deg,#2e7d32,#66bb6a)}
+.m5 .mod-header{background:linear-gradient(135deg,#bf360c,#ff7043)}
+.mod-header h2{font-size:21px;font-weight:800;margin-bottom:3px}
+.mod-header p{opacity:.85;font-size:13px}
+
+/* QCARD */
+.qcard{background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.07);margin-bottom:24px;overflow:hidden;border:1px solid #e8eaf6}
+.qcard-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:13px 20px;border-bottom:1px solid #f0f0f0;background:#fafbff}
+.freq-badge{font-size:10px;font-weight:800;border-radius:16px;padding:4px 12px;color:#fff;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.fb-red{background:#e53935}.fb-orange{background:#f57c00}.fb-blue{background:#1976d2}
+.marks-badge{background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:700;border-radius:6px;padding:4px 10px;white-space:nowrap}
+.qtitle{font-weight:800;font-size:15px;flex:1;color:#1a237e}
+.years-row{width:100%;display:flex;flex-wrap:wrap;gap:5px;padding:0 20px 10px}
+.year-chip{font-size:10px;background:#e8eaf6;color:#3949ab;border-radius:5px;padding:2px 8px;font-weight:600}
+
+/* CARD BODY */
+.cbody{padding:18px 20px}
+
+/* ANALOGY */
+.analogy{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-left:4px solid #43a047;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:14px}
+.analogy .label{font-size:10px;font-weight:800;color:#2e7d32;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
+.analogy p{color:#1b5e20;font-size:13.5px}
+
+/* EXAM TIP */
+.examtip{background:#fce4ec;border-left:4px solid #e91e63;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:14px}
+.examtip .label{font-size:10px;font-weight:800;color:#c2185b;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
+.examtip p{color:#880e4f;font-size:13px}
+
+/* ANSWER */
+.ans{background:#f8f9fe;border-radius:8px;padding:16px 18px;border:1px solid #e8eaf6}
+.ans .alabel{font-size:11px;font-weight:800;color:#1565c0;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;display:block;border-bottom:1px solid #e0e4ff;padding-bottom:6px}
+.ans h4{color:#1a237e;margin:12px 0 5px;font-size:14px}
+.ans p{margin-bottom:8px;color:#2c2c2c;font-size:14px}
+.ans ul,.ans ol{margin:6px 0 10px 20px;color:#2c2c2c;font-size:14px}
+.ans li{margin-bottom:5px}
+.ans strong{color:#0d47a1}
+
+/* CODE */
+pre{background:#1e1e2e;color:#cdd6f4;padding:12px 14px;border-radius:8px;overflow-x:auto;font-family:'Consolas','Courier New',monospace;font-size:12.5px;line-height:1.55;margin:10px 0}
+code{background:#e8eaf6;color:#c62828;padding:2px 5px;border-radius:3px;font-size:90%;font-family:monospace}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+th{background:#1a237e;color:#fff;padding:8px 10px;text-align:left;font-size:12px}
+td{border:1px solid #dde;padding:7px 10px;vertical-align:top}
+tr:nth-child(even){background:#f5f6ff}
+.table-wrap{overflow-x:auto;margin:10px 0}
+
+@media(max-width:600px){
+  .cover h1{font-size:30px}
+  .toc-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>Compiler Design</h1>
+  <h2>CST302 — Part A Complete 3-Mark Question Bank</h2>
+  <div class="badge-row">
+    <span class="badge">⚡ Exam Tomorrow</span>
+    <span class="badge">🎯 5 Papers Analysed (2019–2024)</span>
+    <span class="badge">📝 3-Mark Ready Answers</span>
+    <span class="badge">💡 Analogy + Exam Tips</span>
+  </div>
+  <div class="cover-note">
+    Every 3-mark question, ranked by how often it appeared. Answers are short, punchy, and written the way you'd explain it to a friend — not copy-pasted from a textbook. The Exam Write Tip tells you exactly what sentences the examiner wants to see.
+    <strong style="display:block;margin-top:8px;color:#f8bbd0">🔴 RED = asked most often — those FIRST!</strong>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h3>📋 Quick Navigation</h3>
+  <div class="toc-grid">
+    <div>
+      <div class="toc-mod">Module 1 — Lexical Analysis</div>
+      <a href="#m1q1">🔴 Token, Lexeme & Pattern (4/5)</a>
+      <a href="#m1q2">🟠 Input Buffering / Sentinels (3/5)</a>
+      <a href="#m1q3">🟠 Bootstrapping (3/5)</a>
+      <a href="#m1q4">🔵 Transition Diagrams (2/5)</a>
+      <a href="#m1q5">🔵 Regular Expressions (2/5)</a>
+      <div class="toc-mod">Module 2 — Top-Down Parsing</div>
+      <a href="#m2q1">🔴 Remove Left Recursion (4/5)</a>
+      <a href="#m2q2">🟠 Left Factoring (3/5)</a>
+      <a href="#m2q3">🔵 FIRST & FOLLOW Computation (2/5)</a>
+      <a href="#m2q4">🔵 Backtracking in Parsing (2/5)</a>
+    </div>
+    <div>
+      <div class="toc-mod">Module 3 — Bottom-Up Parsing</div>
+      <a href="#m3q1">🟠 Shift-Reduce Parser Actions (3/5)</a>
+      <a href="#m3q2">🟠 Parsing Conflicts in SLR (3/5)</a>
+      <a href="#m3q3">🔵 Operator Grammar & Precedence Table (2/5)</a>
+      <a href="#m3q4">🔵 CLR vs LALR (2/5)</a>
+      <div class="toc-mod">Module 4 — SDT & Intermediate Code</div>
+      <a href="#m4q1">🔴 L-attributed vs S-attributed (4/5)</a>
+      <a href="#m4q2">🟠 Activation Record Structure (3/5)</a>
+      <a href="#m4q3">🔵 SDD Definition & Example (2/5)</a>
+      <a href="#m4q4">🔵 Synthesized vs Inherited Attributes (2/5)</a>
+      <a href="#m4q5">🔵 TAC to Quadruple (2/5)</a>
+      <div class="toc-mod">Module 5 — Code Optimization</div>
+      <a href="#m5q1">🟠 Peephole Optimization (3/5)</a>
+      <a href="#m5q2">🟠 Common Subexpression Elimination (2/5)</a>
+      <a href="#m5q3">🔵 Code Motion (2/5)</a>
+      <a href="#m5q4">🔵 Induction Variable Elimination (2/5)</a>
+      <a href="#m5q5">🔵 Basic Block Algorithm (2/5)</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= MODULE 1 ============================= -->
+<div class="mod-wrap m1">
+  <div class="mod-header" id="mod1">
+    <h2>📘 Module 1 — Introduction & Lexical Analysis</h2>
+    <p>Tokens · Buffering · Bootstrapping · Transition Diagrams · Regular Expressions</p>
+  </div>
+
+  <!-- M1 Q1 -->
+  <div class="qcard" id="m1q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 4/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Define Token, Lexeme and Pattern (with example)</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Think of a library. A <strong>pattern</strong> is the rule "all books with blue covers." A <strong>lexeme</strong> is a specific blue book you're holding (e.g., "Harry Potter"). The <strong>token</strong> is the category label stuck on it: "FICTION." Same idea in code: the pattern is the regex rule, the lexeme is the actual text in the code, the token is the symbolic name given to it.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Define all 3 terms in separate lines. Then give ONE example showing all three for the same piece of code. The example statement they usually give is <code>while(a&gt;b){result = a + b;}</code> or similar. Map each word to its token, lexeme, and pattern. That's the full 3 marks.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <ul>
+          <li><strong>Token:</strong> The symbolic name (category) assigned to a group of characters. It's what the parser actually works with. Example: <code>id</code>, <code>if</code>, <code>+</code>, <code>relop</code>.</li>
+          <li><strong>Lexeme:</strong> The actual sequence of characters in the source code that matches a pattern. It's the raw string. Example: <code>result</code>, <code>while</code>, <code>&gt;</code>.</li>
+          <li><strong>Pattern:</strong> A rule (usually a regular expression) that describes what strings belong to a token. Example: for the token <code>id</code>, the pattern is <code>letter(letter|digit)*</code>.</li>
+        </ul>
+        <h4>Example for: <code>while(a&gt;b){result = a + b;}</code></h4>
+        <div class="table-wrap"><table>
+          <tr><th>Lexeme</th><th>Token</th><th>Pattern</th></tr>
+          <tr><td>while</td><td>while</td><td>w-h-i-l-e (keyword)</td></tr>
+          <tr><td>a</td><td>id</td><td>letter(letter|digit)*</td></tr>
+          <tr><td>&gt;</td><td>relop</td><td>&lt; | &lt;= | &gt; | &gt;= | == | !=</td></tr>
+          <tr><td>result</td><td>id</td><td>letter(letter|digit)*</td></tr>
+          <tr><td>=</td><td>assign</td><td>=</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M1 Q2 -->
+  <div class="qcard" id="m1q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 3/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Input Buffering & Importance of Sentinels</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jun 2023</span><span class="year-chip">Jun 2022</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Instead of reading one character at a time from disk (like going to the library for one book at a time), you load a whole page into memory (buffer). When nearing the end of the page, instead of constantly looking up "have I reached the last line?", you draw a bold marker line (sentinel) at the bottom — one glance tells you everything.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>For 3 marks: (1) What is input buffering and why it's needed — 1 sentence. (2) How two buffers work with lexemeBegin and forward pointers — 2 sentences. (3) What a sentinel is and its advantage — 1 sentence. That's it. Don't over-explain for 3 marks.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>Need:</strong> The lexical analyser needs to look ahead at characters to identify tokens. Reading character-by-character from disk is very slow, so characters are loaded in blocks into memory buffers.</p>
+        <p><strong>Two-Buffer Scheme:</strong> Two equal-sized buffers (each ~4096 bytes) are used alternately. Two pointers are maintained: <code>lexemeBegin</code> (start of current lexeme) and <code>forward</code> (scans ahead). When <code>forward</code> reaches the end of one buffer, the other is reloaded from disk.</p>
+        <p><strong>Sentinels:</strong> A special EOF character placed at the end of each buffer. Without sentinels, the code must check two conditions on every character advance: (a) end of buffer? (b) what is the character? With sentinels, a <em>single check</em> handles both, making scanning nearly twice as fast.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- M1 Q3 -->
+  <div class="qcard" id="m1q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 3/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Bootstrapping in Compiler Design</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Bootstrapping is like writing a dictionary. How do you define English words using English words? You start with a small set of primitive words (known language) and build from there. Similarly, you write the first compiler for language X in an existing language, then use it to compile the "real" compiler written in X itself.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Define bootstrapping (1 sentence). Then draw the T-diagram and explain the 3-step process. For 3 marks: definition + T-diagram label + 3 steps (write in existing lang → compile subset of X → use that to compile full X compiler). If they say "with necessary diagrams" — draw the T-diagram!</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>Definition:</strong> Bootstrapping is the process of writing a compiler for language X using X itself. It is done in stages to avoid the chicken-and-egg problem.</p>
+        <p><strong>Steps:</strong></p>
+        <ol>
+          <li>Write a <strong>small compiler</strong> for a subset of X, implemented in an existing language (e.g., Assembly). This is the bootstrap compiler.</li>
+          <li>Write a <strong>full compiler</strong> for X in X itself.</li>
+          <li>Use the bootstrap compiler to compile the full compiler. The result is a complete, self-hosting compiler for X.</li>
+        </ol>
+        <p><strong>T-Diagram:</strong> A T-diagram represents a compiler visually. The left top = source language, right top = target language, bottom = implementation language.</p>
+        <pre>
+  ┌──────────┬──────────┐
+  │  X → M   │          │
+  │          │   ASM    │  ← (written in Assembly)
+  └──────────┴──────────┘
+        </pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- M1 Q4 -->
+  <div class="qcard" id="m1q4">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Transition Diagrams for Tokens</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>A transition diagram is like a flowchart for reading a specific word. Imagine recognising the word "cat": Start → see 'c' → see 'a' → see 't' → Done! If at any point you see something wrong, you're "stuck." Each state is a checkpoint, each arrow is "if I see this character, move to next checkpoint."</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Draw the diagrams — this is a diagram question! For relational operators: show states for &lt;, &lt;=, &lt;&gt;, &gt;, &gt;=, ==. For identifiers: state 0 → (letter) → state 1 → (letter/digit loop) → state 2 (accept). Always mark start state (→) and accept states (double circle). Label arrows with characters.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p>A <strong>transition diagram</strong> is a finite automaton used to recognise tokens. It has states (circles), transitions (arrows with characters), a start state, and one or more accept states (double circles).</p>
+        <h4>Transition Diagram for Relational Operators (&lt;, &lt;=, &lt;&gt;, =, &gt;, &gt;=)</h4>
+        <pre>
+        (start)
+          → [0] --'<'--> [1] --'='--> [2*] return relop(LE)
+                              --'>'--> [3*] return relop(NE)
+                              --other--> [4*] return relop(LT) (retract)
+                 --'='--> [5*] return relop(EQ)
+                 --'>'--> [6] --'='--> [7*] return relop(GE)
+                              --other--> [8*] return relop(GT) (retract)
+        (* = accept state)
+        </pre>
+        <h4>Transition Diagram for Identifiers</h4>
+        <pre>
+        → [0] --letter--> [1] --letter/digit--> [1] (loop)
+                               --other--> [2*] return id (retract)
+        </pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- M1 Q5 -->
+  <div class="qcard" id="m1q5">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Regular Expressions for Token Patterns</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jul 2021</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>A regular expression is like a search pattern you type into a search bar. "Find all words starting with 'cat' followed by any letters" — that's a regex. In compilers, we use them to describe what each type of token looks like: what does an identifier look like? A number? A keyword?</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Know the operators: | (or), * (zero or more), + (one or more), ? (zero or one), () grouping. Then write regex for the specific pattern asked. Common ones: identifier = letter(letter|digit)*, integer = digit digit*, real number = digit*.digit digit*.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p>A <strong>regular expression</strong> is a notation for specifying patterns of strings. Key operators:</p>
+        <ul>
+          <li><code>a|b</code> — matches a or b</li>
+          <li><code>a*</code> — zero or more a's</li>
+          <li><code>a+</code> — one or more a's (= aa*)</li>
+          <li><code>a?</code> — zero or one a</li>
+          <li><code>()</code> — grouping</li>
+        </ul>
+        <h4>Common Examples</h4>
+        <div class="table-wrap"><table>
+          <tr><th>Token</th><th>Regular Expression</th></tr>
+          <tr><td>Identifier</td><td>letter (letter | digit)*</td></tr>
+          <tr><td>Integer</td><td>digit digit*  or  digit+</td></tr>
+          <tr><td>Real number</td><td>digit+ . digit+</td></tr>
+          <tr><td>Strings of a's and b's (even a's, odd b's)</td><td>(aa)* b (bb)*</td></tr>
+          <tr><td>Strings of 0s,1s not containing "011"</td><td>(0|10|11)* (1|ε)</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= MODULE 2 ============================= -->
+<div class="mod-wrap m2">
+  <div class="mod-header" id="mod2">
+    <h2>📗 Module 2 — Syntax Analysis (Top-Down)</h2>
+    <p>Left Recursion · Left Factoring · FIRST/FOLLOW · Backtracking</p>
+  </div>
+
+  <!-- M2 Q1 -->
+  <div class="qcard" id="m2q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 4/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Remove Left Recursion (Algorithm + Example)</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span>
+      <span class="year-chip">Jun 2022</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Left recursion is like the definition "a sentence is a sentence followed by a word" — it goes in circles forever. A top-down parser following this would loop infinitely. We fix it by saying "a sentence is a word followed by more words (optionally)" — same language, no infinite loop.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Write the formula first: A → Aα | β becomes A → βA' and A' → αA' | ε. Then apply it to the given grammar step by step showing before and after. For 3 marks: formula (1 mark) + application to the given grammar (2 marks). Always show original grammar AND transformed grammar side by side.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>Left Recursion:</strong> A grammar has left recursion if a non-terminal A appears as the leftmost symbol of one of its own productions: A → Aα | β. Top-down parsers get stuck in infinite loops with such grammars.</p>
+        <p><strong>Algorithm to Remove Immediate Left Recursion:</strong></p>
+        <p>Replace A → Aα | β with:</p>
+        <pre>
+A  →  βA'
+A' →  αA' | ε</pre>
+        <p><strong>Example (from May 2024):</strong></p>
+        <pre>
+Original:
+  E → E+E | E*E | S
+  S → S||S | id
+
+After removing left recursion:
+  E  → SE'
+  E' → +EE' | *EE' | ε
+
+  S  → id S'
+  S' → ||SS' | ε</pre>
+        <p><strong>Another classic example:</strong></p>
+        <pre>
+Original:  E → E+T | T
+After:     E  → TE'
+           E' → +TE' | ε</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- M2 Q2 -->
+  <div class="qcard" id="m2q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 3/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Left Factoring (Algorithm + Example)</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span><span class="year-chip">Jun 2022</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Imagine a GPS that says "If you're going North Avenue OR North Street, turn north first — then decide Avenue vs Street." That's left factoring. Instead of duplicating "go north" in two separate rules, we factor it out: "go north, then pick Avenue or Street." A parser using lookahead can't decide between two options that start the same — so we factor the common prefix out first.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Write the formula: A → αβ₁ | αβ₂ becomes A → αA' and A' → β₁ | β₂. Then apply to the given grammar. Show the common prefix you're factoring out. For 3 marks: formula + one worked example from the question.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>Left Factoring:</strong> Used when two productions for the same non-terminal share a common prefix. A top-down parser using one lookahead token can't choose between them. We factor out the prefix.</p>
+        <p><strong>Algorithm:</strong> If A → αβ₁ | αβ₂ | ... | αβₙ, replace with:</p>
+        <pre>
+A  →  αA'
+A' →  β₁ | β₂ | ... | βₙ</pre>
+        <p><strong>Example (from May 2024 paper):</strong></p>
+        <pre>
+Original:    S → abAA | ab
+Common prefix: "ab"
+
+After left factoring:
+  S  → ab S'
+  S' → AA | ε      (AA from first rule, ε from second rule — ab alone)
+
+Original:    A → abA | ab
+Common prefix: "ab"
+
+After left factoring:
+  A  → ab A'
+  A' → A | ε</pre>
+        <p><strong>Example (from Jun 2023):</strong></p>
+        <pre>
+Original:    E → E+T | T    and   T → float | float.T | (E)
+After factoring T:
+  T  → float T' | (E)
+  T' → .T | ε</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- M2 Q3 -->
+  <div class="qcard" id="m2q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Compute FIRST and FOLLOW Sets (for a given grammar)</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jun 2022</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>FIRST of a non-terminal = "What's the first word you could possibly say if you start talking from this non-terminal?" FOLLOW = "After this person finishes talking, who always speaks next?"</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Write the 3 rules for FIRST and 3 rules for FOLLOW briefly, then APPLY them to the given grammar. Show your working clearly — what rule did you use, what did you add. The examiner rewards showing working, not just the final answer.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>FIRST Rules:</strong> (1) Terminal X → FIRST(X)={X}. (2) X→ε → add ε. (3) X→Y₁Y₂: add FIRST(Y₁)−{ε}, and if Y₁⟹ε, add FIRST(Y₂), etc.</p>
+        <p><strong>FOLLOW Rules:</strong> (1) Add $ to FOLLOW(start symbol). (2) A→αBβ → add FIRST(β)−{ε} to FOLLOW(B). (3) A→αB or β⟹ε → add FOLLOW(A) to FOLLOW(B).</p>
+        <p><strong>Example — Grammar: S→h4, A→aA|b (from Jul 2021 style):</strong></p>
+        <pre>
+Productions: S → hA$... [Apply rules based on whatever grammar is given]
+
+Quick example:
+Grammar: E → TE', E' → +TE'|ε, T → FT', T' → *FT'|ε, F → (E)|id
+
+FIRST(F)  = { (, id }
+FIRST(T)  = FIRST(F) = { (, id }
+FIRST(T') = { *, ε }
+FIRST(E)  = FIRST(T) = { (, id }
+FIRST(E') = { +, ε }
+
+FOLLOW(E)  = { $, ) }
+FOLLOW(E') = FOLLOW(E) = { $, ) }
+FOLLOW(T)  = FIRST(E') ∪ FOLLOW(E) = { +, $, ) }
+FOLLOW(T') = FOLLOW(T) = { +, $, ) }
+FOLLOW(F)  = FIRST(T') ∪ FOLLOW(T) = { *, +, $, }</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- M2 Q4 -->
+  <div class="qcard" id="m2q4">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Backtracking in Parsing</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jul 2021</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Backtracking in parsing is like solving a maze. You try one path, walk down it — if it hits a dead end, you go back to the last fork and try a different path. Some parsers do this when they pick the wrong production and need to "undo" and try the next option.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Define backtracking (1 sentence). Explain with a small example showing: grammar has multiple alternatives → parser tries first → fails → backtracks → tries second → succeeds. Mention that it's inefficient (exponential worst case) and that LL(1) parsers avoid it using FIRST/FOLLOW.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>Backtracking:</strong> When a top-down parser makes a wrong prediction (picks the wrong production alternative), it undoes its choice — restoring the input pointer to where it was — and tries the next alternative. This "try and undo" process is called backtracking.</p>
+        <h4>Example</h4>
+        <pre>
+Grammar: S → aAb | ab
+Input: ab
+
+Parser tries S → aAb:
+  Match 'a' ✓ → try A
+  A needs some input, but we have 'b' — fail! ✗
+
+Backtrack: restore input to 'ab'
+
+Parser tries S → ab:
+  Match 'a' ✓ → match 'b' ✓ — success!</pre>
+        <p><strong>Problem:</strong> Backtracking is very slow — O(exponential) in worst case. Predictive parsers like LL(1) eliminate backtracking by always choosing the right production using the lookahead token and FIRST/FOLLOW sets.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= MODULE 3 ============================= -->
+<div class="mod-wrap m3">
+  <div class="mod-header" id="mod3">
+    <h2>📙 Module 3 — Syntax Analysis (Bottom-Up)</h2>
+    <p>Shift-Reduce Actions · Parsing Conflicts · Operator Grammar · CLR vs LALR</p>
+  </div>
+
+  <!-- M3 Q1 -->
+  <div class="qcard" id="m3q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 3/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Possible Actions of a Shift-Reduce Parser</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2023</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>A shift-reduce parser is like a factory worker with a stack of parts (the stack) and a conveyor belt of new parts (input). At each step: either pick up the next part from the belt (shift), or assemble what's already on your stack into a bigger unit (reduce). When you've assembled everything correctly into the final product (start symbol), you're done (accept). If something goes wrong, it's an error.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>List all 4 actions by name. For each: one-sentence definition. That's exactly 3 marks. If you also draw the stack/input example for shift and reduce, you may get bonus credit. The 4 actions are: Shift, Reduce, Accept, Error.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p>A shift-reduce parser can perform 4 possible actions at each step:</p>
+        <ol>
+          <li><strong>Shift:</strong> Move the next input symbol onto the top of the stack, and advance the input pointer. The parser decides to collect more symbols before reducing.</li>
+          <li><strong>Reduce:</strong> The string on top of the stack matches the right-hand side of some production A → α. Pop α off the stack and push A. This is the "building up" step.</li>
+          <li><strong>Accept:</strong> The input is fully consumed and the stack contains only the start symbol. Parsing is successfully complete.</li>
+          <li><strong>Error:</strong> Neither a valid shift nor a valid reduce is possible. A syntax error is reported and error recovery is attempted.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 Q2 -->
+  <div class="qcard" id="m3q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 3/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Parsing Conflicts in SLR Parsing Table</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jun 2022</span><span class="year-chip">May 2019</span><span class="year-chip">Jun 2023 (indirect)</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>A conflict in the parsing table is like a road sign that says "BOTH turn left AND go straight" at the same intersection. The parser can't do both. Either it can't decide to shift or reduce (S-R conflict), or it can't decide between two reductions (R-R conflict).</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Name both conflicts. For each: one-line definition + one example. For S-R conflict: use the "if-then-else" dangling else problem — it's the classic. For R-R conflict: use a grammar where two productions have the same RHS for different non-terminals.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p>Conflicts arise when a cell in the SLR parsing table has more than one entry. There are two types:</p>
+        <h4>1. Shift-Reduce (S-R) Conflict</h4>
+        <p>The parser cannot decide whether to <strong>shift</strong> the next input symbol or <strong>reduce</strong> using a production. Caused by ambiguous grammars.</p>
+        <p><em>Classic example:</em> The dangling else — after <code>if-then-stmt</code>, should the parser shift the <code>else</code> (matching nearest if) or reduce first? The table has both Shift and Reduce in the same cell.</p>
+        <h4>2. Reduce-Reduce (R-R) Conflict</h4>
+        <p>The parser has two different productions it could use to reduce the same stack contents. Indicates that the grammar is deeply ambiguous.</p>
+        <p><em>Example:</em> If S → id and T → id are both valid, on seeing <code>id</code> in the input the parser can't decide to reduce to S or to T.</p>
+        <p><strong>SLR grammars</strong> are those with no conflicts. If a conflict exists, the grammar is not SLR(1).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 Q3 -->
+  <div class="qcard" id="m3q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Operator Grammar & Operator Precedence Table</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jul 2021</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>An operator grammar is like a maths expression with only numbers and operators — no two operators are stuck together, and no empty slots. The precedence table is like BODMAS/PEMDAS rules written as a lookup table — which operator "wins" when two operators face each other.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Define operator grammar (2 rules — no ε on RHS, no two adjacent non-terminals). Then construct the operator precedence table for the given grammar. The table has operators as both rows and columns, and cells contain &lt;·, ·=·, or ·&gt; (or blank for error). Show the table construction for E→E+E|E*E|id.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>Operator Grammar:</strong> A grammar with no production having (i) ε on the right-hand side, and (ii) two adjacent non-terminals on the right-hand side. This makes it possible to define operator precedence relations.</p>
+        <h4>Precedence Relations (between terminals a and b)</h4>
+        <ul>
+          <li><code>a &lt;· b</code> — b has higher precedence than a (b grabs first)</li>
+          <li><code>a ·= b</code> — a and b have equal precedence</li>
+          <li><code>a ·&gt; b</code> — a has higher precedence, reduce a before shifting b</li>
+        </ul>
+        <h4>Operator Precedence Table for E → E+E | E*E | id</h4>
+        <div class="table-wrap"><table>
+          <tr><th></th><th>+</th><th>*</th><th>id</th><th>$</th></tr>
+          <tr><td>+</td><td>·&gt;</td><td>&lt;·</td><td>&lt;·</td><td>·&gt;</td></tr>
+          <tr><td>*</td><td>·&gt;</td><td>·&gt;</td><td>&lt;·</td><td>·&gt;</td></tr>
+          <tr><td>id</td><td>·&gt;</td><td>·&gt;</td><td></td><td>·&gt;</td></tr>
+          <tr><td>$</td><td>&lt;·</td><td>&lt;·</td><td>&lt;·</td><td></td></tr>
+        </table></div>
+        <p><em>* has higher precedence than + (hence + ·&gt; * is False → + &lt;· *)</em></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 Q4 -->
+  <div class="qcard" id="m3q4">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Differentiate CLR and LALR Parsers</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jun 2023</span><span class="year-chip">Jun 2022</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>CLR is the strict teacher who keeps every student's full record separately (full lookahead for every item). LALR is the practical teacher who merges similar students' records to save space, sometimes losing a tiny bit of precision. LALR is used in the real world (YACC/Bison) because it's nearly as powerful as CLR but uses much less memory.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Make a comparison table — 4–5 rows: Item type, Number of states, Lookahead, Power, Usage. That structure gives you 3 marks neatly. Mention that LALR = merging CLR states with the same "core" (same LR(0) items, different lookaheads).</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <div class="table-wrap"><table>
+          <tr><th>Feature</th><th>CLR / LR(1)</th><th>LALR(1)</th></tr>
+          <tr><td>Items used</td><td>LR(1) items with lookaheads</td><td>LR(1) items, but states with same core are merged</td></tr>
+          <tr><td>Number of states</td><td>More (larger)</td><td>Fewer (same as SLR) — after merging</td></tr>
+          <tr><td>Lookaheads</td><td>Precise — per item</td><td>Merged lookaheads (union of CLR lookaheads)</td></tr>
+          <tr><td>Parsing power</td><td>Most powerful LR parser</td><td>Slightly weaker than CLR</td></tr>
+          <tr><td>Memory</td><td>Large tables</td><td>Compact tables</td></tr>
+          <tr><td>Conflicts</td><td>Can resolve more conflicts</td><td>May introduce R-R conflicts due to merging</td></tr>
+          <tr><td>Used in</td><td>Theoretical</td><td>Practical (YACC, Bison)</td></tr>
+        </table></div>
+        <p><strong>Key fact:</strong> LALR is constructed by merging all CLR states that have the same set of LR(0) items (the "core"), combining their lookahead sets.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= MODULE 4 ============================= -->
+<div class="mod-wrap m4">
+  <div class="mod-header" id="mod4">
+    <h2>📒 Module 4 — SDT & Intermediate Code</h2>
+    <p>L-attributed · S-attributed · Activation Record · SDD · TAC · Quadruples</p>
+  </div>
+
+  <!-- M4 Q1 -->
+  <div class="qcard" id="m4q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-red">🔴 Asked 4/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Differentiate L-attributed and S-attributed SDDs</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2022</span>
+      <span class="year-chip">Jul 2021</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p><strong>S-attributed</strong> = information flows only UPWARD (children → parent). Like kids reporting their scores to parents. Simple, always works in bottom-up parsing.<br><strong>L-attributed</strong> = information can flow DOWNWARD or left-to-right too (parent → children, left sibling → right sibling). Like a parent giving instructions to each child in left-to-right order. More powerful, works in top-down parsing.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Draw two small parse trees — one for S-attributed (arrows pointing up only) and one for L-attributed (arrows pointing down/across too). Define both clearly. Give one example each. This is asked very frequently — memorise the difference cold.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <h4>S-Attributed Definitions</h4>
+        <p>An SDD that uses only <strong>synthesized attributes</strong>. Each attribute value is computed from the values of the node's children. Information flows bottom-up (leaves → root). Can be evaluated in any bottom-up parsing order.</p>
+        <p><em>Example:</em> E → E₁ + T { E.val = E₁.val + T.val } — E's value is computed from its children E₁ and T.</p>
+        <h4>L-Attributed Definitions</h4>
+        <p>An SDD where each attribute is either synthesized OR is an inherited attribute that depends only on: (1) inherited attributes of the parent, (2) synthesized/inherited attributes of left siblings. Information flows left-to-right and top-down. Suitable for top-down (LL) parsing.</p>
+        <p><em>Example:</em> In type declaration processing, the type is passed as an inherited attribute from D to L to each identifier (parent passes type down to children).</p>
+        <div class="table-wrap"><table>
+          <tr><th>Feature</th><th>S-Attributed</th><th>L-Attributed</th></tr>
+          <tr><td>Attribute type</td><td>Only synthesized</td><td>Synthesized + Inherited</td></tr>
+          <tr><td>Information flow</td><td>Bottom-up only</td><td>Top-down and left-to-right</td></tr>
+          <tr><td>Parsing method</td><td>Bottom-up (LR)</td><td>Top-down (LL) or left-to-right</td></tr>
+          <tr><td>Complexity</td><td>Simpler</td><td>More general</td></tr>
+        </table></div>
+        <p><strong>Key relationship:</strong> Every S-attributed SDD is also L-attributed, but not vice versa.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- M4 Q2 -->
+  <div class="qcard" id="m4q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 3/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Structure of an Activation Record</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>When a function is called, it's like opening a new folder on your desk. Everything for that specific call goes into that folder: the function's local variables, a sticky note saying "come back here when done" (return address), and a paperclip to the previous folder (control link). When the function returns, you close the folder and throw it away.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Draw the activation record as a rectangular block divided into sections (top to bottom). Label each field. List: Return Value, Parameters, Control Link, Access Link, Saved Registers, Local Variables, Temporaries. A neat diagram with all fields labeled = 3 marks.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p>An <strong>activation record</strong> (or stack frame) is the block of memory allocated on the stack when a procedure/function is called. It stores all information needed for that particular call.</p>
+        <pre>
+┌─────────────────────────────┐  ← High address
+│    Return Value             │  ← Value to be returned to caller
+├─────────────────────────────┤
+│    Actual Parameters        │  ← Arguments passed by the caller
+├─────────────────────────────┤
+│    Control Link             │  ← Pointer to caller's activation record
+├─────────────────────────────┤
+│    Access Link              │  ← For accessing non-local data
+├─────────────────────────────┤
+│    Saved Machine Status     │  ← Register values before this call
+├─────────────────────────────┤
+│    Local Variables          │  ← Variables declared inside this function
+├─────────────────────────────┤
+│    Temporaries              │  ← Intermediate expression results
+└─────────────────────────────┘  ← Low address (stack grows down)</pre>
+        <p><strong>Role:</strong> Each function call pushes a new activation record onto the runtime stack. When the function returns, its record is popped, and execution resumes in the caller's record.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- M4 Q3 -->
+  <div class="qcard" id="m4q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Define SDD with an Example</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jun 2023</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>An SDD is like a grammar with sticky notes attached to each rule. Each rule says: "When you build this structure, compute this value and attach it as a note." Parse tree = structure. Attributes = sticky notes. Semantic rules = instructions on how to fill in the sticky note.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Define SDD (1 sentence). Mention synthesized and inherited attributes. Give a simple desk calculator example showing one production and its semantic rule. That's the full 3 marks.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>Syntax-Directed Definition (SDD):</strong> A context-free grammar in which each grammar symbol has a set of associated <strong>attributes</strong>, and each production has associated <strong>semantic rules</strong> that define how attribute values are computed. The resulting parse tree with all attributes computed is called an <strong>annotated parse tree</strong>.</p>
+        <p><strong>Example — Desk Calculator SDD:</strong></p>
+        <div class="table-wrap"><table>
+          <tr><th>Production</th><th>Semantic Rule</th></tr>
+          <tr><td>E → E₁ + T</td><td>E.val = E₁.val + T.val</td></tr>
+          <tr><td>E → T</td><td>E.val = T.val</td></tr>
+          <tr><td>T → T₁ * F</td><td>T.val = T₁.val × F.val</td></tr>
+          <tr><td>T → F</td><td>T.val = F.val</td></tr>
+          <tr><td>F → digit</td><td>F.val = digit.lexval</td></tr>
+        </table></div>
+        <p>Here <code>.val</code> is a <strong>synthesized attribute</strong> — each node's value is computed from its children's values, bottom-up.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- M4 Q4 -->
+  <div class="qcard" id="m4q4">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Synthesized vs Inherited Attributes</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p><strong>Synthesized</strong> = a child sends their grade UP to the parent. <strong>Inherited</strong> = a parent sends instructions DOWN to the children. One flows upward, the other downward.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Define both in one sentence each. Then give one concrete example for each. End with the key difference: synthesized = bottom-up, inherited = top-down. A small comparison table rounds it off perfectly.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>Synthesized Attribute:</strong> An attribute whose value at a parse tree node is computed from the attribute values of its <em>children</em>. Information flows bottom-up (leaves → root).</p>
+        <p><em>Example:</em> In E → E₁ + T, the rule E.val = E₁.val + T.val — E.val is computed from its children E₁ and T.</p>
+        <p><strong>Inherited Attribute:</strong> An attribute whose value at a parse tree node is computed from the attribute values of its <em>parent</em> and/or <em>left siblings</em>. Information flows top-down or left-to-right.</p>
+        <p><em>Example:</em> In type declarations, the type "int" is passed down as an inherited attribute L.in to each identifier in the list.</p>
+        <div class="table-wrap"><table>
+          <tr><th></th><th>Synthesized</th><th>Inherited</th></tr>
+          <tr><td>Value comes from</td><td>Children nodes</td><td>Parent / Left siblings</td></tr>
+          <tr><td>Direction</td><td>Bottom-up</td><td>Top-down / Left-to-right</td></tr>
+          <tr><td>Used in</td><td>S-attributed, L-attributed</td><td>L-attributed only</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M4 Q5 -->
+  <div class="qcard" id="m4q5">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Convert Expression to Quadruple / TAC</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jun 2023</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>A quadruple is like a recipe step in a factory: (operation, input1, input2, where-to-store). Breaking "make a cake" into: (mix, flour, eggs, t1), (mix, t1, butter, t2), (bake, t2, oven, result). Each step does ONE simple thing.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>First generate the TAC (three-address code) by using temp variables t1, t2, etc. Then draw the quadruple table with 4 columns: (op | arg1 | arg2 | result). Fill in row by row. For the expression they give, follow operator precedence. Show the table — that's 3 marks.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p>A <strong>quadruple</strong> is a 4-tuple representation of three-address code: <code>(op, arg1, arg2, result)</code>.</p>
+        <h4>Example: a = b * -c + b * -c</h4>
+        <pre>
+TAC:
+  t1 = -c
+  t2 = b * t1
+  t3 = -c
+  t4 = b * t3
+  t5 = t2 + t4
+  a  = t5</pre>
+        <div class="table-wrap"><table>
+          <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th><th>result</th></tr>
+          <tr><td>0</td><td>uminus</td><td>c</td><td>—</td><td>t1</td></tr>
+          <tr><td>1</td><td>*</td><td>b</td><td>t1</td><td>t2</td></tr>
+          <tr><td>2</td><td>uminus</td><td>c</td><td>—</td><td>t3</td></tr>
+          <tr><td>3</td><td>*</td><td>b</td><td>t3</td><td>t4</td></tr>
+          <tr><td>4</td><td>+</td><td>t2</td><td>t4</td><td>t5</td></tr>
+          <tr><td>5</td><td>=</td><td>t5</td><td>—</td><td>a</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= MODULE 5 ============================= -->
+<div class="mod-wrap m5">
+  <div class="mod-header" id="mod5">
+    <h2>📕 Module 5 — Code Optimization & Generation</h2>
+    <p>Peephole · CSE · Code Motion · Induction Variables · Basic Blocks</p>
+  </div>
+
+  <!-- M5 Q1 -->
+  <div class="qcard" id="m5q1">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 3/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Peephole Optimization — Role & Techniques</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jun 2023</span><span class="year-chip">Jul 2021</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Peephole optimization is like a proofreader who reads your essay through a tiny hole — only 2–3 lines at a time. They catch obvious local waste: "You wrote the same word twice in a row — delete one!" or "This sentence says something that was already said — cut it." They don't rewrite the whole essay, just fix local patterns.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Define peephole optimization (1 sentence — "sliding window on generated code"). Then give 2–3 concrete techniques with before/after code snippets. Best ones for 3 marks: (1) Redundant load/store elimination, (2) Algebraic simplification, (3) Jump-to-jump elimination. Examples are mandatory!</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>Peephole Optimization:</strong> A local, machine-dependent optimization technique that examines a small sliding window ("peephole") of a few consecutive instructions in the generated target code and replaces inefficient patterns with better alternatives.</p>
+        <h4>Key Techniques</h4>
+        <p><strong>1. Redundant Load/Store Elimination:</strong></p>
+        <pre>
+Before:  MOV R0, x
+         MOV x, R0     ← load into R0, then store back — pointless!
+After:   MOV R0, x     ← second instruction removed</pre>
+        <p><strong>2. Algebraic Simplification:</strong></p>
+        <pre>
+Before:  x = x + 0  (or  x = x * 1)  ← no-ops
+After:   remove the instruction entirely</pre>
+        <p><strong>3. Flow of Control — Jump-to-Jump:</strong></p>
+        <pre>
+Before:  GOTO L1   → L1: GOTO L2  ← jumping to a jump
+After:   GOTO L2   ← skip the intermediate label</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- M5 Q2 -->
+  <div class="qcard" id="m5q2">
+    <div class="qcard-head">
+      <span class="freq-badge fb-orange">🟠 Asked 2/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Common Subexpression Elimination (CSE)</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jun 2023</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Imagine you're cooking and your recipe says "chop onions" in step 3 and again in step 7. Instead of chopping twice, you chop once, put the onions in a bowl, and just use them twice. CSE does the same for code: if you compute <code>a + b</code> twice and neither a nor b changed, just compute it once and reuse the result.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Define CSE (1 sentence). Give a before-and-after code example — that's the key. Show that the repeated expression is detected, stored in a temp variable, and reused. The example is what earns the marks.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>Common Subexpression Elimination (CSE):</strong> An optimization that identifies expressions that are computed more than once with the same operand values, and replaces the redundant computations with references to the first computation's result.</p>
+        <p>An occurrence of expression E is a <em>common subexpression</em> if E was previously computed and neither of E's operands has changed since that computation.</p>
+        <h4>Example</h4>
+        <pre>
+Before optimization:
+  t1 = a + b
+  t2 = a + b     ← Same as t1, operands unchanged!
+  t3 = t1 * t2
+
+After CSE:
+  t1 = a + b
+  t3 = t1 * t1   ← reuse t1 instead of recomputing a+b</pre>
+        <pre>
+Another example (from 2024 — syntax tree + DAG for d+a*(b-c)+(b-c)*d):
+  t1 = b - c       ← computed once
+  t2 = a * t1
+  t3 = d + t2
+  t4 = t1 * d      ← reuse t1 = (b-c), don't recompute!
+  t5 = t3 + t4</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- M5 Q3 -->
+  <div class="qcard" id="m5q3">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Code Motion (Loop Invariant Removal)</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jun 2022</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>If you're doing 100 push-ups and between every push-up you tie your shoes (even though they haven't come untied), you're wasting time. Tying your shoes once BEFORE starting is "code motion" — move the invariant work outside the loop where it only runs once.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Define code motion (moving loop-invariant computations outside the loop). Show before/after code with a while/for loop where one computation doesn't depend on the loop variable. That's the 3-mark answer — definition + example.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>Code Motion:</strong> A loop optimization that moves computations that produce the same value on every iteration of a loop — called <em>loop-invariant</em> computations — to just before the loop. This reduces the number of times the computation runs from N (iterations) to 1.</p>
+        <h4>Example</h4>
+        <pre>
+Before:
+  i = 0;
+  while (i &lt; n) {
+      x = y + z;       ← y and z don't change inside the loop → invariant!
+      a[i] = x * i;
+      i++;
+  }
+
+After code motion:
+  x = y + z;           ← moved outside loop — runs only ONCE
+  i = 0;
+  while (i &lt; n) {
+      a[i] = x * i;
+      i++;
+  }</pre>
+        <p><strong>Condition:</strong> The computation must be <em>loop-invariant</em> — none of its operands change during the loop's execution.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- M5 Q4 -->
+  <div class="qcard" id="m5q4">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Induction Variable Elimination</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">May 2024</span><span class="year-chip">May 2019</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>If every time you count your steps (i = 1, 2, 3...) you also count your double-steps (j = 2, 4, 6...) by doing j = 2 × i (multiplication), you're wasting effort. Instead, start j at 2 and add 2 each time — that's just addition. Induction variable elimination replaces expensive multiplications in loops with cheaper additions.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Define induction variable (a variable that changes by a fixed amount each iteration). Show a before/after example where a multiplication inside the loop is replaced with an addition outside. Mention this is also called "strength reduction" when the operation is replaced (× → +). That's 3 marks.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>Induction Variable:</strong> A variable whose value changes by a fixed, loop-constant amount on every iteration of the loop. The loop control variable (like i) is the basic induction variable. Variables that are simple functions of i (like j = 4*i) are derived induction variables.</p>
+        <p><strong>Induction Variable Elimination:</strong> Replace expensive operations (like multiplication) involving induction variables with cheaper operations (like addition).</p>
+        <h4>Example</h4>
+        <pre>
+Before:
+  for (i = 0; i &lt; n; i++) {
+      j = 4 * i;       ← j is derived from i by multiplication
+      a[j] = b[j];
+  }
+
+After induction variable elimination:
+  j = 0;               ← initialize j
+  for (i = 0; i &lt; n; i++) {
+      a[j] = b[j];
+      j = j + 4;       ← increment by 4 (addition instead of multiplication!)
+  }
+  ← if i is not used elsewhere, the loop can be rewritten using just j</pre>
+        <p>This technique is closely related to <strong>strength reduction</strong>: replacing multiplication with addition (cheaper operation).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- M5 Q5 -->
+  <div class="qcard" id="m5q5">
+    <div class="qcard-head">
+      <span class="freq-badge fb-blue">🔵 Asked 2/5 Years</span>
+      <span class="marks-badge">3 Marks</span>
+      <div class="qtitle">Algorithm for Partitioning TAC into Basic Blocks</div>
+    </div>
+    <div class="years-row">
+      <span class="year-chip">Jun 2022</span><span class="year-chip">Jul 2021</span>
+    </div>
+    <div class="cbody">
+      <div class="analogy">
+        <div class="label">🌍 Real-World Analogy</div>
+        <p>Breaking code into basic blocks is like splitting a road trip into legs. A new "leg" starts whenever you enter a city (entry point) or whenever the previous leg ends at a crossroads (branch). Each straight stretch between those points is one basic block — no exits in the middle, no surprise entries.</p>
+      </div>
+      <div class="examtip">
+        <div class="label">✅ Exam Write Tip</div>
+        <p>Give the algorithm as 2 numbered steps: (1) Find all leader statements using 3 rules. (2) Each block = leader to just before the next leader. List all 3 leader rules clearly. If they give you code, apply the rules and identify the blocks. That structure = 3 marks.</p>
+      </div>
+      <div class="ans">
+        <span class="alabel">📖 Answer</span>
+        <p><strong>Basic Block:</strong> A maximal sequence of consecutive TAC instructions entered only at the beginning and exited only at the end (no jumps in or out of the middle).</p>
+        <p><strong>Algorithm:</strong></p>
+        <p><em>Step 1: Find all leader statements.</em> A statement is a leader if it satisfies any of these 3 rules:</p>
+        <ol>
+          <li>The <strong>first statement</strong> of the program is a leader.</li>
+          <li>Any statement that is the <strong>target of a goto/jump</strong> (conditional or unconditional) is a leader.</li>
+          <li>Any statement that <strong>immediately follows a goto/jump</strong> is a leader.</li>
+        </ol>
+        <p><em>Step 2: Construct basic blocks.</em> Each basic block consists of a leader and all statements up to (but not including) the next leader.</p>
+        <h4>Quick Example</h4>
+        <pre>
+(1) i = 1          ← Leader (rule 1: first stmt)
+(2) j = 1
+(3) t = i + j
+(4) if t > 10 goto (7)
+(5) i = i + 1      ← Leader (rule 3: follows conditional jump)
+(6) goto (3)
+(7) j = j + 1      ← Leader (rule 2: target of goto at line 4)
+(8) halt
+
+Blocks:  B1=(1-4), B2=(5-6), B3=(7-8)</pre>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div style="background:#4a00e0;color:#fff;text-align:center;padding:36px 20px;margin-top:16px">
+  <h3 style="font-size:20px;margin-bottom:8px">Part A done — now smash Part B! All the best for tomorrow! 🚀</h3>
+  <p style="opacity:.8;font-size:13px">CST302 Compiler Design · Part A 3-Mark Guide · 5 Papers Analysed (2019–2024)</p>
+  <p style="opacity:.6;font-size:12px;margin-top:6px">🔴 Most frequent: Token/Lexeme/Pattern · Left Recursion · L vs S Attributed · Leave Recursion</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,327 @@
+0300CST362052204
+Page 1of 9
+Scheme of Valuation/Answer Key
+(Scheme of evaluation (marks in brackets) and answers of problems/key)
+APJ ABDUL KALAM TECHNOLOGICAL UNIVERSITY
+B.Tech Degree S6 (S,FE) (FT/WP) (S4 PT) Examination December 2025 (2019 Scheme)
+Course Code: CST362
+Course Name: PROGRAMMING IN PYTHON
+Max. Marks: 100 	Duration: 3 Hours
+PART A
+Answer all questions, each carries 3 marks. 	Marks
+1 	a)512
+b)83
+c)’D’ 	1*3=3
+(3)
+2 	num = int (input (“Enter any number to test whether it is positive or negative: “)
+read n numbers 	1 mark
+for loop
+if (num >0) == 0: 	1 mark
+count_positive incremented
+else:
+count_negative incremented correct program 1 mark
+(3)
+3 	The concept of abstraction – 1
+Python’s function serve as abstraction mechanisms by facilitating
+1. Eliminate Redundancy
+2. Hide Complexity
+3. Support General Methods with Systematic Variations
+4. Support the Division of Labor 	- .5*4 = 2
+(3)
+4 	mydata --- [5, 3, 7]
+a) mydata[0:2] --- [5, 3]
+b) mydata[-1] --- 7
+c) tuple(mydata) ---- ( 5,3,7) 	1*3 =3
+(3)
+5 	Explanation on turtle graphics -1
+Any two turtle methods -2
+(3)
+6 	from breezypythongui import EasyFrame 	(3)
+
+-- 1 of 9 --
+
+0300CST362052204
+Page 2of 9
+class LabelDemo(EasyFrame):
+def __init__(self):
+EasyFrame.__init__(self)
+self.addLabel(text = "Welcome!", row = 0, column = 0)
+def main():
+LabelDemo().mainloop()
+if __name__ == "__main__":
+main() 	- 2
+Explanation 	-1
+7 	Syntax of Python class definition and object creation. - 2
+class <class name>(<parent class name>):
+<method definition-1>
+...
+<method definition-n>
+Role of __init__() method - 1
+It(constructor) is run automatically when a user instantiates the class. The
+purpose of the constructor is to initialize an individual object’s attributes.
+(3)
+8 	Inheritance 	- 2
+Each class below the topmost one inherits attributes and behaviors from its
+ancestors and extends these with additional attributes and behavior. New
+subclass acquires all of the instance variables and methods of its ancestor classes
+for free.
+Inherit from a super class in Python 	- 1
+class <new class name>(<existing parent class name>):
+(3)
+9 	getcwd() - returns current working directory. -1
+listdir() - prints the files and directories in the specified directory. -1
+The method walk() generates the file names in a directory tree by walking the
+tree either top-down or bottom-up . 	- 1
+(3)
+10 	Flask is a web application framework written in Python. + Explanation -1.5
+Flask is based on the Werkzeg WSGI toolkit and the Jinja2 template engine. +
+(3)
+
+-- 2 of 9 --
+
+0300CST362052204
+Page 3of 9
+Explanation -1.5
+PART B
+Answer one full question from each module, each carries 14 marks.
+Module I
+11 a) Python program that reads income amount and compute the income tax as per
+the given four rules
+input reading -1
+Four tax rule implementation with multiway if – 4*1.5 = 6
+(7)
+b) Python program to check whether a number is prime or not.
+Input reading -1
+Prime number checking logic implementation with loop – 5
+Output display -1
+(7)
+OR
+12 a) Read two numbers -1
+Computation implementation to find the Highest Common Factor(HCF) of two
+numbers. 	- 5
+Display of output - 1
+(7)
+b) Input reading -1
+Series computation logic implementation – 5
+Output display -1
+(7)
+Module II
+13 a) Idea:
+1. Read a string as input - 1
+2. Split the string to get a list of words - 2
+3. Access first two characters of the first two words and the third word in full - 2
+4. Concatenate to get the desired format – 2
+Sample code Follows:
+a = input("Enter a three word name")
+a = a.split()
+b = a[0][0]+". "+a[1][0]+". "+a[2]
+print b
+Marks can be given for other general programs which are similar as given
+in the scheme for QNO 13 a
+(7)
+
+-- 3 of 9 --
+
+0300CST362052204
+Page 4of 9
+b)
+Idea:
+1. Open the file in read mode 	- 1
+2. Initialize sum and count variables 	- 1
+3. For each line in the file, strip white spaces, convert the string to integer and
+find the sum 	- 4
+4. Find the average 	- 1
+Sample Code Follows:
+f = open("integers.txt", 'r')
+theSum = 0
+numCount=0
+for line in f:
+line = line.strip()
+number = int(line)
+theSum += number
+numCount+=1
+theAverage= theSum/numCount
+print("The average is", theAverage)
+(7)
+OR
+14 a) Python program using function to find the factorial of a given positive integer.
+- 3.5 for the complete program
+Sample Code of the function is given below(not the complete program):
+deffactorial(x):
+return1if(x==1or x==0) else x*factorial(x –1);
+Program using a recursive function that returns the factorial of a given positive
+integer. 	- 3.5 for the complete program
+Sample Code of the recursive function is given below (not the complete
+program):
+def factorial(x):
+if x == 1:
+(7)
+
+-- 4 of 9 --
+
+0300CST362052204
+Page 5of 9
+return 1
+else:
+return (x * factorial(x-1))
+b) my_data = {'b':20, 'a':35}
+1. Replace the value at the key 'b' in my_data with that value’s negation. -1
+my_data[‘b’] = -20
+2. Add the key/value pair 'c':40 to my_data 	-1
+my_data['c'] = 40
+3. Remove the value at key 'b' in my_data , safely. 	-1.5
+my_data.pop('b')
+4. Print the keys in my_data in alphabetical order. 	- 2
+theKeys = list(my_data.keys())
+theKeys.sort()
+5. Print a list of tuples containing the keys and values for each entry in my_data.
+list(my_data.items()) 	- 1.5
+(7)
+Module III
+15 a) import turtle
+t = turtle.Turtle()
+t.fillcolor("blue")
+t.pencolor("black")
+t.begin_fill()
+for i in range(0,4):
+if i % 2 == 0:
+t.forward(100) # length can be varied
+t.right(90)
+else:
+t.forward(200) # bredth can be varied
+t.right(90)
+t.end_fill()
+turtle.exitonclick() 	- 4
+turtle object methods used in the code 	-3
+(7)
+b) from images import Image 	(7)
+
+-- 5 of 9 --
+
+0300CST362052204
+Page 6of 9
+def main(filename = "smokey.gif"):
+def grayscale(image):
+for y in range(image.getHeight()):
+for x in range(image.getWidth()):
+(r, g, b) = image.getPixel(x, y)
+r = int(r * 0.299)
+g = int(g * 0.587)
+b = int(b * 0.114)
+lum = r + g + b
+image.setPixel(x, y, (lum, lum, lum))
+image = Image(filename)
+print("Close the image window to continue.")
+image.draw()
+grayscale(image)
+print("Close the image window to quit.")
+image.draw()
+if __name__ == "__main__":
+main() 	- 4
+Explanation of methods 	- 3
+OR
+16 a) class NumberFieldDemo(EasyFrame):
+def __init__(self):
+EasyFrame.__init__(self, title = "Number Field Demo")
+self.addLabel(text = "An integer",row = 0, column = 0)
+self.inputField = self.addIntegerField(value = 0,row = 0,column = 1,width = 10)
+self.addLabel(text = "Square root",row = 1, column = 0)
+self.outputField = self.addFloatField(value = 0.0,row = 1, column = 1,width =
+8,precision = 2,state = "readonly")
+self.addButton(text = "Compute", row = 2, column = 0,columnspan = 2,
+(10)
+
+-- 6 of 9 --
+
+0300CST362052204
+Page 7of 9
+command = self.computeSqrt)
+def computeSqrt(self):
+try:
+number = self.inputField.getNumber()
+result = math.sqrt(number)
+self.outputField.setNumber(result)
+except ValueError:
+self.messageBox(title = "ERROR",
+message = "Input must be an integer >= 0")
+importing + title 	- 2
+label +entry fields - 3
+buttons – 3
+exception -2
+b) Entry field Explanation + its types (Text, integer,float) + corresponding method
+calls to add them to the window 	-1 +1.5+1.5
+(4)
+Module IV
+17 a) Circle class definition with constructor to read the radius 	3
+Two methods which will compute the area and the perimeter of a circle. - 2+2
+(7)
+b) Operator overloading - 2
+Python allows the programmer to overload many of the built-in operators for
+use with new data types.To overload an arithmetic operator, you just define a
+new method using the appropriate method name.
+Illustration
+Create a ComplexNumber class with constructor to read real and imaginary parts
+-3
+Add a method for complex number addition by overloading the “+” operator. -
+2
+(7)
+OR
+18 a) Create a Time class and a constructor toinitialize it with hours and minutes. - 4
+1. Method addTime which should take two time object and add them. E.g.- (2
+hour and 50 min)+(1 hr and 20 min) is (4 hr and 10 min) 	- 2
+2. Method displayTime which should print the time. 	- 2
+3. Method DisplayMinute which should display the total minutes in the Time.
+(10)
+
+-- 7 of 9 --
+
+0300CST362052204
+Page 8of 9
+E.g.- (1 hr 2 min) should display 62 minute. 	- 2
+b) Exception handling in Python Explanation – Exception, Types of exceptions in
+pyhton, Try catch exception handling 	-3
+Illustration -1
+(4)
+Module V
+19 a) Two 3* 3 array creation using np.array - 3
+Addition operation - 2
+Subtraction operation - 2
+(7)
+b) importcsv
+fields =['Reg. No', 'Name', 'College', ‘Branch’,'CGPA']
+rows =[ [‘ABC123’,’Ravi K’,’ABC’, ‘CSE’,‘9.8’]
+[‘ECH265’,’Bennet J’,’ECH’, ‘ME’,‘9.9’],
+....
+all data rows to be written here in this format 	]
+filename ="university_topper.csv"
+with open(filename, 'w') as csvfile:
+csvwriter =csv.writer(csvfile)
+csvwriter.writerow(fields)
+csvwriter.writerows(rows)
+import + reading portion -3
+writing -4
+(7)
+OR
+20 a) Import panda and read csv 	- 2
+Number of rows and columns => use shape() -1
+Last five rows => use tail() 	-1
+(4)
+b) Import required libraries, matplotlib library for visualization and importing csv
+library for reading CSV data.
+1. Open the file using open( ) function with ‘r’ mode (read-only) from CSV
+library and read the file using csv.reader( ) function.
+2. Read each line in the file using for loop.
+3. Append required columns of the CSV file into lists.
+4. After reading the whole CSV data, plot the required data as scatter/pie
+(10)
+
+-- 8 of 9 --
+
+0300CST362052204
+Page 9of 9
+plot using plt functions.
+5*2 =10
+****
+
+-- 9 of 9 --
+
